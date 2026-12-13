@@ -69,9 +69,9 @@ nav.tabs{border-top:0!important;box-shadow:0 -10px 28px #000a}.top{border-bottom
 .banner{box-shadow:0 6px 18px #0006}
 .calk{margin-top:6px}
 </style>
-<script src="config.js?v=1797199808"></script>
+<script src="config.js?v=1797199969"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797199808"></script>
+<script src="supa.js?v=1797199969"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -391,7 +391,7 @@ function vHoje(){
  <div class="card"><h2>${sel===t?"Hoje · "+brw(sel):brw(sel)}</h2>
  ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length?"":`<p class="mut">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia: só o Blumat com água."}</p>`)}
  ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false)}`:""}
- <p class="mut sm" style="margin-top:12px">${manual()?`Rega manual: ${fmt(litrosV(c),1)} L por planta a cada ${prm().intervaloRega} dia(s). Nas regas com insumos, a água já vai com os produtos.`:`Aplique ${fmt(litrosV(c),1)} L por vaso, com o solo na umidade normal do Blumat. Nada desses produtos passa pelo Blumat.`}</p>
+ <p class="mut sm" style="margin-top:12px">${manual()?`Rega manual: ${fmt(litrosV(c),1)} L por planta a cada ${prm().intervaloRega} dia(s).`:`Aplique ${fmt(litrosV(c),1)} L por vaso, com o solo na umidade normal do Blumat. Nada desses produtos passa pelo Blumat.`}</p>
  ${notas.length?`<p class="sm" style="margin:8px 0 0"><b>${notas.length} anotação(ões) neste dia</b> · <button class="btn" data-go="diario" style="min-height:36px;padding:0 12px">Ver no diário</button></p>`:""}</div>
  <button class="btn pri" data-nova="Observação" style="width:100%;margin-bottom:14px">+ Anotação com foto</button>`;
 }
