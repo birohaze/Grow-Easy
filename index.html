@@ -472,9 +472,10 @@ function vConfig(){
  produtos:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',
  secos:'<path d="M7 7h10l2 14H5z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
  manejo:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
- param:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'};
- const tabs=[["ciclo","Ciclo"],["setup","Setup"],["geneticas","Genéticas"],["produtos","Insumos líquidos"],["secos","Insumos secos"],["manejo","Manejo"],["param","Parâmetros"]];
- const body={ciclo:vCiclo,setup:vSetup,geneticas:vGen,produtos:vProd,secos:vSecos,manejo:vManejo,param:vParam}[S.sub]||vCiclo;
+ param:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+ conta:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+ const tabs=[["ciclo","Ciclo"],["setup","Setup"],["geneticas","Genéticas"],["produtos","Insumos líquidos"],["secos","Insumos secos"],["manejo","Manejo"],["param","Parâmetros"]].concat(window.growConta?[["conta","Conta"]]:[]);
+ const body={ciclo:vCiclo,setup:vSetup,geneticas:vGen,produtos:vProd,secos:vSecos,manejo:vManejo,param:vParam,conta:()=>window.growConta?window.growConta():""}[S.sub]||vCiclo;
  S.drawer=`<nav class="mini" aria-label="Tópicos de configuração">${tabs.map(([k,l])=>`<button data-sub="${k}" class="${S.sub===k?"on":""}" aria-label="${l}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></button>`).join("")}</nav><div class="drw" id="drw"><div class="drwb" data-close></div><nav class="drwp" aria-label="Tópicos de configuração"><div class="drwt">Configurações</div>${tabs.map(([k,l])=>`<button data-sub="${k}" aria-current="${S.sub===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg><span>${l}</span></button>`).join("")}</nav></div>`;
  const atual=(tabs.find(x=>x[0]===S.sub)||tabs[0])[1];
  return `<button class="crumb" data-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Configurações · <b>${atual}</b></span></button>`+body();
@@ -509,7 +510,7 @@ function restaurar(col,defs){const n=defs.filter(d=>(S[col][d.id]||{}).deleted).
 function vParam(){
  const c=ciclo(); const P2=prm(); const cb=c?coberturas(c):[];
  const campo=(f,lab,ajuda,min,max)=>`<div class="card"><label style="margin-top:0">${lab}</label><input type="number" min="${min}" max="${max}" ${cf("param","geral",f)} data-k="int0" value="${esc(P2[f])}"><p class="mut sm" style="margin:6px 0 0">${ajuda}</p></div>`;
- return (window.growConta?window.growConta():"")+`<div class="card"><h2>Parâmetros</h2><p class="mut sm" style="margin:0">Ajustes gerais do cronograma. Valem para todos os ciclos e mudam as datas na hora.</p>${(S.param.geral&&Object.keys(S.param.geral).length>1)?`<button class="btn" data-creset="param|geral" style="margin-top:12px;min-height:36px">Voltar tudo ao padrão</button>`:""}</div>
+ return `<div class="card"><h2>Parâmetros</h2><p class="mut sm" style="margin:0">Ajustes gerais do cronograma. Valem para todos os ciclos e mudam as datas na hora.</p>${(S.param.geral&&Object.keys(S.param.geral).length>1)?`<button class="btn" data-creset="param|geral" style="margin-top:12px;min-height:36px">Voltar tudo ao padrão</button>`:""}</div>
  <h3 style="margin:18px 0 8px">Coberturas</h3>
  ${campo("cob1Antes","1ª cobertura: dias antes do flip","Padrão 7. Os insumos secos levam 1 a 3 semanas para ficar disponíveis; aplicar antes do flip deixa tudo pronto para o estiramento. Use 0 para fazer no dia do flip."+(cb[0]?` Neste ciclo: <b>${brw(cb[0].data)}</b>.`:""),0,30)}
  ${campo("cob2Semana","2ª cobertura: semana da floração","Padrão 4."+(cb[1]?` Neste ciclo: <b>${brw(cb[1].data)}</b>.`:""),1,9)}
@@ -812,7 +813,7 @@ document.addEventListener("submit",async ev=>{
 });
 
 document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.t)));
-const h=(location.hash||"").slice(1); if(["hoje","cronograma","diario","colheita","config"].includes(h)) S.tab=h; if(["produtos","ciclo","secos","manejo","param","geneticas","setup"].includes(h)){S.tab="config";S.sub=h}
+const h=(location.hash||"").slice(1); if(["hoje","cronograma","diario","colheita","config"].includes(h)) S.tab=h; if(["produtos","ciclo","secos","manejo","param","geneticas","setup","conta"].includes(h)){S.tab="config";S.sub=h}
 render();
 
 (async()=>{

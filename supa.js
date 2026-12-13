@@ -15,7 +15,7 @@ const css = `#gl{position:fixed;inset:0;z-index:200;background:#0a0a0a;display:f
 function telaLogin(){
  if(!document.body){document.addEventListener("DOMContentLoaded",telaLogin,{once:true});return}
  if(document.getElementById("gl"))return;
- const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+ if(!document.getElementById("glcss")){const st=document.createElement("style");st.id="glcss";st.textContent=css;document.head.appendChild(st)}
  const d=document.createElement("div");d.id="gl";
  d.innerHTML=`<form class="bx" autocomplete="on"><h1>Grow</h1><p>Caderno de cultivo em solo vivo</p>
  <label for="gl_e">E-mail</label><input id="gl_e" type="email" autocomplete="email" required>
@@ -43,7 +43,7 @@ function telaNovaSenha(){
 sb.auth.onAuthStateChange((ev,ses)=>{
  if(ev==="PASSWORD_RECOVERY"){telaNovaSenha();return}
  if(ses&&ses.user){if(uid&&uid!==ses.user.id){location.reload();return}
-  uid=ses.user.id;email=ses.user.email||"";const g=document.getElementById("gl");if(g&&!g.querySelector("#gl_n"))g.remove();resolveAuth()}
+  const novo=!uid;uid=ses.user.id;email=ses.user.email||"";if(novo&&ev==="INITIAL_SESSION")bloquear();const g=document.getElementById("gl");if(g&&!g.classList.contains("lock")&&!g.querySelector("#gl_n"))g.remove();resolveAuth()}
  else if(ev==="SIGNED_OUT"){location.reload()}
 });
 sb.auth.getSession().then(({data})=>{if(!data.session)telaLogin()});
@@ -80,9 +80,41 @@ const assets={
 };
 
 // ---------- Conta, backup e importação ----------
-window.growConta=()=>`<div class="card"><h2>Conta</h2><p class="mut sm" style="margin:0">Conectado como <b>${String(email).replace(/[<>&"]/g,"")}</b>. Seus dados ficam só na sua conta.</p>
- <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px"><button class="btn" data-grow-acao="exportar" style="min-height:42px;background:#262626;padding:0 6px">Baixar backup</button><button class="btn" data-grow-acao="importar" style="min-height:42px;background:#262626;padding:0 6px">Importar backup</button><button class="btn" data-grow-acao="sair" style="min-height:42px;background:#262626;padding:0 6px">Sair</button></div></div>`;
+const bt=(acao,txt)=>`<button class="btn" data-grow-acao="${acao}" style="min-height:44px;background:#262626;width:100%">${txt}</button>`;
+window.growConta=()=>{const bio=bioId();return `<div class="card"><h2>Conta</h2><p class="mut sm" style="margin:0">Conectado como <b>${String(email).replace(/[<>&"]/g,"")}</b>. Seus dados ficam só na sua conta.</p><div style="margin-top:12px">${bt("sair","Sair da conta")}</div></div>
+ <div class="card"><h3>Bloqueio por digital</h3><p class="mut sm" style="margin:0 0 12px">${bio?"<b>Ativado neste aparelho.</b> O app pede a digital (ou o desbloqueio de tela) sempre que você abrir ou voltar depois de 1 minuto fora.":"Peça a digital, o rosto ou o PIN do celular toda vez que abrir o app. Fica salvo só neste aparelho."}</p>${bt(bio?"bio-off":"bio-on",bio?"Desativar bloqueio":"Ativar bloqueio por digital")}</div>
+ <div class="card"><h3>Backup</h3><p class="mut sm" style="margin:0 0 12px">Baixe uma cópia dos seus dados ou importe um backup.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${bt("exportar","Baixar backup")}${bt("importar","Importar backup")}</div></div>`};
+// ---------- Bloqueio por biometria (WebAuthn, local) ----------
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+const rnd=()=>crypto.getRandomValues(new Uint8Array(32));
+function bioId(){try{return uid&&localStorage.getItem("grow_bio_"+uid)}catch(e){return null}}
+async function bioAtivar(){
+ if(!window.PublicKeyCredential||!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(()=>false)))return alerta("Este aparelho ou navegador não tem biometria disponível.");
+ try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:"Grow",id:location.hostname},user:{id:new TextEncoder().encode(uid),name:email||"grow",displayName:email||"Grow"},
+  pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000,attestation:"none"}});
+  localStorage.setItem("grow_bio_"+uid,b64(c.rawId));alerta("Bloqueio por digital ativado.");redesenhar()}
+ catch(e){alerta("Não foi ativado: "+(e.name==="NotAllowedError"?"cancelado.":e.message))}}
+let travado=false,saiu=0;
+function bloquear(){if(travado||!bioId())return;travado=true;
+ if(!document.body){document.addEventListener("DOMContentLoaded",()=>{travado=false;bloquear()},{once:true});return}
+ const st=document.getElementById("glcss")||Object.assign(document.createElement("style"),{id:"glcss",textContent:css});document.head.appendChild(st);
+ const d=document.createElement("div");d.id="gl";d.className="lock";
+ d.innerHTML=`<div class="bx" style="text-align:center"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#4c9a43" stroke-width="1.6" stroke-linecap="round"><path d="M12 11v3M8.5 7.5a5 5 0 0 1 8.5 3.5c0 3-.5 5.5-1.5 8M7 11a5 5 0 0 1 .3-1.7M7 14c0 2-.4 3.8-1 5.3M12 17c0 1.5-.3 3-.8 4.3M15 14.5c0 2.2-.4 4.3-1 6M3.5 9A9 9 0 0 1 20 6.5M21 11c0 1.5-.1 3-.4 4.4"/></svg>
+ <h1 style="margin-top:12px">Grow</h1><p>Use a digital para abrir</p><button class="pri" id="gl_u">Desbloquear</button><button class="lk" id="gl_p">Entrar com e-mail e senha</button><div class="msg" id="gl_m"></div></div>`;
+ document.body.appendChild(d);d.querySelector("#gl_u").onclick=desbloquear;d.querySelector("#gl_p").onclick=async()=>{try{localStorage.removeItem("grow_bio_"+uid)}catch(e){}await sb.auth.signOut()};
+ setTimeout(desbloquear,300)}
+let pedindoBio=false;
+async function desbloquear(){if(pedindoBio)return;pedindoBio=true;const m=document.getElementById("gl_m");
+ try{await navigator.credentials.get({publicKey:{challenge:rnd(),rpId:location.hostname,allowCredentials:[{type:"public-key",id:unb64(bioId()),transports:["internal"]}],userVerification:"required",timeout:60000}});
+  travado=false;document.getElementById("gl")?.remove();saiu=0}
+ catch(e){if(m)m.textContent=e.name==="NotAllowedError"?"Toque em Desbloquear para tentar de novo.":"Erro: "+e.message}
+ finally{pedindoBio=false}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)saiu=Date.now();else if(saiu&&Date.now()-saiu>60000)bloquear()});
+function redesenhar(){document.querySelector('.mini button[data-sub="conta"]')?.click()}
 window.growAcao=async a=>{
+ if(a==="bio-on")return bioAtivar();
+ if(a==="bio-off"){try{localStorage.removeItem("grow_bio_"+uid)}catch(e){}alerta("Bloqueio desativado.");return redesenhar()}
  if(a==="sair"){await sb.auth.signOut();return}
  if(a==="exportar"){const b=new Blob([JSON.stringify({app:"grow",versao:1,data:new Date().toISOString(),docs:cache},null,1)],{type:"application/json"});
   const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="grow-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(l);l.click();l.remove();return}
