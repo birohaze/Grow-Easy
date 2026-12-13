@@ -1,4 +1,4 @@
-# Grow
+# Grow Easy
 
 Caderno de cultivo em solo vivo: cronograma de regas, coberturas, luz, diário com fotos e colheita.
 
