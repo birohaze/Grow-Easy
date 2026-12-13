@@ -43,10 +43,10 @@ function telaNovaSenha(){
 sb.auth.onAuthStateChange((ev,ses)=>{
  if(ev==="PASSWORD_RECOVERY"){telaNovaSenha();return}
  if(ses&&ses.user){if(uid&&uid!==ses.user.id){location.reload();return}
-  const novo=!uid;uid=ses.user.id;email=ses.user.email||"";if(novo&&ev==="INITIAL_SESSION")bloquear();const g=document.getElementById("gl");if(g&&!g.classList.contains("lock")&&!g.querySelector("#gl_n"))g.remove();resolveAuth()}
+  uid=ses.user.id;email=ses.user.email||"";const g=document.getElementById("gl");if(g&&!g.classList.contains("lock")&&!g.querySelector("#gl_n"))g.remove();resolveAuth()}
  else if(ev==="SIGNED_OUT"){location.reload()}
 });
-sb.auth.getSession().then(({data})=>{if(!data.session)telaLogin()});
+sb.auth.getSession().then(({data})=>{if(!data.session)telaLogin();else{uid=uid||data.session.user.id;email=email||data.session.user.email||"";bloquear()}});
 
 // ---------- Banco ----------
 const cache={}, ouvintes={}; let carregado=false, filaEmit=new Set(), tEmit=null;
@@ -82,7 +82,7 @@ const assets={
 // ---------- Conta, backup e importação ----------
 const bt=(acao,txt)=>`<button class="btn" data-grow-acao="${acao}" style="min-height:44px;background:#262626;width:100%">${txt}</button>`;
 window.growConta=()=>{const bio=bioId();return `<div class="card"><h2>Conta</h2><p class="mut sm" style="margin:0">Conectado como <b>${String(email).replace(/[<>&"]/g,"")}</b>. Seus dados ficam só na sua conta.</p><div style="margin-top:12px">${bt("sair","Sair da conta")}</div></div>
- <div class="card"><h3>Bloqueio por digital</h3><p class="mut sm" style="margin:0 0 12px">${bio?"<b>Ativado neste aparelho.</b> O app pede a digital (ou o desbloqueio de tela) sempre que você abrir ou voltar depois de 1 minuto fora.":"Peça a digital, o rosto ou o PIN do celular toda vez que abrir o app. Fica salvo só neste aparelho."}</p>${bt(bio?"bio-off":"bio-on",bio?"Desativar bloqueio":"Ativar bloqueio por digital")}</div>
+ <div class="card"><h3>Bloqueio por digital</h3><p class="mut sm" style="margin:0 0 12px">${bio?"<b>Ativado neste aparelho.</b> O app pede a digital (ou o desbloqueio de tela) sempre que você abrir o app ou voltar a ele depois de 20 segundos fora.":"Peça a digital, o rosto ou o PIN do celular toda vez que abrir o app. Fica salvo só neste aparelho."}</p>${bt(bio?"bio-off":"bio-on",bio?"Desativar bloqueio":"Ativar bloqueio por digital")}</div>
  <div class="card"><h3>Backup</h3><p class="mut sm" style="margin:0 0 12px">Baixe uma cópia dos seus dados ou importe um backup.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${bt("exportar","Baixar backup")}${bt("importar","Importar backup")}</div></div>`};
 // ---------- Bloqueio por biometria (WebAuthn, local) ----------
 const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
@@ -110,7 +110,9 @@ async function desbloquear(){if(pedindoBio)return;pedindoBio=true;const m=docume
   travado=false;document.getElementById("gl")?.remove();saiu=0}
  catch(e){if(m)m.textContent=e.name==="NotAllowedError"?"Toque em Desbloquear para tentar de novo.":"Erro: "+e.message}
  finally{pedindoBio=false}}
-document.addEventListener("visibilitychange",()=>{if(document.hidden)saiu=Date.now();else if(saiu&&Date.now()-saiu>60000)bloquear()});
+let escolhendo=false;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('input[type=file],[data-grow-acao=importar]'))escolhendo=true},true);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){saiu=Date.now();return}
+ if(escolhendo){escolhendo=false;saiu=0;return}if(saiu&&Date.now()-saiu>20000)bloquear()});
 function redesenhar(){document.querySelector('.mini button[data-sub="conta"]')?.click()}
 window.growAcao=async a=>{
  if(a==="bio-on")return bioAtivar();
