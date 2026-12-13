@@ -836,7 +836,7 @@ render();
   sub("geneticas",d=>{S.geneticas={};d.forEach(x=>S.geneticas[x.id]=x)});
   sub("colheitas",d=>{S.colheitas={};d.forEach(x=>S.colheitas[x.id]=x)});
   sub("setup",d=>{S.setup={};d.forEach(x=>S.setup[x.id]=x)});
- }catch(e){clearTimeout(timer);S.ok=true;S.err="Armazenamento indisponível.";render()}
+ }catch(e){clearTimeout(timer);S.ok=true;S.err="Armazenamento indisponível: "+((e&&(e.message||e.msg||e.code))||e);render()}
 })();
 }
 </script>
