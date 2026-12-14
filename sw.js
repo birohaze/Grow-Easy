@@ -1,4 +1,4 @@
-const V="grow-1797221113";const ARQ=["./","index.html","supa.js","config.js","manifest.webmanifest","icon-192.png"];
+const V="grow-1797222181";const ARQ=["./","index.html","supa.js","config.js","manifest.webmanifest","icon-192.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ)).catch(()=>{}))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
