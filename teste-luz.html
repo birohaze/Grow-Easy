@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Grow Easy · Teste da câmera</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0a0a0a;color:#eee;font:15px/1.45 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 4px}
+p{color:#aaa;margin:6px 0}
+.card{background:#171717;border-radius:14px;padding:14px;margin:12px 0}
+button{width:100%;min-height:48px;border:0;border-radius:12px;background:#4c9a43;color:#fff;font-size:16px;font-weight:600;margin-top:8px;cursor:pointer}
+button.sec{background:#262626}
+video{width:100%;border-radius:12px;background:#000;margin-top:8px;max-height:220px;object-fit:cover}
+.big{font-size:34px;font-weight:700}
+.ok{color:#6bc75c}.no{color:#ff6b5e}.mid{color:#e0b25a}
+pre{white-space:pre-wrap;font-size:12px;color:#bbb;background:#0f0f0f;padding:10px;border-radius:10px;max-height:260px;overflow:auto}
+.row{display:flex;gap:8px}.row button{flex:1}
+</style>
+</head>
+<body>
+<main>
+<h1>Teste da câmera para medir luz</h1>
+<p>Este teste verifica se o seu celular deixa o navegador travar a exposição e o ISO da câmera, que é o necessário para medir PPFD.</p>
+
+<div class="card">
+ <div class="row"><button id="bf">Testar câmera frontal</button><button id="bt" class="sec">Testar câmera traseira</button></div>
+ <video id="v" playsinline muted></video>
+ <div id="st" style="margin-top:10px"></div>
+</div>
+
+<div class="card" id="live" hidden>
+ <p style="margin:0">Brilho medido (0 a 255), com a exposição travada:</p>
+ <div class="big" id="lum">–</div>
+ <p>Cubra e descubra a lente com a mão. Se o número muda e fica estável quando você não mexe, o teste deu certo.</p>
+</div>
+
+<div class="card">
+ <p style="margin-top:0">Quando terminar, copie o resultado e cole na conversa com o Claude.</p>
+ <button id="bc" class="sec">Copiar resultado</button>
+ <pre id="out">Ainda não testado.</pre>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const log={aparelho:navigator.userAgent,testes:{}};
+let stream=null,loop=null;
+const show=()=>{$("#out").textContent=JSON.stringify(log,null,1)};
+async function testar(lado){
+ stopAll();const st=$("#st");st.innerHTML="Abrindo a câmera…";
+ const r=log.testes[lado]={};
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:lado==="frontal"?"user":{exact:"environment"},width:{ideal:640},height:{ideal:480}},audio:false});
+ }catch(e){r.erro=e.name+": "+e.message;st.innerHTML=`<b class="no">Não abriu a câmera:</b> ${e.message}`;show();return}
+ const v=$("#v");v.srcObject=stream;await v.play().catch(()=>{});
+ const tr=stream.getVideoTracks()[0];r.camera=tr.label;
+ const cap=tr.getCapabilities?tr.getCapabilities():{};r.capacidades={};
+ ["exposureMode","exposureTime","iso","exposureCompensation","whiteBalanceMode","colorTemperature","focusMode"].forEach(k=>{if(cap[k]!==undefined)r.capacidades[k]=cap[k]});
+ r.antes=pick(tr.getSettings());
+ const manual=(cap.exposureMode||[]).includes("manual"), temET=!!cap.exposureTime, temISO=!!cap.iso;
+ r.podeManual=manual;r.temTempo=temET;r.temISO=temISO;
+ let travou=false;
+ if(manual&&temET){
+  try{
+   const et=Math.max(cap.exposureTime.min,Math.min(cap.exposureTime.max,cap.exposureTime.min*4||100));
+   const c={exposureMode:"manual",exposureTime:et};
+   if(temISO)c.iso=cap.iso.min;
+   if((cap.whiteBalanceMode||[]).includes("manual"))c.whiteBalanceMode="manual";
+   await tr.applyConstraints({advanced:[c]});
+   await new Promise(r=>setTimeout(r,600));
+   r.depois=pick(tr.getSettings());
+   travou=r.depois.exposureMode==="manual";
+  }catch(e){r.erroTravar=e.name+": "+e.message}
+ }
+ r.resultado=travou?"OK: exposição travada":(manual?"Tem modo manual, mas não travou":"Sem controle manual de exposição");
+ st.innerHTML=travou?`<b class="ok">Deu certo nesta câmera.</b> A exposição ficou travada. Dá para fazer o medidor.`
+  :manual?`<b class="mid">A câmera diz que tem modo manual, mas não travou.</b> Copie o resultado para eu analisar.`
+  :`<b class="no">Esta câmera não deixa travar a exposição pelo navegador.</b> Teste a outra câmera.`;
+ $("#live").hidden=false;medir(v,r);show();
+}
+function pick(s){const o={};["exposureMode","exposureTime","iso","exposureCompensation","whiteBalanceMode","colorTemperature","width","height","frameRate"].forEach(k=>{if(s[k]!==undefined)o[k]=s[k]});return o}
+function medir(v,r){const cv=document.createElement("canvas");cv.width=64;cv.height=48;const cx=cv.getContext("2d",{willReadFrequently:true});const h=[];
+ loop=setInterval(()=>{if(!v.videoWidth)return;cx.drawImage(v,0,0,64,48);const d=cx.getImageData(0,0,64,48).data;let s=0;for(let i=0;i<d.length;i+=4)s+=0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2];
+  const l=s/(d.length/4);$("#lum").textContent=l.toFixed(1);h.push(+l.toFixed(1));if(h.length>20)h.shift();r.brilhoRecente=h.slice();show()},300)}
+function stopAll(){clearInterval(loop);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+$("#bf").onclick=()=>testar("frontal");$("#bt").onclick=()=>testar("traseira");
+$("#bc").onclick=async()=>{try{await navigator.clipboard.writeText($("#out").textContent);$("#bc").textContent="Copiado ✓"}catch(e){const r=document.createRange();r.selectNode($("#out"));getSelection().removeAllRanges();getSelection().addRange(r);$("#bc").textContent="Selecionei o texto: use Copiar"}};
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$("#st").innerHTML='<b class="no">Este navegador não dá acesso à câmera.</b>'}
+</script>
+</body>
+</html>
