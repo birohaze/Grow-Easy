@@ -69,9 +69,9 @@ nav.tabs{border-top:0!important;box-shadow:0 -10px 28px #000a}.top{border-bottom
 .banner{box-shadow:0 6px 18px #0006}
 .calk{margin-top:6px}
 </style>
-<script src="config.js?v=1797199969"></script>
+<script src="config.js?v=1797207172"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797199969"></script>
+<script src="supa.js?v=1797207172"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -100,11 +100,17 @@ nav.tabs button[aria-current=true]{color:#fff}nav.tabs svg{width:22px;height:22p
 .day::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--ph,transparent)}
 .day .dw{font-size:11px;color:var(--mute);margin-top:4px}.day .dn{font-family:"Barlow Semi Condensed",sans-serif;font-size:20px;font-weight:700;line-height:1.1}
 .day .mk{font-size:8.5px;letter-spacing:-.1px;font-weight:700;min-height:14px;color:var(--warn);white-space:nowrap}
-.dots{display:flex;gap:3px;min-height:6px}.day .dot{width:6px;height:6px;border-radius:50%}.d-rega{background:#7b4fc9}.d-man{background:#e0a458}.d-hoje{background:#fff}
+.dots{display:flex;gap:3px;min-height:6px}.day .dot,.mday .dot{width:6px;height:6px;border-radius:50%}.d-rega{background:#7b4fc9}.d-man{background:#e0a458}.d-hoje{background:#fff}
 .day.past{opacity:.5}.day.today{border-color:#fff}.day.sel{background:#3a3a3a;border-color:#fff;opacity:1}.day.sel .dw,.day.sel .mk{color:#fff}
 .day.done .d-rega{background:#4a3a66}
 .cnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .cnt>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.calt{display:block;margin:6px auto -6px;width:44px;height:26px;border:0;border-radius:13px;background:#232323;color:#aaa;cursor:pointer;padding:0}.calt svg{width:18px;height:18px;vertical-align:middle}
+.mcal{margin-top:10px}.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mhd b{font:700 17px "Barlow Semi Condensed",sans-serif}.mnav{width:38px;height:34px;border:0;border-radius:10px;background:#232323;color:#ddd;font-size:22px;line-height:1;cursor:pointer}
+.mgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mwd{text-align:center;font-size:11px;color:var(--mute);padding:2px 0}
+.mday{position:relative;overflow:hidden;border:0;border-radius:10px;background:linear-gradient(180deg,#252525,#1a1a1a);color:var(--ink);min-height:54px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+.mday::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--ph,transparent)}.mday .mn{font:700 17px "Barlow Semi Condensed",sans-serif;line-height:1.1;margin-top:3px}.mday .mk{font-size:8px;font-weight:700;color:var(--warn);min-height:10px;line-height:10px;white-space:nowrap}
+.mday .dots{display:flex;gap:3px;min-height:6px}.mday.past{opacity:.5}.mday.today{box-shadow:inset 0 0 0 2px #fff}.mday.sel{background:linear-gradient(180deg,#444,#333);box-shadow:inset 0 0 0 2px #fff;opacity:1}
 .hojeb{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border:0;border-radius:17px;background:#2c2c2c;color:#ddd;font:600 13px Barlow,sans-serif;cursor:pointer}.hojeb svg{width:15px!important;height:15px!important;color:currentColor!important}.hojeb.on{background:#fff;color:#000}
 .luz{display:flex;gap:10px;align-items:center;margin-top:8px;padding:7px 12px;border-radius:12px;background:linear-gradient(180deg,#252525,#1b1b1b)}.luz svg{width:20px;height:20px;flex:none;color:#f1d27a}.luz b{display:block;font-size:13px}.luz span{display:block;font-family:"Barlow Semi Condensed",sans-serif;font-size:17px;font-weight:700;line-height:1.15}.luz em{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--mute)}.luz small{display:block;font-size:12px;color:var(--mute)}
 .cnt.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cnt .ce{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:2px}.cnt.c3>div{padding:10px}.cnt.c3 .cn{font-size:30px}
@@ -345,6 +351,26 @@ function appHTML(a,c,showDate=true){
  return `<div class="app ${dn?"done":""}"><div class="apph ${a.fase}"><span>${head}${dn&&S.tab==="cronograma"?" · ✓":""}</span>${edt}</div>${rows}${obs?`<div class="obs">${obs}</div>`:""}${cob}${btn}</div>`;
 }
 
+const legenda=()=>`<div class="calk"><span><i style="background:var(--veg)"></i>Vega</span><span><i style="background:var(--flo)"></i>Floração</span><span><i style="background:var(--wat)"></i>Só água</span><span><b class="lg" style="background:#7b4fc9"></b>Tarefa</span><span><b class="lg" style="background:var(--warn)"></b>Anotação</span><span><b class="lg" style="background:#fff"></b>Hoje</span></div>`;
+const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+try{S.calOpen=localStorage.getItem("grow_cal")==="1"}catch(e){}
+function calArea(c){const seta=`<button class="calt" data-caltog aria-label="${S.calOpen?"Recolher calendário":"Expandir calendário"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${S.calOpen?"M6 15l6-6 6 6":"M6 9l6 6 6-6"}"/></svg></button>`;
+ return (S.calOpen?monthCal(c):strip(c))+seta}
+function monthCal(c){
+ const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+9; const t=today(); const end=addD(c.transplante,7*tot);
+ if(!S.calMes) S.calMes=(S.sel||t).slice(0,7);
+ const [Y,M]=S.calMes.split("-").map(Number); const first=`${Y}-${String(M).padStart(2,"0")}-01`; const nDias=new Date(Y,M,0).getDate(); const off=new Date(Y,M-1,1).getDay();
+ const pl=plano(c), mn=manejos(c), cbs=coberturas(c), lts=luzTarefas(c), ags=regasAgua(c); const by={}; pl.forEach(a=>{if(a.p.length)(by[a.data]=by[a.data]||[]).push(a)});
+ const notes={}; S.diario.filter(e=>e.ciclo===c.id).forEach(e=>notes[e.data]=1);
+ let h=`<div class="mcal"><div class="mhd"><button class="mnav" data-calmes="-1" aria-label="Mês anterior">‹</button><b>${MESES[M-1]} ${Y}</b><button class="mnav" data-calmes="1" aria-label="Próximo mês">›</button></div><div class="mgr">${["D","S","T","Q","Q","S","S"].map(x=>`<span class="mwd">${x}</span>`).join("")}`;
+ for(let i=0;i<off;i++) h+=`<span></span>`;
+ for(let n=1;n<=nDias;n++){const d=addD(first,n-1); const k=diff(c.transplante,d); const w=Math.floor(k/7)+1; const dentro=k>=0&&d<=end;
+  const ph=!dentro?"transparent":d===end?"#fff":(w<=nv?"var(--veg)":(w>tot-2?"var(--wat)":"var(--flo)"));
+  const mans=[...mn,...cbs,...lts,...ags].filter(x=>x.data===d); const aps=by[d]||[];
+  const tem=aps.length||mans.length; const dn=tem&&aps.every(a=>feito(a.key))&&mans.every(m=>feito(m.key));
+  const mk=d===end?"Colheita":d===addD(c.transplante,7*nv)?"Flip":k===0?"Transpl.":(cbs.some(x=>x.data===d)?"Cobert.":"");
+  h+=`<button class="mday ${d<t?"past":""} ${d===t?"today":""} ${d===S.sel?"sel":""} ${dn?"done":""}" data-day="${d}" style="--ph:${ph}" aria-label="${brw(d)}"><span class="mn">${n}</span><span class="mk">${mk}</span><span class="dots">${tem?`<span class="dot d-rega"></span>`:""}${notes[d]?`<span class="dot" style="background:var(--warn)"></span>`:""}${d===t?`<span class="dot d-hoje"></span>`:""}</span></button>`}
+ return h+`</div></div>`+legenda()}
 function strip(c){
  const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+9; const t=today();
  const start = t<c.transplante?t:c.transplante; const end=addD(c.transplante,7*tot);
@@ -360,7 +386,7 @@ function strip(c){
   const dt=parse(d);
   h+=`<button class="day ${d<t?"past":""} ${d===t?"today":""} ${d===S.sel?"sel":""} ${dn?"done":""}" data-day="${d}" style="--ph:${ph}" aria-label="${brw(d)}"><span class="dw">${d===t?"hoje":DOW[dt.getDay()]}</span><span class="dn">${dt.getDate()}</span><span class="mk">${esc(mk||(mans[0]?mans[0].nome:""))||(dt.getDate()===1?["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][dt.getMonth()]:"")}</span><span class="dots">${(aps.length||mans.length)?`<span class="dot d-rega"></span>`:""}${d===t?`<span class="dot d-hoje"></span>`:""}</span>${notes[d]?`<span style="position:absolute;top:8px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--warn)"></span>`:""}</button>`;
  }
- return h+`</div><div class="calk"><span><i style="background:var(--veg)"></i>Vega</span><span><i style="background:var(--flo)"></i>Floração</span><span><i style="background:var(--wat)"></i>Só água</span><span><b class="lg" style="background:#7b4fc9"></b>Tarefa</span><span><b class="lg" style="background:var(--warn)"></b>Anotação</span><span><b class="lg" style="background:#fff"></b>Hoje</span></div>`;
+ return h+`</div>`+legenda();
 }
 
 const hojeBtn=()=>`<button class="hojeb ${S.sel&&S.sel!==today()?"on":""}" data-hoje aria-label="Voltar para hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Hoje</button>`;
@@ -384,7 +410,7 @@ function vHoje(){
  if(manProx&&diff(t,manProx.data)>=0&&diff(t,manProx.data)<=2&&manProx.data!==sel) lemb.push(`${manProx.nome} em ${diff(t,manProx.data)===0?"hoje":diff(t,manProx.data)+" dia(s)"} (${brw(manProx.data)}).`);
  coberturas(c).forEach(x=>{const dd=diff(t,x.data);if(!feito(x.key)&&dd>=0&&dd<=prm().avisoAntes)lemb.push(dd===0?`Hoje: ${x.nome}.`:`${x.nome} em ${dd} dia(s) (${brw(x.data)}): separe os insumos secos.`)});
  return `<div class="card"><div class="row"><div class="grow"><div class="mut">${esc(c.nome||"Ciclo atual")}</div><div class="big">${dia>0?"Dia "+dia:"Faltam "+(1-dia)+" dias"}</div><div style="font-weight:600">${fase}</div></div></div>
- <div class="cnt c3"><div><span class="ce">Transplante</span><span class="cn">${dT>0?dT:(dT===0?"Hoje":-dT)}</span><span class="cl">${dT>0?(dT===1?"dia atrás":"dias atrás"):(dT===0?"":"dias para")}</span><span class="cd">${brw(c.transplante)}</span></div><div><span class="ce">Flip</span><span class="cn">${cFlip}</span><span class="cl">${lFlip}</span><span class="cd">${brw(flip)}</span></div><div><span class="ce">Colheita</span><span class="cn">${cCol}</span><span class="cl">${lCol}</span><span class="cd">${brw(colh)}</span></div></div>${(()=>{const L=luz(c,sel);return L?`<div class="luz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div class="grow"><span>PPFD ${L.max}</span><em>DLI ${fmt(dli(L.max,L.h))} com ${L.h} h de luz</em></div>${hojeBtn()}</div>`:`<div style="display:flex;justify-content:flex-end;margin-top:8px">${hojeBtn()}</div>`})()}${strip(c)}</div>
+ <div class="cnt c3"><div><span class="ce">Transplante</span><span class="cn">${dT>0?dT:(dT===0?"Hoje":-dT)}</span><span class="cl">${dT>0?(dT===1?"dia atrás":"dias atrás"):(dT===0?"":"dias para")}</span><span class="cd">${brw(c.transplante)}</span></div><div><span class="ce">Flip</span><span class="cn">${cFlip}</span><span class="cl">${lFlip}</span><span class="cd">${brw(flip)}</span></div><div><span class="ce">Colheita</span><span class="cn">${cCol}</span><span class="cl">${lCol}</span><span class="cd">${brw(colh)}</span></div></div>${(()=>{const L=luz(c,sel);return L?`<div class="luz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div class="grow"><span>PPFD ${L.max}</span><em>DLI ${fmt(dli(L.max,L.h))} com ${L.h} h de luz</em></div>${hojeBtn()}</div>`:`<div style="display:flex;justify-content:flex-end;margin-top:8px">${hojeBtn()}</div>`})()}${calArea(c)}</div>
  ${atras.length?`<div class="banner"><b>${atras.length} aplicação(ões) atrasada(s).</b> A mais antiga é de ${brw(atras[0].data)}: toque no dia no calendário para marcar.</div>`:""}
  ${lemb.length?`<div class="banner" style="background:#1e1e1e;color:#fff">${lemb.map(esc).join("<br>")}</div>`:""}
  ${(()=>{const D=datas(c);if(!D.colheita||D.colheita>t||D.secagemFim)return"";return `<div class="banner" style="background:#1e1e1e;color:#fff"><b>Secagem · dia ${diff(D.colheita,t)+1}</b><br>Alvo 18–20 °C e 55–62% UR, no escuro. Pronto quando o galho fino estala ao dobrar (10–14 dias).</div>`})()}
@@ -398,13 +424,13 @@ function vHoje(){
 
 function vCrono(){
  const c=ciclo(); if(!c) return vHoje();
- const pl=plano(c); const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+9; let h=`<div class="card"><p class="mut sm" style="margin:0">Cada bloco é uma semana, com as regas do dia A e do dia B. Toque em <b>Editar</b> numa rega para escolher os produtos, ou use <b>+ Rega dia A/B</b> num dia livre. As mudanças valem para todos os ciclos.</p></div>`;
+ const pl=plano(c); const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+9; if(!S.sel)S.sel=today(); let h=`<div class="card">${calArea(c)}</div><div class="card"><p class="mut sm" style="margin:0">Cada bloco é uma semana, com as regas do dia A e do dia B. Toque em <b>Editar</b> numa rega para escolher os produtos, ou use <b>+ Rega dia A/B</b> num dia livre. As mudanças valem para todos os ciclos.</p></div>`;
  for(let abs=1;abs<=tot;abs++){const isV=abs<=nv;const pre=isV?"V":"F";const w=isV?abs:abs-nv;
   const col=isV?"var(--veg)":(abs>tot-2?"var(--wat)":"var(--flo)");
   const ini=addD(c.transplante,7*(abs-1)), fim=addD(ini,6);
   const itens=[...pl.filter(a=>a.abs===abs).map(a=>({data:a.data,html:appHTML(a,c),d:a.d})),...manejos(c).filter(m=>m.abs===abs).map(m=>({data:m.data,html:manHTML(m,c),d:"M"})),...coberturas(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:cobHTML(x,c),d:"C"})),...luzTarefas(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:luzHTML(x,c),d:"L"})),...regasAgua(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:aguaHTML(x,c),d:"W"}))].sort((x,y)=>x.data<y.data?-1:x.data>y.data?1:0);
   const atual = today()>=ini&&today()<=fim;
-  h+=`<section class="wkg ${atual?"now":""}" style="--ph:${col}"><div class="wkt"><span class="wkn">${isV?"Vega":"Floração"} · Semana ${w}</span><span class="mut sm">${br(ini)} – ${br(fim)}${atual?" · esta semana":""}</span></div>`;
+  h+=`<section class="wkg ${atual?"now":""}" id="wk${abs}" style="--ph:${col}"><div class="wkt"><span class="wkn">${isV?"Vega":"Floração"} · Semana ${w}</span><span class="mut sm">${br(ini)} – ${br(fim)}${atual?" · esta semana":""}</span></div>`;
   itens.forEach((it,i)=>{ if(i>0){const gap=diff(itens[i-1].data,it.data);h+=`<div class="lnk"><span>${gap>0?gap+" dia(s) depois":"mesmo dia"}</span></div>`}
    h+=`<div class="wki"><div class="wkd">${it.d==="W"?"Água":it.d==="L"?"Luz":it.d==="C"?"Cobertura":it.d==="M"?"Manejo":(it.d==="-"?"Semana toda":"Dia "+it.d)} · ${brw(it.data)}</div>${it.html}</div>`});
   const livres=["A","B"].filter(d=>!pl.some(a=>a.abs===abs&&a.d===d));
@@ -739,8 +765,11 @@ document.addEventListener("click",ev=>{
  if(t.hasAttribute("data-snew")){document.body.insertAdjacentHTML("beforeend",formSeco());return}
  if(t.hasAttribute("data-mnew")){const id="c-"+uid();const o={id,custom:true,nome:"Nova tarefa",fase:"Flora",semana:1,dia:1,desc:"",ativo:true};S.manejo[id]=o;salvar("manejo",id,o);toast("Tarefa criada: edite os campos");return render()}
  if(t.dataset.preset){const n=t.dataset.preset;const o={...(S.prod[pid(n)]||{})};delete o.dose;S.prod[pid(n)]=o;salvar("produtos",pid(n),{...o,nome:n,id:pid(n)}).then(()=>toast("Dose padrão"));return render();}
- if(t.dataset.hoje!==undefined){S.sel=today();S.keepScroll=false;render();const cal=$("#cal"),el=cal&&cal.querySelector(".today");if(cal&&el)cal.scrollTo({left:el.offsetLeft-cal.clientWidth/2+el.clientWidth/2,behavior:"smooth"});return}
- if(t.dataset.day){S.sel=t.dataset.day;S.keepScroll=true;return render();}
+ if(t.dataset.caltog!==undefined){S.calOpen=!S.calOpen;S.calMes=(S.sel||today()).slice(0,7);try{localStorage.setItem("grow_cal",S.calOpen?"1":"0")}catch(e){}S.keepScroll=true;return render()}
+ if(t.dataset.calmes){const [y,m]=S.calMes.split("-").map(Number);const dt=new Date(y,m-1+Number(t.dataset.calmes),1);S.calMes=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0");S.keepScroll=true;return render()}
+ if(t.dataset.hoje!==undefined){S.calMes=today().slice(0,7);S.sel=today();S.keepScroll=false;render();const cal=$("#cal"),el=cal&&cal.querySelector(".today");if(cal&&el)cal.scrollTo({left:el.offsetLeft-cal.clientWidth/2+el.clientWidth/2,behavior:"smooth"});return}
+ if(t.dataset.day){S.sel=t.dataset.day;S.calMes=S.sel.slice(0,7);S.keepScroll=true;render();
+  if(S.tab==="cronograma"){const c=ciclo();if(c){const k=diff(c.transplante,S.sel);const sec=document.getElementById("wk"+(Math.floor(k/7)+1));if(sec&&k>=0)sec.scrollIntoView({behavior:"smooth",block:"start"})}}return}
  if(t.dataset.go){if(t.dataset.go==="ciclo"){S.sub="ciclo";return go("config")}return go(t.dataset.go);}
  if(t.dataset.sub){S.sub=t.dataset.sub;render();window.scrollTo(0,0);return;}
  if(t.hasAttribute("data-open")){$("#drw")?.classList.add("open");return}
