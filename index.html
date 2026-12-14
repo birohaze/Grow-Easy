@@ -69,9 +69,9 @@ nav.tabs{border-top:0!important;box-shadow:0 -10px 28px #000a}.top{border-bottom
 .banner{box-shadow:0 6px 18px #0006}
 .calk{margin-top:6px}
 </style>
-<script src="config.js?v=1797210489"></script>
+<script src="config.js?v=1797210846"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797210489"></script>
+<script src="supa.js?v=1797210846"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -106,7 +106,7 @@ nav.tabs button[aria-current=true]{color:#fff}nav.tabs svg{width:22px;height:22p
 .cnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .cnt>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
 .stk{width:11px;height:11px;flex:none}.stk.ok{color:#5fbf55}.stk.no{color:#ff6b5e}.day.past .stk,.mday.past .stk{opacity:1}.day.past:has(.stk.no),.mday.past:has(.stk.no){opacity:.8}
-.prog{padding-top:14px;padding-bottom:14px}.pgv{font:700 26px "Barlow Semi Condensed",sans-serif;color:#fff}.pgb{height:12px;border-radius:6px;background:#1a1a1a;overflow:hidden;margin-top:6px;box-shadow:inset 0 1px 2px #0008}.pgb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#3d7f35,#6bc75c);transition:width .4s}
+.prog{padding:9px 14px 11px!important}.pgr{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--mute)}.pgr em{font-style:normal;font-weight:500;margin-left:4px;opacity:.8}.pgr b{font:700 15px "Barlow Semi Condensed",sans-serif;color:#fff}.pgb{height:5px;border-radius:3px;background:#0f0f0f;overflow:hidden;margin-top:6px}.pgb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#3d7f35,#6bc75c);transition:width .4s}
 .calt{display:block;margin:6px auto -6px;width:44px;height:26px;border:0;border-radius:13px;background:#232323;color:#aaa;cursor:pointer;padding:0}.calt svg{width:18px;height:18px;vertical-align:middle}
 .mcal{margin-top:10px}.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mhd b{font:700 17px "Barlow Semi Condensed",sans-serif}.mnav{width:38px;height:34px;border:0;border-radius:10px;background:#232323;color:#ddd;font-size:22px;line-height:1;cursor:pointer}
 .mgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mwd{text-align:center;font-size:11px;color:var(--mute);padding:2px 0}
@@ -396,9 +396,7 @@ function strip(c){
 function progresso(c){
  const keys=[...plano(c).filter(a=>a.p.length).map(a=>a.key),...manejos(c).map(x=>x.key),...coberturas(c).map(x=>x.key),...luzTarefas(c).map(x=>x.key),...regasAgua(c).map(x=>x.key)];
  const tot=keys.length; if(!tot) return ""; const ok=keys.filter(k=>feito(k)).length; const pct=Math.round(ok/tot*100);
- return `<div class="card prog"><div class="row" style="align-items:baseline"><span class="grow mut" style="font-weight:600">Progresso do ciclo</span><b class="pgv">${pct}%</b></div>
- <div class="pgb" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
- <div class="mut sm" style="margin-top:6px">${ok} de ${tot} tarefas feitas</div></div>`}
+ return `<div class="card prog"><div class="pgr"><span>Progresso do ciclo <em>${ok}/${tot}</em></span><b>${pct}%</b></div><div class="pgb" role="progressbar" aria-label="Progresso do ciclo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div>`}
 const hojeBtn=()=>`<button class="hojeb ${S.sel&&S.sel!==today()?"on":""}" data-hoje aria-label="Voltar para hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Hoje</button>`;
 function vHoje(){
  const c=ciclo();
