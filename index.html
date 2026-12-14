@@ -69,9 +69,9 @@ nav.tabs{border-top:0!important;box-shadow:0 -10px 28px #000a}.top{border-bottom
 .banner{box-shadow:0 6px 18px #0006}
 .calk{margin-top:6px}
 </style>
-<script src="config.js?v=1797223547"></script>
+<script src="config.js?v=1797223829"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797223547"></script>
+<script src="supa.js?v=1797223829"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -112,12 +112,12 @@ nav.tabs button[aria-current=true]{color:#fff}nav.tabs svg{width:22px;height:22p
 .medb{padding:0 10px;margin-right:6px}.mlf{position:fixed;inset:0;z-index:60;background:#777;overflow:hidden;color:#fff}.mlf video{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) saturate(.6);transform:scaleX(-1)}.mlveil{position:absolute;inset:0;background:#0003}
 .mlb{position:absolute;top:calc(16px + env(safe-area-inset-top));width:56px;height:56px;border-radius:50%;border:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}.mlb svg{width:26px;height:26px}.mlbadge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#e74c3c;color:#fff;font:700 13px/22px Barlow,sans-serif;font-style:normal}
 .mlbox{position:absolute;left:10%;right:10%;top:50%;transform:translateY(-50%);aspect-ratio:1/1;max-height:62vh;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:1;touch-action:pan-y}
-.mlbox .cn{position:absolute;width:26px;height:26px;border:3px solid #f0a03a}.cn.tl{top:0;left:0;border-right:0;border-bottom:0;border-top-left-radius:8px}.cn.tr{top:0;right:0;border-left:0;border-bottom:0;border-top-right-radius:8px}.cn.bl{bottom:0;left:0;border-right:0;border-top:0;border-bottom-left-radius:8px}.cn.br{bottom:0;right:0;border-left:0;border-top:0;border-bottom-right-radius:8px}
-.mlpill{background:#f0a03a;color:#fff;font:700 15px Barlow,sans-serif;letter-spacing:.8px;padding:6px 14px;border-radius:7px;margin-bottom:8px}
-#mlnum{font:300 76px/1 Barlow,sans-serif;letter-spacing:1px}.mllab{font:500 24px Barlow,sans-serif;letter-spacing:1.5px;margin-top:8px}.mlun{font-size:14px;opacity:.9;letter-spacing:.5px;text-align:center}
+.mlring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.mlring circle{fill:none;stroke-width:3}.mlring .trk{stroke:#ffffff30}.mlring .arc{stroke:#6bc75c;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .4s,stroke .4s}
+.mlpill{display:inline-flex;align-items:center;gap:6px;background:#0009;color:#6bc75c;font:700 13px Barlow,sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:6px}
+#mlnum{font:700 72px/1 "Barlow Semi Condensed",sans-serif}.mlf.lock #mlnum{color:#6bc75c}.mllab{font:500 24px Barlow,sans-serif;letter-spacing:1.5px;margin-top:8px}.mlun{font-size:14px;opacity:.9;letter-spacing:.5px;text-align:center}
 .mldots{display:flex;gap:10px;margin-top:12px}.mldots button{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff70;padding:0;cursor:pointer}.mldots button.on{background:#fff}
 .mlst{min-height:20px;margin-top:10px;font-size:13px;text-align:center;padding:0 8px}
-.mlsave{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);width:76px;height:76px;border-radius:50%;background:#000;border:4px solid #fff;color:#f5d76e;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}.mlsave svg{width:32px;height:32px}.mlsave:disabled{opacity:.5}
+.mlb:disabled{opacity:.45}.mlholdw{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}.mlhold{width:96px;height:96px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 35%,#5fb553,#2f6e28);color:#fff;box-shadow:0 6px 20px #0008,inset 0 0 0 4px #ffffff30;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s}.mlhold svg{width:36px;height:36px;pointer-events:none}.mlhold.on{transform:scale(.92);background:radial-gradient(circle at 50% 35%,#fff,#cfe9c9);color:#2f6e28;box-shadow:0 0 0 8px #6bc75c55,0 6px 20px #0008}#mlholdt{font-size:13px;font-weight:600;text-shadow:0 1px 4px #000}
 .mlsheet{position:absolute;inset:0;z-index:3;background:#0007;display:flex;align-items:flex-end}.mlsheet[hidden]{display:none}.mlsh-in{width:100%;background:#161616;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 .calt{display:block;margin:6px auto -6px;width:44px;height:26px;border:0;border-radius:13px;background:#232323;color:#aaa;cursor:pointer;padding:0}.calt svg{width:18px;height:18px;vertical-align:middle}
 .mcal{margin-top:10px}.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mhd b{font:700 17px "Barlow Semi Condensed",sans-serif}.mnav{width:38px;height:34px;border:0;border-radius:10px;background:#232323;color:#ddd;font-size:22px;line-height:1;cursor:pointer}
@@ -418,17 +418,20 @@ function formMedidor(){const c=ciclo();const L=c?luz(c,S.sel||today()):null;ML.p
  return `<div class="mlf" id="md"><video id="mlv" playsinline muted></video><div class="mlveil"></div>
  <button class="mlb" style="left:16px" data-x aria-label="Fechar">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
  <button class="mlb" style="right:16px" id="mlcfg" aria-label="Calibração">${ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')}${kLuz()?"":`<i class="mlbadge">1</i>`}</button>
- <button class="mlb" style="right:16px;top:calc(84px + env(safe-area-inset-top))" id="mlinfo" aria-label="Como medir">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')}</button>
- <div class="mlbox" id="mlpg"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
-  <span class="mlpill">Medidor PAR</span><b id="mlnum">–</b><span id="mllab" class="mllab">PPFD</span><span id="mlun" class="mlun">µmol/m²/s</span>
+ <button class="mlb" style="right:16px;top:calc(84px + env(safe-area-inset-top))" id="mlsave" aria-label="Salvar leitura no diário" disabled>${ic('<path d="M6 3h12v18l-6-4-6 4z"/>')}</button>
+ <button class="mlb" style="right:16px;top:calc(152px + env(safe-area-inset-top))" id="mlinfo" aria-label="Como medir">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')}</button>
+ <div class="mlbox" id="mlpg"><svg class="mlring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" class="trk"/><circle cx="100" cy="100" r="92" class="arc" id="mlarc" pathLength="100" stroke-dasharray="0 100"/></svg>
+  <span class="mlpill"><svg viewBox="-256 -256 512 512" width="14" height="14"><g transform="translate(0,70)" fill="currentColor"><path d="M0 0C46-66 32-152 0-190C-32-152-46-66 0 0Z"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" transform="rotate(-35)"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" transform="rotate(35)"/></g></svg>Luz PAR</span><b id="mlnum">–</b><span id="mllab" class="mllab">PPFD</span><span id="mlun" class="mlun">µmol/m²/s</span>
   <div class="mldots">${[0,1,2].map(k=>`<button data-mlpg="${k}" class="${k===ML.pg?"on":""}" aria-label="Página ${k+1}"></button>`).join("")}</div>
   <div id="mlst" class="mlst">Abrindo a câmera…</div></div>
- <button class="mlsave" id="mlsave" aria-label="Salvar leitura no diário" disabled>${ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>')}</button>
+ <div class="mlholdw"><button class="mlhold" id="mlhold" aria-label="Segure para travar a leitura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><span id="mlholdt">Segure para travar</span></div>
  <div class="mlsheet" id="mlsh" hidden><div class="mlsh-in"><div id="mlshc"></div><button class="btn" id="mlshx" style="width:100%;margin-top:12px">Fechar</button></div></div>
  </div>`}
 const ML_CAL=()=>`<h3 style="margin:0 0 6px">Calibração ${kLuz()?"(feita)":"(necessária)"}</h3><p class="mut sm" style="margin:0 0 10px">Coloque o celular num ponto onde você sabe o PPFD real (leitura do Photone, de um medidor emprestado ou do mapa de PPFD do fabricante da luz na mesma altura) e digite o valor. Fica salvo só neste celular. Refaça se trocar de difusor.</p><div class="estr" style="grid-template-columns:1fr 110px"><input id="mlref" inputmode="decimal" placeholder="PPFD real, ex.: 600"><button class="btn pri" id="mlcalb" type="button">Calibrar</button></div>`;
 const ML_INFO=`<h3 style="margin:0 0 6px">Como medir</h3><p class="mut sm" style="margin:0">1. Deite o celular na altura das copas, com a <b>câmera frontal virada para a luz</b>.<br>2. Cubra a lente com um difusor (sulfite branca ou sacola plástica branca dobrada), sempre o mesmo.<br>3. Não mexa até o número parar de variar.<br>4. Deslize ou toque nos pontinhos para ver PPFD, DLI e % do alvo. O botão de sol salva a leitura no diário.</p>`;
 async function abrirMedidor(){document.body.insertAdjacentHTML("beforeend",formMedidor());const st=$("#mlst");document.body.style.overflow="hidden";
+ const hb=$("#mlhold"),ht=$("#mlholdt");const trava=on=>{ML.lock=on;hb.classList.toggle("on",on);ht.textContent=on?"Travado · solte para continuar":"Segure para travar";$(".mlf").classList.toggle("lock",on);if(on){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}mostraLuz(true)};
+ hb.addEventListener("pointerdown",e=>{e.preventDefault();hb.setPointerCapture?.(e.pointerId);trava(true)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>hb.addEventListener(ev,()=>{if(ML.lock)trava(false)}));hb.addEventListener("contextmenu",e=>e.preventDefault());
  let x0=null;const pgb=$("#mlpg");pgb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});pgb.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<40)return;ML.pg=(ML.pg+(dx<0?1:2))%3;document.querySelectorAll("[data-mlpg]").forEach(x=>x.classList.toggle("on",+x.dataset.mlpg===ML.pg));mostraLuz()});
  try{ML.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false})}catch(e){st.innerHTML=`<span style="color:#ff6b5e">Não foi possível abrir a câmera.</span> Permita o acesso à câmera para este site.`;return}
  const v=$("#mlv");v.srcObject=ML.st;await v.play().catch(()=>{});
@@ -450,7 +453,7 @@ async function abrirMedidor(){document.body.insertAdjacentHTML("beforeend",formM
 async function aplicaExp(tr,primeira){const c={exposureMode:"manual",exposureTime:ML.t};if(ML.cap.iso)c.iso=ML.iso;
  if(primeira&&(ML.cap.whiteBalanceMode||[]).includes("manual")&&ML.cap.colorTemperature)c.whiteBalanceMode="manual",c.colorTemperature=Math.min(ML.cap.colorTemperature.max,Math.max(ML.cap.colorTemperature.min,5000));
  try{await tr.applyConstraints({advanced:[c]})}catch(e){try{delete c.whiteBalanceMode;delete c.colorTemperature;await tr.applyConstraints({advanced:[c]})}catch(e2){}}ML.settle=3}
-function mostraLuz(){const k=kLuz(),c=ciclo(),L=c?luz(c,S.sel||today()):null,st=$("#mlst");if(!st)return;
+function mostraLuz(force){if(ML.lock&&!force)return;const k=kLuz(),c=ciclo(),L=c?luz(c,S.sel||today()):null,st=$("#mlst");if(!st)return;
  const num=$("#mlnum"),lab=$("#mllab"),un=$("#mlun");
  if(ML.hist.length<3){st.textContent="Medindo…";return}
  if(!k){num.textContent=fmt(ML.E,ML.E<10?2:1);lab.textContent="Leitura relativa";un.textContent="sem calibração";st.textContent="Toque na engrenagem para calibrar";$("#mlsave").disabled=true;return}
@@ -459,8 +462,10 @@ function mostraLuz(){const k=kLuz(),c=ciclo(),L=c?luz(c,S.sel||today()):null,st=
  if(pg===0){num.textContent=ppfd;lab.textContent="PPFD";un.textContent="µmol/m²/s"}
  else if(pg===1){num.textContent=fmt(dl,1);lab.textContent="DLI";un.textContent=`mol/m²/dia · ${h} h de luz`}
  else{num.textContent=L?Math.round(ppfd/L.max*100)+"%":"–";lab.textContent="Do alvo";un.textContent=L?`alvo desta semana: PPFD ${L.max}`:"sem ciclo ativo"}
+ const arc=$("#mlarc");if(arc&&L){const r=ppfd/L.max;arc.setAttribute("stroke-dasharray",`${Math.min(100,r/1.5*100)} 100`);arc.style.stroke=r<0.85?"#e0b25a":r>1.1?"#ff6b5e":"#6bc75c"}
+ if(ML.lock){st.innerHTML="<b>Leitura travada</b>";return}
  if(L){const r=ppfd/L.max;st.innerHTML=r<0.85?"Abaixo do alvo: aproxime a luz":r>1.1?"Acima do alvo: afaste a luz":"Dentro do alvo"}else st.textContent=""}
-function fechaMedidor(){document.body.style.overflow="";clearInterval(ML.loop);ML.loop=null;if(ML.st)ML.st.getTracks().forEach(t=>t.stop());ML.st=null}
+function fechaMedidor(){ML.lock=false;document.body.style.overflow="";clearInterval(ML.loop);ML.loop=null;if(ML.st)ML.st.getTracks().forEach(t=>t.stop());ML.st=null}
 const hojeBtn=()=>`<button class="hojeb ${S.sel&&S.sel!==today()?"on":""}" data-hoje aria-label="Voltar para hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Hoje</button>`;
 function vHoje(){
  const c=ciclo();
