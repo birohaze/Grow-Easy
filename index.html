@@ -69,9 +69,9 @@ nav.tabs{border-top:0!important;box-shadow:0 -10px 28px #000a}.top{border-bottom
 .banner{box-shadow:0 6px 18px #0006}
 .calk{margin-top:6px}
 </style>
-<script src="config.js?v=1797207172"></script>
+<script src="config.js?v=1797210145"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797207172"></script>
+<script src="supa.js?v=1797210145"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -105,6 +105,7 @@ nav.tabs button[aria-current=true]{color:#fff}nav.tabs svg{width:22px;height:22p
 .day.done .d-rega{background:#4a3a66}
 .cnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .cnt>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.stk{width:11px;height:11px;flex:none}.stk.ok{color:#5fbf55}.stk.no{color:#ff6b5e}.day.past .stk,.mday.past .stk{opacity:1}.day.past:has(.stk.no),.mday.past:has(.stk.no){opacity:.8}
 .calt{display:block;margin:6px auto -6px;width:44px;height:26px;border:0;border-radius:13px;background:#232323;color:#aaa;cursor:pointer;padding:0}.calt svg{width:18px;height:18px;vertical-align:middle}
 .mcal{margin-top:10px}.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mhd b{font:700 17px "Barlow Semi Condensed",sans-serif}.mnav{width:38px;height:34px;border:0;border-radius:10px;background:#232323;color:#ddd;font-size:22px;line-height:1;cursor:pointer}
 .mgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mwd{text-align:center;font-size:11px;color:var(--mute);padding:2px 0}
@@ -119,7 +120,7 @@ nav.tabs button[aria-current=true]{color:#fff}nav.tabs svg{width:22px;height:22p
 .apph.Man{background:#5c4418}.apph.Luz{background:#5a4c14}.apph.Cob{background:#4a3524}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
 .seg button{min-height:40px;border:0;border-radius:9px;background:none;color:var(--mute);font-weight:600;font-size:13px;cursor:pointer}.seg button[aria-current=true]{background:#2e2e2e;color:#fff}
-.calk{display:flex;gap:4px;flex-wrap:nowrap;justify-content:space-between;font-size:11px;letter-spacing:-.1px;color:var(--mute);margin-top:2px;white-space:nowrap}.calk span{flex:none}.calk i{display:inline-block;width:8px;height:3px;border-radius:2px;margin-right:3px;vertical-align:middle}
+.calk{display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:center;font-size:11px;letter-spacing:-.1px;color:var(--mute);margin-top:2px;white-space:nowrap}.calk span{flex:none}.calk i{display:inline-block;width:8px;height:3px;border-radius:2px;margin-right:3px;vertical-align:middle}
 .big{font-family:"Barlow Semi Condensed",sans-serif;font-size:40px;font-weight:700;line-height:1}
 .app{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:10px}
 .apph{padding:10px 12px;color:#fff;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -351,7 +352,9 @@ function appHTML(a,c,showDate=true){
  return `<div class="app ${dn?"done":""}"><div class="apph ${a.fase}"><span>${head}${dn&&S.tab==="cronograma"?" · ✓":""}</span>${edt}</div>${rows}${obs?`<div class="obs">${obs}</div>`:""}${cob}${btn}</div>`;
 }
 
-const legenda=()=>`<div class="calk"><span><i style="background:var(--veg)"></i>Vega</span><span><i style="background:var(--flo)"></i>Floração</span><span><i style="background:var(--wat)"></i>Só água</span><span><b class="lg" style="background:#7b4fc9"></b>Tarefa</span><span><b class="lg" style="background:var(--warn)"></b>Anotação</span><span><b class="lg" style="background:#fff"></b>Hoje</span></div>`;
+const OK_SVG='<svg class="stk ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', NO_SVG='<svg class="stk no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+const statusDia=(d,t,tem,dn)=>!tem?"":(dn?OK_SVG:(d<t?NO_SVG:`<span class="dot d-rega"></span>`));
+const legenda=()=>`<div class="calk"><span><i style="background:var(--veg)"></i>Vega</span><span><i style="background:var(--flo)"></i>Floração</span><span><i style="background:var(--wat)"></i>Só água</span><span><b class="lg" style="background:#7b4fc9"></b>Tarefa</span><span><b style="color:#5fbf55">✓</b> Feito</span><span><b style="color:#e05a4f">✕</b> Atrasado</span><span><b class="lg" style="background:var(--warn)"></b>Anotação</span><span><b class="lg" style="background:#fff"></b>Hoje</span></div>`;
 const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 try{S.calOpen=localStorage.getItem("grow_cal")==="1"}catch(e){}
 function calArea(c){const seta=`<button class="calt" data-caltog aria-label="${S.calOpen?"Recolher calendário":"Expandir calendário"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${S.calOpen?"M6 15l6-6 6 6":"M6 9l6 6 6-6"}"/></svg></button>`;
@@ -369,7 +372,7 @@ function monthCal(c){
   const mans=[...mn,...cbs,...lts,...ags].filter(x=>x.data===d); const aps=by[d]||[];
   const tem=aps.length||mans.length; const dn=tem&&aps.every(a=>feito(a.key))&&mans.every(m=>feito(m.key));
   const mk=d===end?"Colheita":d===addD(c.transplante,7*nv)?"Flip":k===0?"Transpl.":(cbs.some(x=>x.data===d)?"Cobert.":"");
-  h+=`<button class="mday ${d<t?"past":""} ${d===t?"today":""} ${d===S.sel?"sel":""} ${dn?"done":""}" data-day="${d}" style="--ph:${ph}" aria-label="${brw(d)}"><span class="mn">${n}</span><span class="mk">${mk}</span><span class="dots">${tem?`<span class="dot d-rega"></span>`:""}${notes[d]?`<span class="dot" style="background:var(--warn)"></span>`:""}${d===t?`<span class="dot d-hoje"></span>`:""}</span></button>`}
+  h+=`<button class="mday ${d<t?"past":""} ${d===t?"today":""} ${d===S.sel?"sel":""} ${dn?"done":""}" data-day="${d}" style="--ph:${ph}" aria-label="${brw(d)}"><span class="mn">${n}</span><span class="mk">${mk}</span><span class="dots">${statusDia(d,t,tem,dn)}${notes[d]?`<span class="dot" style="background:var(--warn)"></span>`:""}${d===t?`<span class="dot d-hoje"></span>`:""}</span></button>`}
  return h+`</div></div>`+legenda()}
 function strip(c){
  const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+9; const t=today();
@@ -384,7 +387,7 @@ function strip(c){
   const mk = d===addD(c.transplante,7*nv)?"Flip":(k===0?"Transpl.":ev);
   const mans=[...mn.filter(m=>m.data===d),...cbs.filter(x=>x.data===d),...lts.filter(x=>x.data===d),...ags.filter(x=>x.data===d)]; const dn = (aps.length||mans.length)&&aps.every(a=>feito(a.key))&&mans.every(m=>feito(m.key));
   const dt=parse(d);
-  h+=`<button class="day ${d<t?"past":""} ${d===t?"today":""} ${d===S.sel?"sel":""} ${dn?"done":""}" data-day="${d}" style="--ph:${ph}" aria-label="${brw(d)}"><span class="dw">${d===t?"hoje":DOW[dt.getDay()]}</span><span class="dn">${dt.getDate()}</span><span class="mk">${esc(mk||(mans[0]?mans[0].nome:""))||(dt.getDate()===1?["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][dt.getMonth()]:"")}</span><span class="dots">${(aps.length||mans.length)?`<span class="dot d-rega"></span>`:""}${d===t?`<span class="dot d-hoje"></span>`:""}</span>${notes[d]?`<span style="position:absolute;top:8px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--warn)"></span>`:""}</button>`;
+  h+=`<button class="day ${d<t?"past":""} ${d===t?"today":""} ${d===S.sel?"sel":""} ${dn?"done":""}" data-day="${d}" style="--ph:${ph}" aria-label="${brw(d)}"><span class="dw">${d===t?"hoje":DOW[dt.getDay()]}</span><span class="dn">${dt.getDate()}</span><span class="mk">${esc(mk||(mans[0]?mans[0].nome:""))||(dt.getDate()===1?["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][dt.getMonth()]:"")}</span><span class="dots">${statusDia(d,t,aps.length||mans.length,dn)}${d===t?`<span class="dot d-hoje"></span>`:""}</span>${notes[d]?`<span style="position:absolute;top:8px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--warn)"></span>`:""}</button>`;
  }
  return h+`</div>`+legenda();
 }
