@@ -69,16 +69,16 @@ nav.tabs{border-top:0!important;box-shadow:0 -10px 28px #000a}.top{border-bottom
 .banner{box-shadow:0 6px 18px #0006}
 .calk{margin-top:6px}
 </style>
-<script src="config.js?v=1797222181"></script>
+<script src="config.js?v=1797222351"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797222181"></script>
+<script src="supa.js?v=1797222351"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
 <style>
 .top{background:var(--leafd);color:#fff;padding:18px 16px 14px;border-bottom:1px solid var(--line)}
 .top h1{font-size:28px}.top p{margin:2px 0 0;opacity:.85;font-size:14px}
-.topb{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 14px;margin-bottom:12px;border-bottom:2px solid #2a2a2a}.hamb{width:48px;height:48px;border:0;background:none;color:#fff;padding:6px;margin-left:-6px;cursor:pointer}.hamb svg{width:34px;height:34px}.logo{text-align:right;line-height:1;color:#fff}.logo b{display:block;font:800 30px/0.86 "Barlow Semi Condensed",sans-serif;letter-spacing:.5px}.logo small{display:block;font:500 11px Barlow,sans-serif;color:#cfcfcf;margin-top:3px;letter-spacing:.2px}
+.topb{display:flex;align-items:center;justify-content:space-between;padding:0 2px 8px;margin-bottom:10px;border-bottom:1px solid #2a2a2a}.hamb{width:40px;height:40px;border:0;background:none;color:#fff;padding:5px;margin-left:-5px;cursor:pointer}.hamb svg{width:28px;height:28px}.logo{display:flex;align-items:center;gap:8px;color:#fff}.lgi{width:34px;height:34px;flex:none}.logo b{display:block;text-align:left;font:800 19px/0.88 "Barlow Semi Condensed",sans-serif;letter-spacing:.4px}
 main{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
 .card h2{font-size:22px;margin-bottom:8px}.card h3{font-size:18px}
@@ -767,7 +767,7 @@ function render(){
   if(keep!=null&&S.keepScroll){cal.scrollLeft=keep}else if(el){cal.scrollLeft=el.offsetLeft-cal.clientWidth/2+el.clientWidth/2}}
  S.keepScroll=false;
 }
-function topo(){return `<header class="topb"><button class="hamb" data-open aria-label="Abrir menu de configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="butt"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="logo" aria-label="Grow Easy"><b>GROW<br>EASY</b><small>cultivo em solo vivo</small></div></header>`}
+function topo(){return `<header class="topb"><button class="hamb" data-open aria-label="Abrir menu de configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="butt"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="logo" aria-label="Grow Easy"><svg class="lgi" viewBox="-256 -256 512 512" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#6bc75c"/><stop offset="1" stop-color="#38852f"/></linearGradient></defs><rect x="-256" y="-256" width="512" height="512" rx="110" fill="#0b0b0b"/><g transform="translate(0,70)"><path d="M0 0C46-66 32-152 0-190C-32-152-46-66 0 0Z" fill="url(#lgg)"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" fill="url(#lgg)" transform="rotate(-35)"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" fill="url(#lgg)" transform="rotate(35)"/><path d="M0 0C30-42 21-96 0-120C-21-96-30-42 0 0Z" fill="url(#lgg)" transform="rotate(-75)"/><path d="M0 0C30-42 21-96 0-120C-21-96-30-42 0 0Z" fill="url(#lgg)" transform="rotate(75)"/><path d="M0 0V100" stroke="#38852f" stroke-width="14" stroke-linecap="round"/></g></svg><b>GROW<br>EASY</b></div></header>`}
 function go(t){S.tab=t;try{history.replaceState(null,"","#"+t)}catch(e){}render();window.scrollTo(0,0)}
 
 async function salvar(col,id,obj){ if(!S.db){toast("Sem armazenamento: não salvo");return false}
