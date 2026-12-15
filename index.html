@@ -173,7 +173,7 @@ html.v2 .stp{flex:none;font:700 12px "Inter",sans-serif;padding:4px 10px;border-
 html.v2 .stp.ok{background:#4c9a43;color:#fff}html.v2 .stp.no{background:#ff6b5e;color:#1a0605}html.v2 .stp.hj{background:#ffffff26;color:#fff}
 html.v2 .appf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}html.v2 .appf .edb2{flex:none;min-height:44px;padding:0 16px;background:#262626;color:#ddd}
 html.v2 .v2up{position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:6;width:52px;height:52px;border:0;border-radius:16px;background:#1d1d1de6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#6bc75c;box-shadow:inset 0 0 0 1px #6bc75c55,0 8px 22px #000b;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}html.v2 .v2up.on{opacity:1;transform:none;pointer-events:auto}html.v2 .v2up svg{width:26px;height:26px}
-html.v2 .wki.flash>.wkd{animation:wkflash 1.6s ease}@keyframes wkflash{0%,40%{color:#fff;background:#6bc75c40;border-radius:8px}100%{background:transparent}}html.v2 .wki>.wkd{padding:2px 6px;margin-left:-6px}
+html.v2 .wki{border-radius:16px}html.v2 .wki.flash{animation:wkglow 2.2s ease}html.v2 .wki.flash>.wkd{animation:wkflash 2.2s ease}@keyframes wkglow{0%,18%,46%{box-shadow:0 0 0 3px #6bc75c,0 0 26px #6bc75caa;background:#6bc75c1f}32%{box-shadow:0 0 0 2px #6bc75c55,0 0 8px #6bc75c33;background:transparent}100%{box-shadow:0 0 0 0 transparent;background:transparent}}@keyframes wkflash{0%,60%{color:#0b0b0b;background:#7fd174;border-radius:8px}100%{background:transparent}}html.v2 .wki>.wkd{padding:2px 6px;margin-left:-6px}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 #splash{position:fixed;inset:0;z-index:500;background:#0a0a0a;transition:opacity .45s ease,transform .45s ease}#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 50% 45%,#16291500 0%,#16291500 100%);background:radial-gradient(600px 500px at 50% 50%,#132412 0%,#0a0a0a 70%);opacity:0;animation:spfadebg 1.2s .3s ease forwards}@keyframes spfadebg{to{opacity:1}}
@@ -192,9 +192,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797375682"></script>
+<script src="config.js?v=1797375781"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797375682"></script>
+<script src="supa.js?v=1797375781"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
