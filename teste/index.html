@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grow Easy">
+
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Grow Easy · teste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caderno de campo do grower, direto, prático
+   IDEA: a folhinha de calendário da estufa, rolando dia a dia, em preto e cinza
+   PICTURE: a faixa de dias rolável com as marcações de rega + o painel do dia escolhido
+   COLOUR and TYPE: preto e cinzas escuros com letras brancas; verde para vega, laranja para floração e azul para água; Barlow Semi Condensed + Barlow
+   LAYOUT: coluna única de celular, abas fixas embaixo, cartões grandes de toque */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0a0a0a;--card:#151515;--card2:#1e1e1e;--ink:#f2f2f2;--mute:#9a9a9a;--line:#2c2c2c;--leaf:#333333;--leafd:#000000;--veg:#4c9a43;--flo:#d9822b;--wat:#5b8fe0;--warn:#e0a458;--soil:#1a1a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wkg{position:relative;margin:16px 0;padding:14px 12px 14px 18px;border-radius:18px;background:linear-gradient(180deg,#171717,#101010);box-shadow:inset 0 1px 0 #ffffff0a,0 10px 28px #0007}
+.wkg::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--ph)}
+.wkg.now{box-shadow:inset 0 0 0 1.5px #ffffff55,0 10px 28px #0007}
+.wkt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.wkn{font-family:"Barlow Semi Condensed",sans-serif;font-size:21px;font-weight:700}
+.wki .wkd{font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 0}.wki .app{margin-top:6px}
+.lnk{display:flex;align-items:center;gap:8px;margin:8px 0 0 14px;font-size:11px;color:var(--mute)}.lnk::before{content:"";width:2px;height:18px;background:var(--ph);opacity:.6;border-radius:2px}
+.topr{display:flex;align-items:center;gap:12px}
+.hamb{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:#ffffff14;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}.hamb svg{width:24px;height:24px}
+.crumb{cursor:default!important;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;border-radius:12px;background:#151515;color:var(--mute);padding:0 12px;margin-bottom:12px;font-size:14px;cursor:pointer;text-align:left}.crumb b{color:#fff}.crumb svg{width:20px;height:20px;flex:none;color:#fff}
+.drw{position:fixed;inset:0;z-index:40;pointer-events:none}.drw.open{pointer-events:auto}
+.mini{position:fixed;left:0;top:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:35;width:30px;padding:calc(16px + env(safe-area-inset-top)) 0 12px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#161616;box-shadow:3px 0 14px #0007}
+.mini button{width:30px;height:34px;border:0;background:none;color:#6f6f6f;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.mini button svg{width:15px;height:15px}.mini button.on{color:#fff}.mini button.on::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:2px;border-radius:0 2px 2px 0;background:#fff}
+body.cfgmode main{padding-left:40px}
+.drwb{position:absolute;inset:0;background:#0004;opacity:0;transition:opacity .2s}.drw.open .drwb{opacity:1}
+.drwp{position:absolute;top:0;bottom:0;left:0;width:min(78vw,300px);background:linear-gradient(180deg,#1b1b1b,#111);box-shadow:8px 0 24px #0007;padding:calc(16px + env(safe-area-inset-top)) 10px 16px;display:flex;flex-direction:column;gap:4px;transform:translateX(-102%);transition:transform .22s ease}
+.drw.open .drwp{transform:none}
+.drwt{font-family:"Barlow Semi Condensed",sans-serif;font-size:22px;font-weight:700;padding:4px 10px 12px}
+.drwp button{display:flex;align-items:center;gap:14px;min-height:52px;border:0;border-radius:12px;background:none;color:var(--mute);font-size:16px;font-weight:600;padding:0 12px;cursor:pointer;text-align:left}
+.drwp button svg{width:22px;height:22px;flex:none}.drwp button[aria-current=true]{background:linear-gradient(180deg,#3a3a3a,#2a2a2a);color:#fff}
+.etp{display:flex;flex-direction:column;gap:2px;margin:20px 0 0}.etp b{font-family:"Barlow Semi Condensed",sans-serif;font-size:17px}
+.opt{display:block;width:100%;text-align:left;border:0;border-radius:12px;background:#1f1f1f;color:var(--ink);padding:10px 12px;margin-top:6px;cursor:pointer;font-size:15px;line-height:1.35}.opt:active{background:#2c2c2c}
+.pls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}
+.eq{background:#1c1c1c;border-radius:12px;padding:4px 10px 10px;margin-top:10px}
+.stars{display:flex;gap:2px}.stars button{border:0;background:none;font-size:21px;line-height:1;color:#444;min-width:0;flex:1;max-width:32px;min-height:44px;cursor:pointer;padding:0}.stars button.on{color:#e0a458}
+.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:6px 6px 6px 0}.tb td{padding:8px 6px;vertical-align:top}.tb tbody tr:nth-child(odd) td{background:#ffffff07}.tb th{padding-left:6px}.tb td:not(:first-child),.tb th:not(:first-child){text-align:right;white-space:nowrap}
+/* teste de estilo: sem linhas finas, profundidade por tom e sombra */
+.card{border:0!important;background:linear-gradient(180deg,#1b1b1b,#141414);box-shadow:inset 0 1px 0 #ffffff0a,0 10px 28px #0007}
+.app{border:0!important;display:flex;flex-direction:column;gap:2px;background:#0c0c0c;box-shadow:0 6px 18px #0006}
+.app>*{border-top:0!important}
+.cnt>div{border:0!important;background:linear-gradient(180deg,#252525,#1b1b1b);box-shadow:inset 0 1px 0 #ffffff0d}
+.day{border:0!important;background:linear-gradient(180deg,#252525,#1a1a1a)}
+.day.today{box-shadow:inset 0 0 0 2px #fff}.day.sel{background:linear-gradient(180deg,#444,#333);box-shadow:inset 0 0 0 2px #fff}
+.btn{border:0!important;background:linear-gradient(180deg,#2a2a2a,#222)}.btn.pri,.btn.ok{background:linear-gradient(180deg,#3d3d3d,#2c2c2c)}
+input,select,textarea{border:0!important;background:#0d0d0d;box-shadow:inset 0 1px 3px #000c}
+nav.tabs{border-top:0!important;box-shadow:0 -10px 28px #000a}.top{border-bottom:0!important}
+.seg{border:0!important;background:#111}
+.entry{border-top:0!important;background:#1e1e1e;border-radius:10px;padding:12px;margin-top:8px}.entry:first-child{margin-top:0}
+.ck{border-top:0!important;background:#1c1c1c;border-radius:10px;padding:10px;margin-top:6px}
+.banner{box-shadow:0 6px 18px #0006}
+.calk{margin-top:6px}
+
+/* ===== v2 (teste) ===== */
+html.v2 body{font-family:"Inter",system-ui,sans-serif;background:radial-gradient(1200px 600px at 50% -200px,#1a2418 0%,#0a0a0a 55%) fixed,#0a0a0a}
+html.v2 h1,html.v2 h2,html.v2 h3,html.v2 .big,html.v2 .logo b,html.v2 #mlnum,html.v2 .mhd b,html.v2 .day .dn,html.v2 .mday .mn,html.v2 .pgv{font-family:"Sora",sans-serif!important;letter-spacing:-.3px}
+html.v2 .card{border-radius:22px;background:linear-gradient(180deg,#191919,#121212);box-shadow:inset 0 0 0 1px #ffffff0d,0 12px 30px #0008}
+html.v2 .btn{border-radius:14px}
+html.v2 nav.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:24px;background:#141414e6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px #ffffff12,0 12px 30px #000c;padding:6px 4px;padding-bottom:6px}
+html.v2 nav.tabs button{border-radius:18px;margin:0 3px}
+html.v2 nav.tabs button[aria-current="page"],html.v2 nav.tabs button[aria-current=true],html.v2 nav.tabs button.on{background:#ffffff14;color:#fff}
+html.v2 main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+html.v2 .v2hero{position:relative;border-radius:26px;padding:18px 18px 16px;margin-bottom:12px;overflow:hidden;background:linear-gradient(150deg,#22361f 0%,#152313 45%,#101410 100%);box-shadow:inset 0 0 0 1px #ffffff12,0 16px 36px #000a}
+html.v2 .v2hero.ph-flo{background:linear-gradient(150deg,#3b2a14 0%,#22180c 45%,#121010 100%)}
+html.v2 .v2hero.ph-wat{background:linear-gradient(150deg,#16283b 0%,#0f1b28 45%,#0e1114 100%)}
+html.v2 .v2top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+html.v2 .v2hi{font-size:14px;color:#ffffffb0}
+html.v2 .v2chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ffffff14;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v2 .v2main{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+html.v2 .v2dia{font:700 46px/1 "Sora",sans-serif;letter-spacing:-1.5px}
+html.v2 .v2fase{margin-top:6px;font-weight:600;color:#ffffffd0;font-size:15px}
+html.v2 .v2ring{position:relative;width:86px;height:86px;flex:none}
+html.v2 .v2ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+html.v2 .v2ring circle{fill:none;stroke-width:3.2}
+html.v2 .v2ring .t{stroke:#ffffff1c}
+html.v2 .v2ring .a{stroke:#6bc75c;stroke-linecap:round}
+html.v2 .ph-flo .v2ring .a{stroke:#f0a03a}
+html.v2 .ph-wat .v2ring .a{stroke:#6aa8e8}
+html.v2 .v2ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+html.v2 .v2ring b{font:700 19px "Sora",sans-serif}
+html.v2 .v2ring span{font-size:10px;color:#ffffffa0;text-transform:uppercase;letter-spacing:.6px}
+html.v2 .v2tl{position:relative;display:flex;gap:3px;height:8px;margin-top:16px}
+html.v2 .v2tl .s{border-radius:4px;height:100%}
+html.v2 .v2tl .veg{background:#4c9a43}html.v2 .v2tl .flo{background:#d98a2b}html.v2 .v2tl .wat{background:#4f8fd0}
+html.v2 .v2tl .mk{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 3px #0008}
+html.v2 .v2tll{display:flex;justify-content:space-between;font-size:11px;color:#ffffff80;margin-top:6px}
+html.v2 .v2cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+html.v2 .v2c{background:#00000040;border-radius:16px;padding:10px 10px 9px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px #ffffff0d}
+html.v2 .v2c b{font:700 22px/1.15 "Sora",sans-serif;margin-top:2px}
+html.v2 .v2cl{font-size:11px;color:#ffffffa0;text-transform:uppercase;letter-spacing:.6px}
+html.v2 .v2cd{font-size:12px;color:#ffffffb0;margin-top:2px}
+html.v2 .v2row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+html.v2 .v2tile{border:0;text-align:left;color:#fff;font:inherit;background:linear-gradient(180deg,#191919,#121212);border-radius:18px;padding:12px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px #ffffff0d}
+html.v2 button.v2tile{cursor:pointer}
+html.v2 .v2tile b{font:700 24px/1.15 "Sora",sans-serif;margin-top:4px}
+html.v2 .v2tl1{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px}
+html.v2 .v2tl2{font-size:12px;color:var(--mute);margin-top:2px}
+html.v2 .v2tile.bad{box-shadow:inset 0 0 0 1px #ff6b5e55;background:linear-gradient(180deg,#2a1513,#170d0c)}html.v2 .v2tile.bad b{color:#ff8a7f}
+html.v2 .v2tile.good b{color:#7fd174}
+html.v2 .v2av{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+html.v2 .v2av>div{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:16px;background:#1c1a12;box-shadow:inset 0 0 0 1px #e0b25a33;font-size:14px}
+html.v2 .v2av i{flex:none;width:22px;height:22px;border-radius:50%;background:#e0b25a;color:#000;font:700 13px/22px "Sora",sans-serif;text-align:center;font-style:normal}
+html.v2 .v2cal .luz{margin-top:0}
+html.v2 .v2dh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+html.v2 .v2dh h2{margin:0;font-size:24px}html.v2 .v2dh span{color:var(--mute);font-size:13px}
+html.v2 .v2vazio{padding:16px;border-radius:14px;background:#0f0f0f;color:var(--mute);text-align:center;font-size:14px}
+html.v2 .v2fab{position:fixed;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:6px;height:52px;padding:0 18px 0 14px;border:0;border-radius:26px;background:linear-gradient(180deg,#5fb553,#3d8a35);color:#fff;font:600 15px "Inter",sans-serif;box-shadow:0 10px 26px #000b;cursor:pointer}
+html.v2 .v2fab svg{width:22px;height:22px}
+html.v2 .app,html.v2 .est,html.v2 .mday,html.v2 .day{border-radius:16px}
+html.v2 .apph{font-family:"Sora",sans-serif}
+html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
+</style>
+<script src="../config.js?v=1797367587"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../supa.js?v=1797367587"></script>
+<script>window.GROW_V2=1;document.documentElement.classList.add("v2");</script>
+</head>
+<body>
+<style>
+.top{background:var(--leafd);color:#fff;padding:18px 16px 14px;border-bottom:1px solid var(--line)}
+.top h1{font-size:28px}.top p{margin:2px 0 0;opacity:.85;font-size:14px}
+.topb{display:flex;align-items:center;justify-content:space-between;padding:0 2px 4px;margin-bottom:8px}.hamb{width:34px;height:34px;border:0;background:none;color:#fff;padding:4px;margin-left:-4px;cursor:pointer}.hamb svg{width:24px;height:24px}.logo{display:flex;align-items:center;gap:7px;color:#fff}.lgi{width:28px;height:28px;flex:none}.logo b{display:block;text-align:left;font:800 16px/0.88 "Barlow Semi Condensed",sans-serif;letter-spacing:.4px}
+main{max-width:640px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2{font-size:22px;margin-bottom:8px}.card h3{font-size:18px}
+.mut{color:var(--mute);font-size:14px}.sm{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.pri{background:#2e2e2e;border-color:#4a4a4a;color:#fff}.btn.ok{background:#2e2e2e;border-color:#4a4a4a;color:#fff}
+.btn.dan{color:#c0392b}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.banner{background:#3a2a12;color:#f3d3a4;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+nav.tabs{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{border:0;background:none;min-height:60px;font-weight:600;font-size:10.5px;letter-spacing:-.1px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+nav.tabs button[aria-current=true]{color:#fff}nav.tabs svg{width:22px;height:22px}
+</style>
+
+<main id="app"><div class="card"><p class="mut">Carregando seus dados…</p></div></main>
+
+<style>
+.cal{display:flex;gap:5px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;margin:12px -4px 0;scrollbar-width:thin}
+.day{flex:0 0 calc((100% - 30px)/7);min-width:40px;scroll-snap-align:center;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:5px 0 7px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;position:relative;overflow:hidden;color:var(--ink)}
+.day::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--ph,transparent)}
+.day .dw{font-size:11px;color:var(--mute);margin-top:4px}.day .dn{font-family:"Barlow Semi Condensed",sans-serif;font-size:20px;font-weight:700;line-height:1.1}
+.day .mk{font-size:8.5px;letter-spacing:-.1px;font-weight:700;min-height:14px;color:var(--warn);white-space:nowrap}
+.dots{display:flex;gap:3px;min-height:6px}.day .dot,.mday .dot{width:6px;height:6px;border-radius:50%}.d-rega{background:#7b4fc9}.d-man{background:#e0a458}.d-hoje{background:#fff}
+.day.past{opacity:.5}.day.today{border-color:#fff}.day.sel{background:#3a3a3a;border-color:#fff;opacity:1}.day.sel .dw,.day.sel .mk{color:#fff}
+.day.done .d-rega{background:#4a3a66}
+.cnt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.cnt>div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.stk{width:11px;height:11px;flex:none}.stk.ok{color:#5fbf55}.stk.no{color:#ff6b5e}.day.past .stk,.mday.past .stk{opacity:1}.day.past:has(.stk.no),.mday.past:has(.stk.no){opacity:.8}
+.prog{padding:9px 14px 11px!important}.pgr{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--mute)}.pgr em{font-style:normal;font-weight:500;margin-left:4px;opacity:.8}.pgr b{font:700 15px "Barlow Semi Condensed",sans-serif;color:#fff}.pgb{height:5px;border-radius:3px;background:#0f0f0f;overflow:hidden;margin-top:6px}.pgb i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#3d7f35,#6bc75c);transition:width .4s}
+.est{margin-top:12px;padding:10px 12px 12px;border-radius:12px;background:#151515}.est label{margin-top:0}.estr{display:grid;grid-template-columns:1fr 84px;gap:8px}.estb{height:6px;border-radius:3px;background:#0b0b0b;overflow:hidden;margin-top:10px}.estb i{display:block;height:100%;border-radius:3px}.estal{background:linear-gradient(180deg,#3a2f12,#2a220e)!important}
+.medb{padding:0 10px;margin-right:6px}.mlf{position:fixed;inset:0;z-index:60;background:#777;overflow:hidden;color:#fff}.mlf video{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) saturate(.6);transform:scaleX(-1)}.mlveil{position:absolute;inset:0;background:#0003}
+.mlb{position:absolute;top:calc(16px + env(safe-area-inset-top));width:56px;height:56px;border-radius:50%;border:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}.mlb svg{width:26px;height:26px}.mlbadge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#e74c3c;color:#fff;font:700 13px/22px Barlow,sans-serif;font-style:normal}
+.mlbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(74vw,38vh);aspect-ratio:1/1;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:1;touch-action:pan-y}
+.mlring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}.mlring circle{fill:none;stroke-width:3}.mlring .trk{stroke:#ffffff30}.mlring .arc{stroke:#6bc75c;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .4s,stroke .4s}
+.mlpill{display:inline-flex;align-items:center;gap:6px;background:#0009;color:#6bc75c;font:700 13px Barlow,sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:6px}
+#mlnum{font:700 54px/1 "Barlow Semi Condensed",sans-serif;white-space:nowrap}.mlf.lock #mlnum{color:#fff;text-shadow:0 0 18px #6bc75c,0 2px 6px #000}.mllab{font:500 24px Barlow,sans-serif;letter-spacing:1.5px;margin-top:8px}.mlun{font-size:14px;opacity:.9;letter-spacing:.5px;text-align:center}
+.mldots{display:flex;gap:10px;margin-top:12px}.mldots button{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff70;padding:0;cursor:pointer}.mldots button.on{background:#fff}
+.mlst{min-height:20px;margin-top:10px;font-size:13px;text-align:center;padding:0 8px;max-width:78%;text-shadow:0 1px 4px #000}
+.mlb:disabled{opacity:.45}.mldbg{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));transform:translateX(-50%);width:58vw;font:500 11px ui-monospace,monospace;background:#000c;border-radius:8px;padding:6px 8px;text-align:center;z-index:2}.mlh{display:inline-flex;gap:4px;margin-left:4px;vertical-align:middle}.mlh button{border:1px solid #ffffff90;background:#0004;color:#fff;border-radius:999px;padding:2px 9px;font:600 12px Barlow,sans-serif;cursor:pointer}.mlh button.on{background:#fff;color:#000}.mlholdw{position:absolute;left:0;right:0;bottom:0;height:29vh;padding:12px 12px calc(12px + env(safe-area-inset-bottom));z-index:2;display:flex}.mlhold{flex:1;border:1.5px solid #ffffffb0;border-radius:24px;background:#ffffff10;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s,background .15s,border-color .15s;font:600 17px Barlow,sans-serif;text-shadow:0 1px 4px #000a}.mlhold svg{width:44px;height:44px;pointer-events:none}.mlhold span{pointer-events:none}.mlhold.on{transform:scale(.98);background:#ffffff26;border:2px solid #fff}
+.mlsheet{position:absolute;inset:0;z-index:3;background:#0007;display:flex;align-items:flex-end}.mlsheet[hidden]{display:none}.mlsh-in{width:100%;background:#161616;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.calt{display:block;margin:6px auto -6px;width:44px;height:26px;border:0;border-radius:13px;background:#232323;color:#aaa;cursor:pointer;padding:0}.calt svg{width:18px;height:18px;vertical-align:middle}
+.mcal{margin-top:10px}.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mhd b{font:700 17px "Barlow Semi Condensed",sans-serif}.mnav{width:38px;height:34px;border:0;border-radius:10px;background:#232323;color:#ddd;font-size:22px;line-height:1;cursor:pointer}
+.mgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mwd{text-align:center;font-size:11px;color:var(--mute);padding:2px 0}
+.mday{position:relative;overflow:hidden;border:0;border-radius:10px;background:linear-gradient(180deg,#252525,#1a1a1a);color:var(--ink);min-height:54px;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+.mday::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--ph,transparent)}.mday .mn{font:700 17px "Barlow Semi Condensed",sans-serif;line-height:1.1;margin-top:3px}.mday .mk{font-size:8px;font-weight:700;color:var(--warn);min-height:10px;line-height:10px;white-space:nowrap}
+.mday .dots{display:flex;gap:3px;min-height:6px}.mday.past{opacity:.5}.mday.today{box-shadow:inset 0 0 0 2px #fff}.mday.sel{background:linear-gradient(180deg,#444,#333);box-shadow:inset 0 0 0 2px #fff;opacity:1}
+.hojeb{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border:0;border-radius:17px;background:#2c2c2c;color:#ddd;font:600 13px Barlow,sans-serif;cursor:pointer}.hojeb svg{width:15px!important;height:15px!important;color:currentColor!important}.hojeb.on{background:#fff;color:#000}
+.luz{display:flex;gap:10px;align-items:center;margin-top:8px;padding:7px 12px;border-radius:12px;background:linear-gradient(180deg,#252525,#1b1b1b)}.luz svg{width:20px;height:20px;flex:none;color:#f1d27a}.luz b{display:block;font-size:13px}.luz span{display:block;font-family:"Barlow Semi Condensed",sans-serif;font-size:17px;font-weight:700;line-height:1.15}.luz em{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--mute)}.luz small{display:block;font-size:12px;color:var(--mute)}
+.cnt.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cnt .ce{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:2px}.cnt.c3>div{padding:10px}.cnt.c3 .cn{font-size:30px}
+.cnt .cn{font-family:"Barlow Semi Condensed",sans-serif;font-size:34px;font-weight:700;line-height:1;color:#fff}.cnt .cl{font-size:13px;font-weight:600}.cnt .cd{font-size:12px;color:var(--mute)}
+.calk .lg{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.apph.Man{background:#5c4418}.apph.Luz{background:#5a4c14}.apph.Cob{background:#4a3524}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{min-height:40px;border:0;border-radius:9px;background:none;color:var(--mute);font-weight:600;font-size:13px;cursor:pointer}.seg button[aria-current=true]{background:#2e2e2e;color:#fff}
+.calk{display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:center;font-size:11px;letter-spacing:-.1px;color:var(--mute);margin-top:2px;white-space:nowrap}.calk span{flex:none}.calk i{display:inline-block;width:8px;height:3px;border-radius:2px;margin-right:3px;vertical-align:middle}
+.big{font-family:"Barlow Semi Condensed",sans-serif;font-size:40px;font-weight:700;line-height:1}
+.app{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.apph{padding:10px 12px;color:#fff;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.apph.Vega{background:#2f6b2a}.apph.Flora{background:var(--flo)}.apph.Agua{background:var(--wat)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 12px;border-top:1px solid var(--line);font-weight:600;background:var(--card2)}
+.pr .fn{display:block;font-weight:400;font-size:13px;color:var(--mute);line-height:1.35;margin-top:2px}
+.pr{align-items:start}.pr .dose,.pr .tot{white-space:nowrap;text-align:right;font-size:15px}.pr .tot{font-weight:700;min-width:62px}
+.chip{display:inline-flex;align-items:center;gap:8px}.sw{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid #0002}
+.obs{padding:8px 12px;font-size:14px;color:var(--warn);font-weight:600;border-top:1px solid var(--line)}
+.cob{padding:10px 12px;border-top:1px solid var(--line);background:var(--soil);font-size:14px}
+.cob table{width:100%;border-collapse:collapse}.cob td{padding:3px 0}.cob td.n{text-align:right;white-space:nowrap}
+.done .pr,.done .obs{opacity:.5;text-decoration:line-through}
+.wkh{font-family:"Barlow Semi Condensed",sans-serif;font-size:20px;font-weight:700;margin:20px 0 4px}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;font-size:14px}
+details summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+</style>
+
+<style>
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:80px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
+.ph{font-family:"Barlow Semi Condensed",sans-serif;font-weight:700;font-size:22px}
+.cob{background:var(--soil)}
+.thumbs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:6px}
+.thumbs img{width:96px;height:96px;object-fit:cover;border-radius:8px;scroll-snap-align:start;cursor:pointer;flex:none;background:var(--soil)}
+.pend img{width:72px;height:72px}
+.lb{position:fixed;inset:0;background:#000d;z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.modal{position:fixed;inset:0;background:#0008;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal .card{width:100%;max-width:640px;margin:0;border-radius:16px 16px 0 0;max-height:90vh;overflow:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.vaso{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.vaso b{font-family:"Barlow Semi Condensed",sans-serif;font-size:18px}
+.prod.off{opacity:.6}
+.edb{background:#0006;color:#fff;border:1px solid #fff6;border-radius:8px;padding:2px 10px;font-weight:600;font-size:13px;cursor:pointer;min-height:28px}
+.ck{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);margin:0;font-weight:400;cursor:pointer}
+.ck input{width:22px;height:22px;min-height:0;flex:none;accent-color:#fff}.sw2{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;font-weight:600;cursor:pointer}
+.sw2 input{appearance:none;width:46px;height:28px;min-height:0;border-radius:999px;background:#333;border:1px solid #555;position:relative;padding:0;cursor:pointer;flex:none}
+.sw2 input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#888;transition:left .15s}
+.sw2 input:checked{background:#fff}.sw2 input:checked::after{left:21px;background:#111}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:30}
+</style>
+
+<nav class="tabs" id="tabs">
+ <button data-t="hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Hoje</button>
+ <button data-t="cronograma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cronograma</button>
+ <button data-t="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Diário</button>
+ <button data-t="colheita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5L2 8h2.2L1.5 13h9L7.8 8H10z"/><path d="M6 13v8"/><path d="M1.5 21h9"/><circle cx="20" cy="13" r="2"/><circle cx="20" cy="19" r="2"/><path d="M18.3 14.1L8 17.2M18.3 17.9L8 14.8"/></svg>Colheita</button>
+</nav>
+
+<script>
+{
+const P = {
+ "Rhizo Full":{k:"B",c:"#b6d7a8",t:"#000",d:3,g:"Bacillus · raízes e proteção",f:"3 ml/L",mn:3,mx:3},
+ "Amazônia Boost":{k:"B",c:"#38761d",t:"#fff",d:3,g:"Bacillus · libera fósforo",f:"3 ml/L",mn:3,mx:3},
+ "LMX":{k:"B",c:"#a2c4c9",t:"#000",d:1,g:"Bacillus + Trichoderma",f:"1 ml/L a cada 15 dias",mn:1,mx:1},
+ "BioSymphony 1":{k:"S",c:"#3d85c6",t:"#fff",d:5,g:"Solubiliza fósforo · sozinho",f:"5–10 ml/L · 3–5 aplicações",mn:5,mx:10},
+ "Bokashi Active":{k:"X",c:"#a64d79",t:"#fff",d:5,g:"Fermentado · sozinho · dose a confirmar",f:"Não informada pelo fabricante",mn:null,mx:null},
+ "Microrganismos Eficazes":{k:"X",c:"#b4a7d6",t:"#000",d:5,g:"Fermentado · sozinho",f:"Rega 5–10 ml/L",mn:5,mx:10},
+ "FPE de Babosa":{k:"F",c:"#f6b26b",t:"#000",d:2,g:"Fermentado · aminoácidos, molhante",f:"Rega 2–4 ml/L",mn:2,mx:4},
+ "Curumim Flores":{k:"F",c:"#cc0000",t:"#fff",d:2,g:"Fermentado · floração",f:"2–4 ml/L",mn:2,mx:4},
+ "Ocean Mix":{k:"N",c:"#9fe2ea",t:"#000",d:1,g:"Algas e peixe",f:"Solo 1–8 ml/L, semanal",mn:1,mx:8},
+ "Fuel":{k:"A",c:"#7f6000",t:"#fff",d:1,g:"Húmicos · provável alcalino",f:"Vasos 1 ml/L, mensal",mn:1,mx:1}
+};
+const VEGA = [
+ [{d:"A",p:["Rhizo Full","Ocean Mix"],o:"Raízes e proteção logo após o transplante"},{d:"B",p:["FPE de Babosa"]}],
+ [{d:"A",p:["Amazônia Boost","Fuel"],o:"Fuel: 1ª do mês"},{d:"B",p:["Bokashi Active"],o:"SOZINHO — libera os nutrientes da recarga"}],
+ [{d:"A",p:["LMX","Ocean Mix"]},{d:"B",p:["FPE de Babosa"]}]
+];
+const VEGA_EXTRA = [{d:"A",p:["Ocean Mix","FPE de Babosa"],o:"Semana extra de vega"}];
+const FLORA = [
+ [{d:"A",p:["BioSymphony 1"],o:"SOZINHO (1ª de 3)",e:"Flip"},{d:"B",p:["Curumim Flores","FPE de Babosa"]}],
+ [{d:"A",p:["LMX","Fuel"],o:"LMX 2ª (15 dias) · Fuel 2ª (1 mês)"},{d:"B",p:["Curumim Flores","Ocean Mix"]}],
+ [{d:"A",p:["BioSymphony 1"],o:"SOZINHO (2ª de 3)"},{d:"B",p:["Curumim Flores","FPE de Babosa"]}],
+ [{d:"A",p:["Microrganismos Eficazes"],o:"SOZINHO — decompõe a cobertura"},{d:"B",p:["Curumim Flores","Ocean Mix","FPE de Babosa"],o:"Última de Ocean Mix"}],
+ [{d:"A",p:["BioSymphony 1"],o:"SOZINHO (3ª e última)"},{d:"B",p:["Curumim Flores","FPE de Babosa"]}],
+ [{d:"A",p:["Curumim Flores","FPE de Babosa"],o:"Última de Curumim"}],
+ [{d:"A",p:["FPE de Babosa"],o:"Só rega, nada foliar"}],
+ [{d:"-",p:[],o:"Só água pelo Blumat"}],
+ [{d:"-",p:[],o:"Só água pelo Blumat"}]
+];
+const SECOS = [
+ {id:"humus",nome:"Húmus",u:"L",c1:1.25,c2:0.5,fn:"Base da cobertura: alimenta a vida do solo e segura os outros insumos."},
+ {id:"farinha-osso",nome:"Farinha de osso",u:"g",c1:18,c2:0,fn:"Fósforo de liberação lenta para formar as flores."},
+ {id:"farelo-arroz",nome:"Farelo de arroz",u:"g",c1:15,c2:0,fn:"Fósforo e potássio; alimenta os microrganismos."},
+ {id:"korin",nome:"Bokashi Korin",u:"g",c1:15,c2:15,fn:"Ativa a vida do solo e acelera a liberação dos nutrientes."},
+ {id:"nim",nome:"Torta de nim",u:"g",c1:12,c2:0,fn:"Pouco nitrogênio para o estiramento do começo da floração."},
+ {id:"gesso",nome:"Gesso agrícola",u:"g",c1:10,c2:0,fn:"Cálcio e enxofre sem mexer no pH."},
+ {id:"kelp",nome:"Macrokelp",u:"g",c1:10,c2:10,fn:"Potássio e hormônios naturais das algas."},
+ {id:"sal-amargo",nome:"Sal amargo",u:"g",c1:5,c2:0,fn:"Magnésio, que a receita de solo quase não tem."}
+];
+const MANEJO = [
+ {id:"desf-flip",nome:"Desfolha",fase:"Flora",semana:1,dia:1,desc:"Desfolha no flip: tire as folhas grandes que sombreiam os pontos de flor e as de baixo que não recebem luz. Até 20–30% das folhas."},
+ {id:"desf-s3",nome:"Desfolha",fase:"Flora",semana:3,dia:1,desc:"Desfolha de limpeza: abra o interior da planta, tirando folhas que tampam as flores, para melhorar luz e ventilação."},
+ {id:"desf-s6",nome:"Desfolha",fase:"Flora",semana:6,dia:1,desc:"Desfolha leve final: só folhas que encostam nas flores ou já amarelando. Evite tirar muito nessa fase."}
+];
+function allSecos(){const r=SECOS.filter(d=>!(S.secos[d.id]||{}).deleted).map(d=>({...d,...(S.secos[d.id]||{}),custom:false}));for(const id in S.secos){const o=S.secos[id];if(o.custom)r.push({u:"g",c1:0,c2:0,fn:"",...o})}return r.map(x=>({...x,ativo:x.ativo!==false}))}
+function allManejo(){const r=MANEJO.filter(d=>!(S.manejo[d.id]||{}).deleted).map(d=>({...d,...(S.manejo[d.id]||{}),custom:false}));for(const id in S.manejo){const o=S.manejo[id];if(o.custom)r.push({fase:"Flora",semana:1,dia:1,desc:"",...o})}return r.map(x=>({...x,ativo:x.ativo!==false}))}
+function manejos(c){if(!c||!c.transplante)return[];const nv=Math.max(1,Math.min(8,c.semanasVega||3));
+ return allManejo().filter(m=>m.ativo).map(m=>{const abs=m.fase==="Vega"?m.semana:nv+m.semana;return {...m,key:"M-"+m.id,abs,data:addD(c.transplante,7*(abs-1)+Math.max(0,(m.dia||1)-1))}}).sort((a,b)=>a.data<b.data?-1:1)}
+function manHTML(m,c){const dn=feito(m.key);
+ return `<div class="app ${dn?"done":""}"><div class="apph Man"><span>Manejo · ${esc(m.nome)}</span>${dn?"<span>✓ feito</span>":""}</div><div class="pr" style="grid-template-columns:1fr"><span class="txt" style="font-weight:400">${esc(m.desc)}</span></div><div style="padding:10px 12px;border-top:1px solid var(--line)"><button class="btn ${dn?"":"ok"}" data-feito="${m.key}" style="width:100%">${dn?"Desmarcar":"Marcar como feito"}</button></div></div>`}
+const PARAM_DEF={cob1Antes:7,cob2Semana:4,cob2Dia:1,diaB:3,avisoAntes:3,horasVega:18,horasFlora:12,modoRega:"blumat",litrosRega:null,intervaloRega:2};
+const LUZ_V=[[300,450,"Muda recém-transplantada: adaptação"],[400,550,"Raízes firmes, crescimento acelerando"],[500,650,"Vega plena"]];
+const LUZ_F=[[600,700,"Estiramento: subir aos poucos"],[700,800,"Fim do estiramento"],[800,900,"Início da engorda"],[850,950,"Engorda"],[900,1000,"Pico de produção"],[900,1000,"Pico de produção"],[850,950,"Amadurecimento"],[750,850,"Reta final: aliviar um pouco"],[650,750,"Últimos dias: menos estresse"]];
+const nfl=c=>Math.max(6,Math.min(14,(c&&c.semanasFlora)||9));
+function tplF(w,nf){const a=nf-2;if(w>a)return 9-(nf-w);if(a===7)return w;if(a<7)return w===a?7:w;if(w<=4)return w;if(w>a-3)return 7-(a-w);return 4}
+function luz(c,d){if(!c||!c.transplante)return null;const nv=Math.max(1,Math.min(8,c.semanasVega||3));const k=diff(c.transplante,d);if(k<0)return null;const w=Math.floor(k/7)+1;const P2=prm();
+ if(w<=nv){const r=LUZ_V[Math.min(w,LUZ_V.length)-1];return {fase:"Vega",sem:w,min:r[0],max:r[1],nota:r[2],h:P2.horasVega}}
+ const f=w-nv;if(f>nfl(c))return null;const r=LUZ_F[tplF(f,nfl(c))-1];return {fase:"Flora",sem:f,min:r[0],max:r[1],nota:r[2],h:P2.horasFlora}}
+const dli=(ppfd,h)=>ppfd*h*0.0036;
+function luzTarefas(c){if(!c||!c.transplante)return[];const nv=Math.max(1,Math.min(8,c.semanasVega||3));const out=[];let prev=null;
+ for(let abs=1;abs<=nv+nfl(c);abs++){const d=addD(c.transplante,7*(abs-1));const L=luz(c,d);if(!L)continue;
+  if(!prev||prev.max!==L.max||prev.h!==L.h)out.push({...L,key:"L"+abs,abs,data:d,prev});prev=L}
+ return out}
+function luzHTML(x,c){const dn=feito(x.key);const dir=!x.prev?"Ajuste inicial":(x.max>x.prev.max?"Subir":"Baixar")+` de ${x.prev.max}`;
+ return `<div class="app ${dn?"done":""}"><div class="apph Luz"><span>Ajustar luz</span>${dn?"<span>✓ feito</span>":""}</div>
+ <div class="pr" style="grid-template-columns:1fr"><span class="txt"><b style="font-size:17px">PPFD ${x.max}</b><small class="fn">${dir} · DLI ${fmt(dli(x.max,x.h))} com ${x.h} h de luz${x.fase==="Flora"&&x.sem===1?" · mude o fotoperíodo para "+x.h+" h":""}</small></span></div>
+ <div style="padding:10px 12px"><button class="btn ${dn?"":"ok"}" data-feito="${x.key}" style="width:100%">${dn?"Desmarcar":"Marcar como feito"}</button></div></div>`}
+const prm = () => ({...PARAM_DEF,...((S.param||{}).geral||{})});
+const manual = () => prm().modoRega==="manual";
+const litrosV = c => {const v=prm().litrosRega;return v!=null&&v>0?v:((c&&c.litros)||1)};
+function regasAgua(c){if(!manual()||!c||!c.transplante)return[];const nv=Math.max(1,Math.min(8,c.semanasVega||3));const fim=addD(c.transplante,7*(nv+nfl(c))-1);
+ const iv=Math.max(1,prm().intervaloRega||2);const prods=new Set(plano(c).filter(a=>a.p.length).map(a=>a.data));const out=[];let last=null;
+ for(let d=c.transplante;d<=fim;d=addD(d,1)){if(prods.has(d)){last=d;continue}if(last===null||diff(last,d)>=iv){const k=diff(c.transplante,d);out.push({key:"W"+d,data:d,abs:Math.floor(k/7)+1});last=d}}
+ return out}
+function aguaHTML(x,c){const dn=feito(x.key);const V=c.vasos||12;const L=litrosV(c);
+ return `<div class="app ${dn?"done":""}"><div class="apph Agua"><span>Rega só com água</span>${dn?"<span>✓ feito</span>":""}</div>
+ <div class="pr"><span>Água sem cloro</span><span class="dose">${fmt(L,1)} L/planta</span><span class="tot">${fmt(L*V,1)} L</span></div>
+ <div style="padding:10px 12px;border-top:1px solid var(--line)"><button class="btn ${dn?"":"ok"}" data-feito="${x.key}" style="width:100%">${dn?"Desmarcar":"Marcar como feito"}</button></div></div>`}
+function coberturas(c){if(!c||!c.transplante)return[];const nv=Math.max(1,Math.min(8,c.semanasVega||3));const P2=prm();
+ const flip=addD(c.transplante,7*nv);
+ const l=[{key:"C1",n:1,nome:"1ª cobertura",data:addD(flip,-Math.max(0,P2.cob1Antes))},{key:"C2",n:2,nome:"2ª cobertura",data:addD(c.transplante,7*(nv+Math.max(1,P2.cob2Semana)-1)+Math.max(0,(P2.cob2Dia||1)-1))}];
+ return l.map(x=>({...x,abs:Math.floor(diff(c.transplante,x.data)/7)+1}))}
+function cobHTML(cb,c){const dn=feito(cb.key);const V=c.vasos||12;const it=allSecos().filter(x=>x.ativo&&x["c"+cb.n]>0);
+ return `<div class="app ${dn?"done":""}"><div class="apph Cob"><span>${cb.nome}</span>${dn?"<span>✓ feito</span>":""}</div>
+ <div class="cob"><span class="mut sm">Por vaso · total para ${V} vasos</span><table>${it.map(x=>`<tr><td>${esc(x.nome)}</td><td class="n">${fmt(x["c"+cb.n],x.u==="L"?2:0)} ${esc(x.u)}</td><td class="n"><b>${fmt(x["c"+cb.n]*V,x.u==="L"?1:0)} ${esc(x.u)}</b></td></tr>`).join("")}</table>
+ <p class="sm txt" style="margin:8px 0 0">Misture tudo, espalhe por cima, incorpore de leve com os dedos, volte a palha e regue à mão para molhar a camada nova.</p></div>
+ <div style="padding:10px 12px"><button class="btn ${dn?"":"ok"}" data-feito="${cb.key}" style="width:100%">${dn?"Desmarcar":"Marcar como feito"}</button></div></div>`}
+const COB = {
+ 1:[["Húmus",1.25,"L"],["Farinha de osso",18,"g"],["Farelo de arroz",15,"g"],["Bokashi Korin",15,"g"],["Torta de nim",12,"g"],["Gesso agrícola",10,"g"],["Macrokelp",10,"g"],["Sal amargo",5,"g"]],
+ 2:[["Húmus",0.5,"L"],["Bokashi Korin",15,"g"],["Macrokelp",10,"g"]]
+};
+const FN = {
+ "Rhizo Full":["Protege as raízes novas e estimula o enraizamento depois do transplante; também combate larvas de mosquitinho.","Mantém as raízes protegidas contra fungos e pragas."],
+ "Amazônia Boost":["Estimula o enraizamento e libera o fósforo preso no solo, dando arranque à planta.","Libera fósforo preso no solo."],
+ "LMX":["Reforça a vida do solo e protege as raízes contra fungos (traz Trichoderma).","Mantém a proteção das raízes e a vida do solo ativa na floração."],
+ "BioSymphony 1":["Libera o fósforo preso no solo.","Libera o fósforo da farinha de osso da cobertura, que a planta usa para formar as flores. Aplicar sozinho."],
+ "Bokashi Active":["Acelera a decomposição da recarga e libera os nutrientes para a planta. Aplicar sozinho.","Acelera a liberação dos nutrientes da cobertura. Aplicar sozinho."],
+ "Microrganismos Eficazes":["Acelera a decomposição da matéria orgânica do solo. Aplicar sozinho.","Decompõe a cobertura nova para os nutrientes chegarem rápido às raízes. Aplicar sozinho."],
+ "FPE de Babosa":["Aminoácidos que poupam energia da planta para crescer; ajuda a água a molhar o solo por igual.","Aminoácidos que poupam energia da planta na floração; ajuda a água a molhar o solo por igual."],
+ "Curumim Flores":["Potássio e fósforo para as flores.","Potássio e fósforo para engordar as flores e aumentar resina e aroma."],
+ "Ocean Mix":["Algas e peixe que estimulam raízes e brotação e ajudam a planta a aguentar estresse.","Algas e peixe que ajudam na formação das flores no começo da floração."],
+ "Fuel":["Ácidos húmicos que melhoram o solo e ajudam a planta a aproveitar melhor os nutrientes.","Ácidos húmicos que ajudam a planta a aproveitar melhor os nutrientes do solo."]
+};
+const funcao = (n,fase) => {const R=allP()[n];if(R&&R.custom)return (S.prod[R.id]||{}).funcao||"";const f=FN[n];return f?f[fase==="Vega"?0:1]:""};
+const TIPOS = ["Observação","Rega com produtos","Cobertura","Problema / sintoma","Colheita"];
+const METODOS = ["Caneta + lama com água destilada","Kit colorimétrico","Laboratório","Medidor de vareta (pouco confiável)"];
+const SINT = ["—","Amarelado de baixo para cima","Amarelado entre nervuras","Manchas cor de ferrugem","Pontas queimadas / garra","Crescimento travado","Verde-escuro demais","Encharcamento","Mosquitinhos","Mofo","Outro"];
+
+const blobSrc = id => window.growBlobSrc ? window.growBlobSrc(id) : "/_blob/"+encodeURIComponent(id);
+const S = {setup:{},geneticas:{},colheitas:{},param:{},sub:"ciclo",secos:{},manejo:{},agenda:{},prod:{},tab:"hoje",ciclos:[],vasos:[],diario:[],feitos:{},cid:null,db:null,assets:null,ok:false,err:"",pend:[],busy:false};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse = s => {const [y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
+const today = () => iso(new Date());
+const addD = (s,n) => {const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff = (a,b) => Math.round((parse(b)-parse(a))/864e5);
+const br = s => {const d=parse(s);return pad(d.getDate())+"/"+pad(d.getMonth()+1)};
+const DOW = ["dom","seg","ter","qua","qui","sex","sáb"];
+const brw = s => DOW[parse(s).getDay()]+" "+br(s);
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const num = v => {const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:null};
+const fmt = (n,dec=0) => Number(n).toLocaleString("pt-BR",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const toast = m => {const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)};
+
+const ciclo = () => S.ciclos.find(c=>c.id===S.cid) || null;
+const pid = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const GRUPOS={B:"Bacillus / microbiano",S:"Aplicar sozinho",X:"Fermentado concentrado (sozinho)",F:"Fermentado lácteo",N:"Bioestimulante",A:"Alcalino",O:"Outro"};
+function allP(){const r={};for(const n in P){if((S.prod[pid(n)]||{}).deleted)continue;r[n]={...P[n],custom:false}};
+ for(const id in S.prod){const o=S.prod[id];if(o.custom&&o.nome)r[o.nome]={k:o.grupo||"O",d:o.dose??1,g:GRUPOS[o.grupo||"O"],f:o.faixa||"Não informada",mn:null,mx:null,custom:true,id}}
+ return r}
+const pv = n => {const R=allP()[n];if(!R)return {dose:0,ativo:false,notas:""};const o=S.prod[R.custom?R.id:pid(n)]||{};return {dose:(o.dose!=null?o.dose:R.d),ativo:o.ativo!==false,notas:o.notas||""}};
+function avisos(lista){const R=allP();const ks=lista.map(n=>(R[n]||{}).k||"O");const nm=k=>lista.filter((_,i)=>ks[i]===k);const w=[];
+ if(lista.length>3)w.push("Mais de 3 produtos na mesma solução.");
+ lista.forEach((n,i)=>{if((ks[i]==="S"||ks[i]==="X")&&lista.length>1)w.push(n+" deve ir sozinho.")});
+ if(nm("B").length>1)w.push("Dois produtos de Bacillus juntos ("+nm("B").join(", ")+").");
+ if(nm("B").length&&nm("F").length)w.push("Bacillus não vai com fermentados ("+nm("F").join(", ")+").");
+ if(nm("A").length&&(nm("F").length||nm("N").length))w.push("Fuel (alcalino) não vai com fermentados nem com Ocean Mix.");
+ if(lista.some((n,i)=>(R[n]||{}).custom))w.push("Produto cadastrado por você: confira a compatibilidade no rótulo.");
+ return w}
+
+function plano(c){
+ if(!c||!c.transplante) return [];
+ const nv = Math.max(1,Math.min(8,c.semanasVega||3)); const out=[];
+ const semanas=[];
+ for(let w=1;w<=nv;w++) semanas.push({pre:"V",w,abs:w,fase:"Vega",tpl:w<=VEGA.length?VEGA[w-1]:VEGA_EXTRA});
+ for(let i=0;i<nfl(c);i++)semanas.push({pre:"F",w:i+1,abs:nv+i+1,fase:"Flora",tpl:FLORA[tplF(i+1,nfl(c))-1]});
+ semanas.forEach(S2=>{
+  const by={};S2.tpl.forEach(t=>by[t.d]=t);
+  const ovA=S.agenda[S2.pre+S2.w+"A"], ovB=S.agenda[S2.pre+S2.w+"B"];
+  const temProd=["A","B"].some(d=>{const o=S.agenda[S2.pre+S2.w+d];return o?o.p.length:(by[d]&&by[d].p.length)});
+  if(by["-"]&&!temProd){const t=by["-"];out.push({key:S2.pre+S2.w+"X",fase:"Agua",sem:S2.w,abs:S2.abs,d:"-",p:[],o:t.o||"",e:t.e||"",cob:0,ed:false,data:addD(c.transplante,7*(S2.abs-1))});}
+  ["A","B"].forEach(d=>{const t=by[d],o=S.agenda[S2.pre+S2.w+d];if(!t&&!o)return;if(o&&!o.p.length&&!t)return;
+   const lista=o?o.p:t.p;
+   if(o&&!o.p.length){out.push({key:S2.pre+S2.w+d,fase:S2.fase,sem:S2.w,abs:S2.abs,d,p:[],removida:true,o:"Rega removida por você",e:(t&&t.e)||"",cob:(t&&t.cob)||0,ed:true,mod:true,data:addD(c.transplante,7*(S2.abs-1)+(d==="B"?prm().diaB:0))});return}
+   out.push({key:S2.pre+S2.w+d,fase:S2.fase,sem:S2.w,abs:S2.abs,d,p:lista.filter(n=>pv(n).ativo),todos:lista,o:o&&o.obs!=null?o.obs:((t&&t.o)||""),e:(t&&t.e)||"",cob:(t&&t.cob)||0,ed:true,mod:!!o,
+    data:addD(c.transplante,7*(S2.abs-1)+(d==="B"?prm().diaB:0))});
+  });
+ });
+ return out.sort((x,y)=>x.data<y.data?-1:x.data>y.data?1:0);
+}
+const feito = k => !!S.feitos[S.cid+"__"+k];
+const solucao = c => (c.vasos||12)*litrosV(c);
+
+function appHTML(a,c,showDate=true){
+ const L = solucao(c); const dn = feito(a.key);
+ const fasN = a.fase==="Agua"?"Flora":a.fase;
+ const head = S.tab==="cronograma" ? (a.d==="-"?"Só água":"Rega "+a.d) : `Semana ${a.sem} · ${fasN} · ${a.d==="-"?"semana toda":"dia "+a.d}${showDate?" · "+brw(a.data):""}`;
+ const rows = a.removida ? `<div class="pr"><span class="mut">Sem produtos nesta rega</span><span></span><span></span></div>` : a.p.length ? a.p.map(n=>{const d=pv(n).dose;const fx=funcao(n,a.fase);return `<div class="pr"><span>${esc(n)}${fx?`<small class="fn">${esc(fx)}</small>`:""}</span><span class="dose">${fmt(d,d%1?1:0)} ml/L</span><span class="tot">${fmt(d*L)} ml<small class="fn">${fmt(d*litrosV(c),d*litrosV(c)<10?1:0)} ml/planta</small></span></div>`}).join("") : (a.d!=="-"?`<div class="pr"><span class="mut">Produtos desta rega desativados nas configurações</span><span></span><span></span></div>`:"");
+ const cob = a.cob ? `<div class="cob"><b>${a.cob}ª cobertura</b> — por vaso · total para ${c.vasos||12} vasos<table>${allSecos().filter(x=>x.ativo&&x["c"+a.cob]>0).map(x=>[x.nome,x["c"+a.cob],x.u]).map(([n,q,u])=>`<tr><td>${esc(n)}</td><td class="n">${fmt(q,u==="L"?2:0)} ${u}</td><td class="n"><b>${fmt(q*(c.vasos||12),u==="L"?1:0)} ${u}</b></td></tr>`).join("")}</table></div>` : "";
+ const ot = (a.mod||a.d==="-") ? a.o : ""; const obs = (a.e?`<b>${esc(a.e)}</b>${ot?" · ":""}`:"")+esc(ot);
+ const btn = (a.d==="-"||!a.p.length) ? "" : `<div style="padding:10px 12px;border-top:1px solid var(--line)"><button class="btn ${dn?"":"ok"}" data-feito="${a.key}" style="width:100%">${dn?"Desmarcar":"Marcar como feito"}</button></div>`;
+ const edt = (S.tab==="cronograma"&&a.ed)?`<button class="edb" data-ag="${a.key}">${a.mod?"Editado · ":""}Editar</button>`:(dn?"<span>✓ feito</span>":(a.mod?"<span class='sm'>editado</span>":""));
+ return `<div class="app ${dn?"done":""}"><div class="apph ${a.fase}"><span>${head}${dn&&S.tab==="cronograma"?" · ✓":""}</span>${edt}</div>${rows}${obs?`<div class="obs">${obs}</div>`:""}${cob}${btn}</div>`;
+}
+
+const OK_SVG='<svg class="stk ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', NO_SVG='<svg class="stk no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+const statusDia=(d,t,tem,dn)=>!tem?"":(dn?OK_SVG:(d<t?NO_SVG:`<span class="dot d-rega"></span>`));
+const legenda=()=>`<div class="calk"><span><i style="background:var(--veg)"></i>Vega</span><span><i style="background:var(--flo)"></i>Floração</span><span><i style="background:var(--wat)"></i>Só água</span><span><b class="lg" style="background:#7b4fc9"></b>Tarefa</span><span><b style="color:#5fbf55">✓</b> Feito</span><span><b style="color:#e05a4f">✕</b> Atrasado</span><span><b class="lg" style="background:var(--warn)"></b>Anotação</span><span><b class="lg" style="background:#fff"></b>Hoje</span></div>`;
+const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+try{S.calOpen=localStorage.getItem("grow_cal")==="1"}catch(e){}
+function calArea(c){const seta=`<button class="calt" data-caltog aria-label="${S.calOpen?"Recolher calendário":"Expandir calendário"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${S.calOpen?"M6 15l6-6 6 6":"M6 9l6 6 6-6"}"/></svg></button>`;
+ return (S.calOpen?monthCal(c):strip(c))+seta}
+function monthCal(c){
+ const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+nfl(c); const t=today(); const end=addD(c.transplante,7*tot);
+ if(!S.calMes) S.calMes=(S.sel||t).slice(0,7);
+ const [Y,M]=S.calMes.split("-").map(Number); const first=`${Y}-${String(M).padStart(2,"0")}-01`; const nDias=new Date(Y,M,0).getDate(); const off=new Date(Y,M-1,1).getDay();
+ const pl=plano(c), mn=manejos(c), cbs=coberturas(c), lts=luzTarefas(c), ags=regasAgua(c); const by={}; pl.forEach(a=>{if(a.p.length)(by[a.data]=by[a.data]||[]).push(a)});
+ const notes={}; S.diario.filter(e=>e.ciclo===c.id).forEach(e=>notes[e.data]=1);
+ let h=`<div class="mcal"><div class="mhd"><button class="mnav" data-calmes="-1" aria-label="Mês anterior">‹</button><b>${MESES[M-1]} ${Y}</b><button class="mnav" data-calmes="1" aria-label="Próximo mês">›</button></div><div class="mgr">${["D","S","T","Q","Q","S","S"].map(x=>`<span class="mwd">${x}</span>`).join("")}`;
+ for(let i=0;i<off;i++) h+=`<span></span>`;
+ for(let n=1;n<=nDias;n++){const d=addD(first,n-1); const k=diff(c.transplante,d); const w=Math.floor(k/7)+1; const dentro=k>=0&&d<=end;
+  const ph=!dentro?"transparent":d===end?"#fff":(w<=nv?"var(--veg)":(w>tot-2?"var(--wat)":"var(--flo)"));
+  const mans=[...mn,...cbs,...lts,...ags].filter(x=>x.data===d); const aps=by[d]||[];
+  const tem=aps.length||mans.length; const dn=tem&&aps.every(a=>feito(a.key))&&mans.every(m=>feito(m.key));
+  const mk=d===end?"Colheita":d===addD(c.transplante,7*nv)?"Flip":k===0?"Transpl.":(cbs.some(x=>x.data===d)?"Cobert.":"");
+  h+=`<button class="mday ${d<t?"past":""} ${d===t?"today":""} ${d===S.sel?"sel":""} ${dn?"done":""}" data-day="${d}" style="--ph:${ph}" aria-label="${brw(d)}"><span class="mn">${n}</span><span class="mk">${mk}</span><span class="dots">${statusDia(d,t,tem,dn)}${notes[d]?`<span class="dot" style="background:var(--warn)"></span>`:""}${d===t?`<span class="dot d-hoje"></span>`:""}</span></button>`}
+ return h+`</div></div>`+legenda()}
+function strip(c){
+ const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+nfl(c); const t=today();
+ const start = t<c.transplante?t:c.transplante; const end=addD(c.transplante,7*tot);
+ const pl=plano(c); const mn=manejos(c); const cbs=coberturas(c); const lts=luzTarefas(c); const ags=regasAgua(c); const by={}; pl.forEach(a=>{(by[a.data]=by[a.data]||[]).push(a)});
+ const notes={}; S.diario.filter(e=>e.ciclo===c.id).forEach(e=>notes[e.data]=1);
+ let h=`<div class="cal" id="cal">`;
+ for(let d=start; d<=end; d=addD(d,1)){
+  const k=diff(c.transplante,d); const w=Math.floor(k/7)+1;
+  const ph = k<0?"transparent":d===end?"#fff":(w<=nv?"var(--veg)":(w>tot-2?"var(--wat)":"var(--flo)"));
+  const aps=(by[d]||[]).filter(a=>a.p.length); const ev=d===end?"Colheita":(cbs.some(x=>x.data===d)?"Cobert.":"");
+  const mk = d===addD(c.transplante,7*nv)?"Flip":(k===0?"Transpl.":ev);
+  const mans=[...mn.filter(m=>m.data===d),...cbs.filter(x=>x.data===d),...lts.filter(x=>x.data===d),...ags.filter(x=>x.data===d)]; const dn = (aps.length||mans.length)&&aps.every(a=>feito(a.key))&&mans.every(m=>feito(m.key));
+  const dt=parse(d);
+  h+=`<button class="day ${d<t?"past":""} ${d===t?"today":""} ${d===S.sel?"sel":""} ${dn?"done":""}" data-day="${d}" style="--ph:${ph}" aria-label="${brw(d)}"><span class="dw">${d===t?"hoje":DOW[dt.getDay()]}</span><span class="dn">${dt.getDate()}</span><span class="mk">${esc(mk||(mans[0]?mans[0].nome:""))||(dt.getDate()===1?["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][dt.getMonth()]:"")}</span><span class="dots">${statusDia(d,t,aps.length||mans.length,dn)}${d===t?`<span class="dot d-hoje"></span>`:""}</span>${notes[d]?`<span style="position:absolute;top:8px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--warn)"></span>`:""}</button>`;
+ }
+ return h+`</div>`+legenda();
+}
+
+function progresso(c){
+ const keys=[...plano(c).filter(a=>a.p.length).map(a=>a.key),...manejos(c).map(x=>x.key),...coberturas(c).map(x=>x.key),...luzTarefas(c).map(x=>x.key),...regasAgua(c).map(x=>x.key)];
+ const tot=keys.length; if(!tot) return ""; const ok=keys.filter(k=>feito(k)).length; const pct=Math.round(ok/tot*100);
+ return `<div class="card prog"><div class="pgr"><span>Progresso do ciclo <em>${ok}/${tot}</em></span><b>${pct}%</b></div><div class="pgb" role="progressbar" aria-label="Progresso do ciclo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div>`}
+// ---------- Medidor de luz pela câmera ----------
+const ML={st:null,loop:null,t:null,iso:null,cap:null,hist:[],settle:0,E:null};
+const lin=v=>{v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)};
+const LUT=Array.from({length:256},(_,i)=>lin(i));
+const calPts=()=>{try{return JSON.parse(localStorage.getItem("grow_luz_cal2")||"[]")}catch(e){return []}};
+const setCal=a=>{try{localStorage.setItem("grow_luz_cal2",JSON.stringify(a))}catch(e){}};
+function modeloLuz(){const P=calPts().filter(p=>p.E>0&&p.ppfd>0).map(p=>({x:Math.log(p.E),y:Math.log(p.ppfd)})).sort((a,b)=>a.x-b.x);if(!P.length)return null;
+ if(P.length===1){const k=Math.exp(P[0].y-P[0].x);return E=>k*E}
+ // junta pontos quase iguais
+ const Q=[];P.forEach(p=>{const l=Q[Q.length-1];if(l&&Math.abs(p.x-l.x)<0.02){l.y=(l.y+p.y)/2}else Q.push({...p})});
+ if(Q.length===1){const k=Math.exp(Q[0].y-Q[0].x);return E=>k*E}
+ const sl=(a,b)=>{let g=(b.y-a.y)/(b.x-a.x);return Math.max(0.6,Math.min(1.4,g))};
+ return E=>{const x=Math.log(E);let i=0;while(i<Q.length-2&&x>Q[i+1].x)i++;const a=Q[i],b=Q[i+1];
+  if(x<=a.x&&i===0)return Math.exp(a.y+sl(a,b)*(x-a.x));if(x>=b.x&&i===Q.length-2)return Math.exp(b.y+sl(a,b)*(x-b.x));
+  return Math.exp(a.y+(b.y-a.y)*(x-a.x)/(b.x-a.x))}}
+const kLuz=()=>calPts().length>0;
+function formMedidor(){const c=ciclo();const L=c?luz(c,S.sel||today()):null;ML.pg=ML.pg||0;
+ const ic=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+ return `<div class="mlf" id="md"><video id="mlv" playsinline muted></video><div class="mlveil"></div>
+ <button class="mlb" style="left:16px" data-x aria-label="Fechar">${ic('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
+ <button class="mlb" style="right:16px" id="mlcfg" aria-label="Calibração">${ic('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')}${kLuz()?"":`<i class="mlbadge">1</i>`}</button>
+ <button class="mlb" style="right:16px;top:calc(84px + env(safe-area-inset-top))" id="mlsave" aria-label="Salvar leitura no diário" disabled>${ic('<path d="M6 3h12v18l-6-4-6 4z"/>')}</button>
+ <button class="mlb" style="right:16px;top:calc(152px + env(safe-area-inset-top))" id="mlinfo" aria-label="Como medir">${ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')}</button>
+ <div class="mlbox" id="mlpg"><svg class="mlring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" class="trk"/><circle cx="100" cy="100" r="92" class="arc" id="mlarc" pathLength="100" stroke-dasharray="0 100"/></svg>
+  <span class="mlpill"><svg viewBox="-256 -256 512 512" width="14" height="14"><g transform="translate(0,70)" fill="currentColor"><path d="M0 0C46-66 32-152 0-190C-32-152-46-66 0 0Z"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" transform="rotate(-35)"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" transform="rotate(35)"/></g></svg>Luz PAR</span><b id="mlnum">–</b><span id="mllab" class="mllab">PPFD</span><span id="mlun" class="mlun">µmol/m²/s</span>
+  <div class="mldots">${[0,1,2].map(k=>`<button data-mlpg="${k}" class="${k===ML.pg?"on":""}" aria-label="Página ${k+1}"></button>`).join("")}</div>
+  <div id="mlst" class="mlst">Abrindo a câmera…</div><div id="mldbg" class="mldbg" ${(()=>{try{return localStorage.getItem("grow_luz_dbg")==="1"}catch(e){return false}})()?"":"hidden"}></div></div>
+ <div class="mlholdw"><button class="mlhold" id="mlhold" aria-label="Segure para travar a leitura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="mlholdt">Segure para travar</span></button></div>
+ <div class="mlsheet" id="mlsh" hidden><div class="mlsh-in"><div id="mlshc"></div><button class="btn" id="mlshx" style="width:100%;margin-top:12px">Fechar</button></div></div>
+ </div>`}
+const ML_CAL=()=>{const P=calPts();return `<h3 style="margin:0 0 6px">Calibração ${P.length?`· ${P.length} ponto(s)`:"(necessária)"}</h3><p class="mut sm" style="margin:0 0 10px">Em cada ponto, meça com o Photone (ou outro medidor), espere aqui ficar <b>estável</b> e digite o PPFD real. Quanto mais pontos, mais preciso: use de <b>5 a 8 pontos</b>, de bem perto da luz até um canto mais escuro. O app passa exatamente por cada ponto e liga um ao outro.</p>
+ ${P.map((p,i)=>`<div class="row sm" style="padding:6px 0;border-top:1px solid #262626"><span class="grow">Ponto ${i+1}: <b>PPFD ${fmt(p.ppfd,1)}</b> <span class="mut">· ${br(p.em.slice(0,10))}</span></span><button class="btn" data-mlcdel="${i}" style="min-height:32px;padding:0 10px">Remover</button></div>`).join("")}
+ <div class="estr" style="grid-template-columns:1fr 130px;margin-top:8px"><input id="mlref" inputmode="decimal" placeholder="PPFD real, ex.: 600"><button class="btn pri" id="mlcalb" type="button">${P.length?"Adicionar ponto":"Calibrar"}</button></div>`};
+const ML_INFO=`<h3 style="margin:0 0 6px">Como medir</h3><p class="mut sm" style="margin:0">1. Deite o celular na altura das copas, com a <b>câmera frontal virada para a luz</b>.<br>2. Opcional, mas deixa mais preciso: cubra a câmera com <b>meia bolinha de pingue-pongue branca</b> (ou sulfite). Ela capta a luz de todos os ângulos, como os medidores profissionais. Use sempre o mesmo difusor da calibração.<br>3. Não mexa até aparecer <b>● estável</b>.<br>4. Deslize ou toque nos pontinhos para ver PPFD, DLI e % do alvo. O marcador salva a leitura no diário.</p><button class="btn" id="mldbgt" style="width:100%;margin-top:12px">Mostrar/ocultar dados técnicos</button>`;
+async function abrirMedidor(){document.body.insertAdjacentHTML("beforeend",formMedidor());const st=$("#mlst");document.body.style.overflow="hidden";
+ const hb=$("#mlhold"),ht=$("#mlholdt");const trava=on=>{ML.lock=on;hb.classList.toggle("on",on);ht.textContent=on?"Travado · solte para continuar":"Segure para travar";$(".mlf").classList.toggle("lock",on);if(on){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}mostraLuz(true)};
+ hb.addEventListener("pointerdown",e=>{e.preventDefault();hb.setPointerCapture?.(e.pointerId);trava(true)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>hb.addEventListener(ev,()=>{if(ML.lock)trava(false)}));hb.addEventListener("contextmenu",e=>e.preventDefault());
+ let x0=null;const pgb=$("#mlpg");pgb.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});pgb.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<40)return;ML.pg=(ML.pg+(dx<0?1:2))%3;document.querySelectorAll("[data-mlpg]").forEach(x=>x.classList.toggle("on",+x.dataset.mlpg===ML.pg));mostraLuz()});
+ try{ML.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false})}catch(e){st.innerHTML=`<span style="color:#ff6b5e">Não foi possível abrir a câmera.</span> Permita o acesso à câmera para este site.`;return}
+ const v=$("#mlv");v.srcObject=ML.st;await v.play().catch(()=>{});
+ const tr=ML.st.getVideoTracks()[0];ML.cap=tr.getCapabilities?tr.getCapabilities():{};
+ if(!(ML.cap.exposureMode||[]).includes("manual")||!ML.cap.exposureTime){st.innerHTML=`<span style="color:#ff6b5e">Esta câmera não deixa travar a exposição.</span> Sem isso a medida não é confiável.`;return}
+ ML.ae=false;ML.mPrev=null;ML.tPrev=null;ML.dbg=null;ML.iso=ML.cap.iso?ML.cap.iso.min:100;ML.t=Math.max(ML.cap.exposureTime.min,Math.min(ML.cap.exposureTime.max,20));ML.hist=[];
+ await aplicaExp(tr,true);
+ const cv=document.createElement("canvas");cv.width=48;cv.height=36;const cx=cv.getContext("2d",{willReadFrequently:true});
+ ML.Es=null;ML.run=0;ML.lastSign=0;
+ ML.loop=setInterval(async()=>{if(!v.videoWidth||!$("#mlv"))return;if(ML.settle>0){ML.settle--;return}
+  cx.drawImage(v,v.videoWidth*.1,v.videoHeight*.1,v.videoWidth*.8,v.videoHeight*.8,0,0,64,48);const d=cx.getImageData(0,0,64,48).data;
+  let s=0,sat=0,n=d.length/4;for(let i=0;i<d.length;i+=4){s+=(LUT[d[i]]+LUT[d[i+1]]+LUT[d[i+2]])/3;if(d[i]>248||d[i+1]>248||d[i+2]>248)sat++}
+  const m=s/n;
+  if((m<0.07||m>0.4||sat/n>0.01)){const alvo=0.18;let nt=ML.t*(sat/n>0.01?0.5:alvo/Math.max(m,0.002));nt=Math.max(ML.cap.exposureTime.min,Math.min(ML.cap.exposureTime.max,nt));
+   if(Math.abs(nt-ML.t)/ML.t>0.03){ML.t=nt;await aplicaExp(tr);return}
+   if(m<0.03&&ML.t>=ML.cap.exposureTime.max){st.textContent="Pouca luz para medir.";return}}
+  const sg=tr.getSettings();const t=sg.exposureTime||ML.t,iso=sg.iso||ML.iso;ML.dbg={m,t,iso,modo:sg.exposureMode,tPedido:ML.t};
+  if(ML.mPrev!=null&&ML.tPrev!=null&&Math.abs(t/ML.tPrev-1)>0.4){const esper=t/ML.tPrev,real=m/ML.mPrev;ML.ae=Math.abs(Math.log(real))<Math.abs(Math.log(esper))*0.25}
+  if(ML.tPrev==null||Math.abs(t/ML.tPrev-1)>0.4){ML.tPrev=t;ML.mPrev=m}
+  const E=m/(t*iso)*1e5;if(!(E>0))return;
+  // histórico curto para estabilidade
+  ML.hist.push(Math.log(E));if(ML.hist.length>20)ML.hist.shift();
+  const mu=ML.hist.reduce((a,b)=>a+b,0)/ML.hist.length;ML.cv=ML.hist.length>4?Math.sqrt(ML.hist.reduce((a,b)=>a+(b-mu)**2,0)/ML.hist.length):1;
+  // suavização adaptativa: segue rápido quando a luz muda de verdade, filtra o tremor quando está parado
+  const x=Math.log(E);if(ML.Es==null){ML.Es=x}else{const df=x-ML.Es,sg2=Math.sign(df);
+   if(Math.abs(df)>0.08&&sg2===ML.lastSign)ML.run++;else ML.run=0;ML.lastSign=sg2;
+   const al=ML.run>=2?0.5:(Math.abs(df)>0.08?0.2:0.08);ML.Es+=al*df}
+  ML.E=Math.exp(ML.Es);mostraLuz()},100)}
+async function aplicaExp(tr,primeira){
+ // cada restrição em um conjunto separado: se uma não for aceita, as outras continuam valendo
+ const step=(ML.cap.exposureTime&&ML.cap.exposureTime.step)||0.1;ML.t=Math.round(ML.t/step)*step;
+ const sets=[{exposureMode:"manual"},{exposureMode:"manual",exposureTime:ML.t}];if(ML.cap.iso)sets.push({iso:ML.iso});
+ try{await tr.applyConstraints({advanced:sets})}catch(e){ML.erro=e.name}
+ if(primeira&&(ML.cap.whiteBalanceMode||[]).includes("manual")){try{await tr.applyConstraints({advanced:[{whiteBalanceMode:"manual"}]})}catch(e){}}
+ ML.settle=4}
+function mostraLuz(force){if(ML.lock&&!force)return;const k=kLuz(),c=ciclo(),L=c?luz(c,S.sel||today()):null,st=$("#mlst");if(!st)return;
+ const num=$("#mlnum"),lab=$("#mllab"),un=$("#mlun");
+ if(ML.hist.length<3){st.textContent="Medindo…";return}
+ if(!k){num.textContent=fmt(ML.E,ML.E<10?2:1);lab.textContent="Leitura relativa";un.textContent="sem calibração";st.textContent="Toque na engrenagem para calibrar";$("#mlsave").disabled=true;return}
+ const f1=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}),f2=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});const M=modeloLuz();const hSel=(()=>{try{return parseInt(localStorage.getItem("grow_luz_h"))||0}catch(e){return 0}})();const ppfd=Math.round(M(ML.E)*100)/100,h=hSel||(L?L.h:18),dl=dli(ppfd,h);ML.ult={ppfd,dl,h};$("#mlsave").disabled=false;
+ const pg=ML.pg||0;
+ if(pg===0){num.textContent=f2(ppfd);lab.textContent="PPFD";un.textContent="µmol/m²/s"}
+ else if(pg===1){num.textContent=f2(dl);lab.textContent="DLI";un.innerHTML=`mol/m²/dia · <span class="mlh">${[12,18].map(x=>`<button data-mlh="${x}" class="${h===x?"on":""}">${x} h</button>`).join("")}</span>`}
+ else{num.textContent=L?f1(ppfd/L.max*100)+"%":"–";lab.textContent="Do alvo";un.textContent=L?`alvo desta semana: PPFD ${L.max}`:"sem ciclo ativo"}
+ const arc=$("#mlarc");if(arc&&L){const r=ppfd/L.max;arc.setAttribute("stroke-dasharray",`${Math.min(100,r/1.5*100)} 100`);arc.style.stroke=r<0.85?"#e0b25a":r>1.1?"#ff6b5e":"#6bc75c"}
+ if(ML.lock){st.innerHTML="<b>Leitura travada</b>";return}
+ const dbgEl=$("#mldbg");if(dbgEl&&ML.dbg){const D=ML.dbg;dbgEl.textContent=`brilho ${D.m.toFixed(3)} · exp ${fmt(D.t,1)} (pedido ${fmt(D.tPedido,1)}) · ISO ${D.iso} · modo ${D.modo||"?"} · E ${ML.E.toFixed(2)}`}
+ if(ML.ae){st.innerHTML=`<span style="color:#ff6b5e">A câmera está ajustando a exposição sozinha</span>: a medida não acompanha a luz. Feche e abra o medidor.`;return}
+ const est=ML.hist.length>=15&&ML.cv<0.04?`<span style="color:#6bc75c">● estável</span> · `:`<span style="color:#e0b25a">● estabilizando</span> · `;
+ if(L){const r=ppfd/L.max;st.innerHTML=est+(r<0.85?"abaixo do alvo: aproxime a luz":r>1.1?"acima do alvo: afaste a luz":"dentro do alvo")}else st.innerHTML=est}
+function fechaMedidor(){ML.lock=false;document.body.style.overflow="";clearInterval(ML.loop);ML.loop=null;if(ML.st)ML.st.getTracks().forEach(t=>t.stop());ML.st=null}
+const hojeBtn=()=>`<button class="hojeb ${S.sel&&S.sel!==today()?"on":""}" data-hoje aria-label="Voltar para hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Hoje</button>`;
+// ---------- Layout v2 (teste) ----------
+function tarefasDoDia(c,d){const L=[];plano(c).filter(a=>a.data===d&&a.p.length).forEach(a=>L.push(a.key));manejos(c).filter(x=>x.data===d).forEach(x=>L.push(x.key));coberturas(c).filter(x=>x.data===d).forEach(x=>L.push(x.key));luzTarefas(c).filter(x=>x.data===d).forEach(x=>L.push(x.key));regasAgua(c).filter(x=>x.data===d).forEach(x=>L.push(x.key));return L}
+function atrasadas(c){const t=today();const A=[];const add=(k,d)=>{if(d<t&&!feito(k))A.push({k,d})};
+ plano(c).filter(a=>a.p.length).forEach(a=>add(a.key,a.data));manejos(c).forEach(x=>add(x.key,x.data));coberturas(c).forEach(x=>add(x.key,x.data));luzTarefas(c).forEach(x=>add(x.key,x.data));regasAgua(c).forEach(x=>add(x.key,x.data));return A.sort((a,b)=>a.d<b.d?-1:1)}
+function vHoje2(){
+ const c=ciclo();const t=today();if(!S.sel)S.sel=t;const sel=S.sel;
+ const nv=Math.max(1,Math.min(8,c.semanasVega||3)),nf=nfl(c),tot=nv+nf,totD=tot*7;
+ const dia=diff(c.transplante,t)+1;const sem=Math.floor((dia-1)/7)+1;
+ const faseK=dia<1?"pre":(sem<=nv?"veg":(sem<=nv+nf-2?"flo":(sem<=tot?"wat":"fim")));
+ const faseTxt={pre:"Antes do transplante",veg:`Vega · semana ${sem}`,flo:`Floração · semana ${sem-nv}`,wat:`Floração · semana ${sem-nv} · só água`,fim:"Ciclo encerrado"}[faseK];
+ const pctT=Math.max(0,Math.min(1,(dia-1)/totD));
+ const flip=addD(c.transplante,7*nv),colh=addD(c.transplante,7*tot);const dF=diff(t,flip),dC=diff(t,colh);
+ const hr=new Date().getHours();const saud=hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
+ const hj=tarefasDoDia(c,t),hjOk=hj.filter(k=>feito(k)).length;const atr=atrasadas(c);
+ const keys=[...plano(c).filter(a=>a.p.length).map(a=>a.key),...manejos(c).map(x=>x.key),...coberturas(c).map(x=>x.key),...luzTarefas(c).map(x=>x.key),...regasAgua(c).map(x=>x.key)];
+ const okAll=keys.filter(k=>feito(k)).length,pctA=keys.length?Math.round(okAll/keys.length*100):0;
+ const cont=(n,lbl,d,cls)=>`<div class="v2c ${cls||""}"><span class="v2cl">${lbl}</span><b>${n}</b><span class="v2cd">${d}</span></div>`;
+ const dd=x=>x>0?`em ${x} ${x===1?"dia":"dias"}`:x===0?"hoje":`há ${-x} ${x===-1?"dia":"dias"}`;
+ const L=luz(c,sel);
+ const lemb=[];if(dF>=0&&dF<=7)lemb.push(dF===0?"Hoje é o flip: mude o fotoperíodo para 12/12.":`Flip em ${dF} dia(s): prepare a mudança para 12/12.`);
+ coberturas(c).forEach(x=>{const q=diff(t,x.data);if(!feito(x.key)&&q>=0&&q<=prm().avisoAntes)lemb.push(q===0?`Hoje: ${x.nome}.`:`${x.nome} em ${q} dia(s): separe os insumos secos.`)});
+ const manProx=manejos(c).find(m=>m.data>=t&&!feito(m.key));if(manProx&&diff(t,manProx.data)<=2)lemb.push(`${manProx.nome} ${diff(t,manProx.data)===0?"hoje":"em "+diff(t,manProx.data)+" dia(s)"}.`);
+ const doDia=plano(c).filter(a=>a.data===sel),manDia=manejos(c).filter(m=>m.data===sel),cobDia=coberturas(c).filter(x=>x.data===sel),luzDia=luzTarefas(c).filter(x=>x.data===sel),aguaDia=regasAgua(c).filter(x=>x.data===sel);
+ const prox=plano(c).find(a=>a.p.length&&a.data>sel&&!feito(a.key));const notas=S.diario.filter(e=>e.ciclo===c.id&&e.data===sel);
+ const D=datas(c);const sec=D.colheita&&D.colheita<=t&&!D.secagemFim;
+ return `<section class="v2hero ph-${faseK}">
+  <div class="v2top"><span class="v2hi">${saud}</span><span class="v2chip">${esc(c.nome||"Ciclo atual")}</span></div>
+  <div class="v2main"><div><div class="v2dia">${dia>0?`Dia ${dia}`:`Faltam ${1-dia}`}</div><div class="v2fase">${faseTxt}</div></div>
+   <div class="v2ring" style="--p:${pctA}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="t"/><circle cx="18" cy="18" r="15.5" class="a" pathLength="100" stroke-dasharray="${pctA} 100"/></svg><div><b>${pctA}%</b><span>tarefas</span></div></div></div>
+  <div class="v2tl" aria-label="Linha do tempo do ciclo"><i class="s veg" style="flex:${nv}"></i><i class="s flo" style="flex:${nf-2}"></i><i class="s wat" style="flex:2"></i><i class="mk" style="left:${pctT*100}%"></i></div>
+  <div class="v2tll"><span>Transplante</span><span>Flip</span><span>Colheita</span></div>
+  <div class="v2cs">${cont(dF>0?dF:dF===0?"Hoje":"✓","Flip",dF>0?brw(flip):(dF===0?"mude para 12/12":dd(dF)))}${cont(dC>0?dC:dC===0?"Hoje":"✓","Colheita",dC>0?brw(colh):dd(dC))}${cont(`${okAll}/${keys.length}`,"Tarefas","feitas no ciclo")}</div>
+ </section>
+ <div class="v2row">
+  <div class="v2tile"><span class="v2tl1">Hoje</span><b>${hj.length?`${hjOk}/${hj.length}`:"—"}</b><span class="v2tl2">${hj.length?(hjOk===hj.length?"tudo feito ✓":"tarefas"):"sem tarefas"}</span></div>
+  <button class="v2tile ${atr.length?"bad":"good"}" ${atr.length?`data-day="${atr[0].d}"`:""}><span class="v2tl1">Atrasadas</span><b>${atr.length}</b><span class="v2tl2">${atr.length?`desde ${br(atr[0].d)}`:"em dia"}</span></button>
+  <div class="v2tile"><span class="v2tl1">Luz alvo</span><b>${L?L.max:"—"}</b><span class="v2tl2">${L?`PPFD · ${L.h} h`:""}</span></div>
+ </div>
+ ${alertasEstoque()}
+ ${lemb.length||sec?`<div class="v2av">${lemb.map(x=>`<div><i>!</i><span>${esc(x)}</span></div>`).join("")}${sec?`<div><i>☾</i><span><b>Secagem · dia ${diff(D.colheita,t)+1}</b>: 18–20 °C e 55–62% UR, no escuro. Pronto quando o galho fino estala (10–14 dias).</span></div>`:""}</div>`:""}
+ <div class="card v2cal">${L?`<div class="luz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div class="grow"><span>PPFD ${L.max}</span><em>DLI ${fmt(dli(L.max,L.h))} com ${L.h} h de luz</em></div><button class="hojeb medb" data-medir aria-label="Medir luz com a câmera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>${hojeBtn()}</div>`:`<div style="display:flex;justify-content:flex-end">${hojeBtn()}</div>`}${calArea(c)}</div>
+ <div class="card v2day"><div class="v2dh"><h2>${sel===t?"Hoje":brw(sel).split(" ")[0]}</h2><span>${brw(sel)}</span></div>
+ ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length||luzDia.length||cobDia.length||manDia.length?"":`<div class="v2vazio">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia: só o Blumat com água."}</div>`)}
+ ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false)}`:""}
+ <p class="mut sm" style="margin-top:12px">${manual()?`Rega manual: ${fmt(litrosV(c),1)} L por planta a cada ${prm().intervaloRega} dia(s).`:`Aplique ${fmt(litrosV(c),1)} L por vaso, com o solo na umidade normal do Blumat. Nada desses produtos passa pelo Blumat.`}</p>
+ ${notas.length?`<p class="sm" style="margin:8px 0 0"><b>${notas.length} anotação(ões) neste dia</b> · <button class="btn" data-go="diario" style="min-height:36px;padding:0 12px">Ver no diário</button></p>`:""}</div>
+ <button class="v2fab" data-nova="Observação" aria-label="Nova anotação com foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Anotação</span></button>`}
+function vHoje(){
+ if(window.GROW_V2&&ciclo())return vHoje2();
+ const c=ciclo();
+ if(!c) return `<div class="card"><h2>Comece seu ciclo</h2><p>Cadastre a data do transplante e o número de vasos. O cronograma de regas, as coberturas e os lembretes são montados a partir daí.</p><button class="btn pri" data-go="ciclo">Configurar ciclo</button></div>`;
+ const t=today(); if(!S.sel) S.sel=t; const sel=S.sel;
+ const dia=diff(c.transplante,t)+1; const nv=Math.max(1,Math.min(8,c.semanasVega||3));
+ const sem=Math.floor((dia-1)/7)+1; const fase = dia<1?"Antes do transplante":(sem<=nv?`Vega · semana ${sem}`:(sem<=nv+nfl(c)?`Floração · semana ${sem-nv}`:"Ciclo encerrado"));
+ const pl=plano(c);
+ const atras=pl.filter(a=>a.p.length&&a.data<t&&!feito(a.key));
+ const doDia=pl.filter(a=>a.data===sel); const manDia=manejos(c).filter(m=>m.data===sel); const cobDia=coberturas(c).filter(x=>x.data===sel); const luzDia=luzTarefas(c).filter(x=>x.data===sel); const aguaDia=regasAgua(c).filter(x=>x.data===sel);
+ const manProx=manejos(c).find(m=>m.data>=t&&!feito(m.key));
+ const prox=pl.find(a=>a.p.length&&a.data>sel&&!feito(a.key));
+ const notas=S.diario.filter(e=>e.ciclo===c.id&&e.data===sel);
+ const flip=addD(c.transplante,7*nv); const lemb=[];
+ const colh=addD(c.transplante,7*(nv+nfl(c))); const dF=diff(t,flip), dC=diff(t,colh);
+ const dT=diff(c.transplante,t); const cFlip = dF>0?dF:(dF===0?"Hoje":-dF); const lFlip = dF>0?(dF===1?"dia para":"dias para"):(dF===0?"":"dias atrás");
+ const cCol = dC>0?dC:(dC===0?"Hoje":-dC); const lCol = dC>0?(dC===1?"dia para":"dias para"):(dC===0?"":"dias atrás");
+ if(diff(t,flip)>=0&&diff(t,flip)<=7) lemb.push(diff(t,flip)===0?"Hoje é o flip: mude o fotoperíodo para 12/12.":`Flip em ${diff(t,flip)} dia(s).`);
+ if(manProx&&diff(t,manProx.data)>=0&&diff(t,manProx.data)<=2&&manProx.data!==sel) lemb.push(`${manProx.nome} em ${diff(t,manProx.data)===0?"hoje":diff(t,manProx.data)+" dia(s)"} (${brw(manProx.data)}).`);
+ coberturas(c).forEach(x=>{const dd=diff(t,x.data);if(!feito(x.key)&&dd>=0&&dd<=prm().avisoAntes)lemb.push(dd===0?`Hoje: ${x.nome}.`:`${x.nome} em ${dd} dia(s) (${brw(x.data)}): separe os insumos secos.`)});
+ return progresso(c)+alertasEstoque()+`<div class="card"><div class="row"><div class="grow"><div class="mut">${esc(c.nome||"Ciclo atual")}</div><div class="big">${dia>0?"Dia "+dia:"Faltam "+(1-dia)+" dias"}</div><div style="font-weight:600">${fase}</div></div></div>
+ <div class="cnt c3"><div><span class="ce">Transplante</span><span class="cn">${dT>0?dT:(dT===0?"Hoje":-dT)}</span><span class="cl">${dT>0?(dT===1?"dia atrás":"dias atrás"):(dT===0?"":"dias para")}</span><span class="cd">${brw(c.transplante)}</span></div><div><span class="ce">Flip</span><span class="cn">${cFlip}</span><span class="cl">${lFlip}</span><span class="cd">${brw(flip)}</span></div><div><span class="ce">Colheita</span><span class="cn">${cCol}</span><span class="cl">${lCol}</span><span class="cd">${brw(colh)}</span></div></div>${(()=>{const L=luz(c,sel);return L?`<div class="luz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><div class="grow"><span>PPFD ${L.max}</span><em>DLI ${fmt(dli(L.max,L.h))} com ${L.h} h de luz</em></div><button class="hojeb medb" data-medir aria-label="Medir luz com a câmera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>${hojeBtn()}</div>`:`<div style="display:flex;justify-content:flex-end;margin-top:8px">${hojeBtn()}</div>`})()}${calArea(c)}</div>
+ ${atras.length?`<div class="banner"><b>${atras.length} aplicação(ões) atrasada(s).</b> A mais antiga é de ${brw(atras[0].data)}: toque no dia no calendário para marcar.</div>`:""}
+ ${lemb.length?`<div class="banner" style="background:#1e1e1e;color:#fff">${lemb.map(esc).join("<br>")}</div>`:""}
+ ${(()=>{const D=datas(c);if(!D.colheita||D.colheita>t||D.secagemFim)return"";return `<div class="banner" style="background:#1e1e1e;color:#fff"><b>Secagem · dia ${diff(D.colheita,t)+1}</b><br>Alvo 18–20 °C e 55–62% UR, no escuro. Pronto quando o galho fino estala ao dobrar (10–14 dias).</div>`})()}
+ <div class="card"><h2>${sel===t?"Hoje · "+brw(sel):brw(sel)}</h2>
+ ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length?"":`<p class="mut">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia: só o Blumat com água."}</p>`)}
+ ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false)}`:""}
+ <p class="mut sm" style="margin-top:12px">${manual()?`Rega manual: ${fmt(litrosV(c),1)} L por planta a cada ${prm().intervaloRega} dia(s).`:`Aplique ${fmt(litrosV(c),1)} L por vaso, com o solo na umidade normal do Blumat. Nada desses produtos passa pelo Blumat.`}</p>
+ ${notas.length?`<p class="sm" style="margin:8px 0 0"><b>${notas.length} anotação(ões) neste dia</b> · <button class="btn" data-go="diario" style="min-height:36px;padding:0 12px">Ver no diário</button></p>`:""}</div>
+ <button class="btn pri" data-nova="Observação" style="width:100%;margin-bottom:14px">+ Anotação com foto</button>`;
+}
+
+function vCrono(){
+ const c=ciclo(); if(!c) return vHoje();
+ const pl=plano(c); const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+nfl(c); if(!S.sel)S.sel=today(); let h=`<div class="card">${calArea(c)}</div><div class="card"><p class="mut sm" style="margin:0">Cada bloco é uma semana, com as regas do dia A e do dia B. Toque em <b>Editar</b> numa rega para escolher os produtos, ou use <b>+ Rega dia A/B</b> num dia livre. As mudanças valem para todos os ciclos.</p></div>`;
+ for(let abs=1;abs<=tot;abs++){const isV=abs<=nv;const pre=isV?"V":"F";const w=isV?abs:abs-nv;
+  const col=isV?"var(--veg)":(abs>tot-2?"var(--wat)":"var(--flo)");
+  const ini=addD(c.transplante,7*(abs-1)), fim=addD(ini,6);
+  const itens=[...pl.filter(a=>a.abs===abs).map(a=>({data:a.data,html:appHTML(a,c),d:a.d})),...manejos(c).filter(m=>m.abs===abs).map(m=>({data:m.data,html:manHTML(m,c),d:"M"})),...coberturas(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:cobHTML(x,c),d:"C"})),...luzTarefas(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:luzHTML(x,c),d:"L"})),...regasAgua(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:aguaHTML(x,c),d:"W"}))].sort((x,y)=>x.data<y.data?-1:x.data>y.data?1:0);
+  const atual = today()>=ini&&today()<=fim;
+  h+=`<section class="wkg ${atual?"now":""}" id="wk${abs}" style="--ph:${col}"><div class="wkt"><span class="wkn">${isV?"Vega":"Floração"} · Semana ${w}</span><span class="mut sm">${br(ini)} – ${br(fim)}${atual?" · esta semana":""}</span></div>`;
+  itens.forEach((it,i)=>{ if(i>0){const gap=diff(itens[i-1].data,it.data);h+=`<div class="lnk"><span>${gap>0?gap+" dia(s) depois":"mesmo dia"}</span></div>`}
+   h+=`<div class="wki"><div class="wkd">${it.d==="W"?"Água":it.d==="L"?"Luz":it.d==="C"?"Cobertura":it.d==="M"?"Manejo":(it.d==="-"?"Semana toda":"Dia "+it.d)} · ${brw(it.data)}</div>${it.html}</div>`});
+  const livres=["A","B"].filter(d=>!pl.some(a=>a.abs===abs&&a.d===d));
+  if(livres.length) h+=`<div class="row" style="margin-top:10px">${livres.map(d=>`<button class="btn" data-ag="${pre+w+d}" style="min-height:38px">+ Rega dia ${d} (${brw(addD(ini,d==="B"?prm().diaB:0))})</button>`).join("")}</div>`;
+  h+=`</section>`;
+ }
+ return h+`<p class="mut sm" style="margin:16px 0">Doses vêm de Configurações › Insumos líquidos. Bokashi Active: o fabricante não informa dose; 5 ml/L é estimativa, confira no rótulo.</p>`;
+}
+
+function formAgenda(key){
+ const c=ciclo(); const a=plano(c).find(x=>x.key===key); const o=S.agenda[key];
+ const sel=new Set(o?o.p:(a?(a.todos||a.p):[])); const R=allP();
+ const nomes=Object.keys(R);
+ return `<div class="modal" id="md"><div class="card"><div class="row"><h2 class="grow">Rega ${key.replace(/^V/,"Vega ").replace(/^F/,"Floração ").replace(/([AB])$/," · dia $1")}</h2><button class="btn" data-x>Fechar</button></div>
+ <form id="fa" data-key="${key}"><p class="mut sm" style="margin:4px 0 8px">Marque os produtos desta rega. Os desativados na aba Produtos ficam de fora mesmo marcados.</p>
+ <div id="fa_l">${nomes.map(n=>{const v=pv(n);return `<label class="ck"><input type="checkbox" value="${esc(n)}" ${sel.has(n)?"checked":""}><span class="grow"><b>${esc(n)}</b><br><span class="mut sm">${esc(R[n].g)}${v.ativo?"":" · desativado"}</span></span><span class="sm">${fmt(v.dose,v.dose%1?1:0)} ml/L</span></label>`}).join("")}</div>
+ <div id="fa_w"></div>
+ <label for="fa_o">Observação</label><input id="fa_o" value="${esc(o&&o.obs!=null?o.obs:(a?a.o:""))}">
+ <div class="row" style="margin-top:12px"><button class="btn pri grow" type="submit">Salvar</button>${o?`<button class="btn" type="button" data-agreset="${key}">Restaurar padrão</button>`:""}${a&&!a.removida?`<button class="btn dan" type="button" data-agdel="${key}">Remover rega</button>`:""}</div></form></div></div>`;
+}
+function avisosForm(){const l=[...document.querySelectorAll("#fa_l input:checked")].map(i=>i.value);const w=avisos(l);const el=$("#fa_w");if(el)el.innerHTML=w.length?`<div class="banner" style="margin:10px 0 0">${w.map(esc).join("<br>")}</div>`:(l.length?`<p class="sm" style="color:#9fd89a;margin:10px 0 0">Combinação compatível.</p>`:"")}
+
+function vDiario(){
+ const c=ciclo(); const list=S.diario.filter(e=>!c||e.ciclo===c.id).sort((a,b)=>(a.data+(a.at||""))<(b.data+(b.at||""))?1:-1);
+ return `<div class="row" style="margin-bottom:14px"><button class="btn pri grow" data-nova="Observação">+ Nova anotação</button></div>
+ <div class="card">${list.length?list.map(e=>`<div class="entry"><div class="row"><b class="grow">${brw(e.data)}</b><button class="btn" data-edit="${esc(e.id)}" style="min-height:36px;padding:0 12px">Editar</button></div>
+ <div class="tags"><span class="tag">${esc(e.tipo)}</span>${e.vaso?`<span class="tag">${esc(e.vaso)}</span>`:""}${e.sintoma&&e.sintoma!=="—"?`<span class="tag" style="background:#3a1a1a;color:#f4b6b6;border-color:#5a2a2a">${esc(e.sintoma)}</span>`:""}</div>
+ 
+ ${e.texto?`<p style="margin:4px 0;white-space:pre-wrap">${esc(e.texto)}</p>`:""}
+ ${(e.fotos||[]).length?`<div class="thumbs">${e.fotos.map(id=>`<img loading="lazy" alt="Foto da anotação" src="${blobSrc(id)}" data-fid="${esc(id)}" data-lb="${esc(id)}">`).join("")}</div>`:""}</div>`).join(""):`<p class="mut">Nenhuma anotação ainda. Registre medições de pH, sintomas, o que aplicou e fotos das plantas para comparar os ciclos.</p>`}</div>`;
+}
+
+function formEntrada(e){
+ const c=ciclo(); const vs=S.vasos.slice().sort((a,b)=>a.nome<b.nome?-1:1);
+ return `<div class="modal" id="md"><div class="card"><div class="row"><h2 class="grow">${e.id?"Editar anotação":"Nova anotação"}</h2><button class="btn" data-x>Fechar</button></div>
+ <form id="fe"><label for="f_d">Data</label><input id="f_d" type="date" value="${esc(e.data)}" required>
+ <label for="f_t">Tipo</label><select id="f_t">${TIPOS.map(t=>`<option ${e.tipo===t?"selected":""}>${t}</option>`).join("")}</select>
+ <label for="f_s">Sintoma</label><select id="f_s">${SINT.map(s=>`<option ${e.sintoma===s?"selected":""}>${s}</option>`).join("")}</select>
+ <label for="f_x">Anotação</label><textarea id="f_x" placeholder="O que viu, o que aplicou, como as plantas estão">${esc(e.texto||"")}</textarea>
+ <label>Fotos</label><div class="thumbs pend" id="pend">${(e.fotos||[]).map(id=>`<img alt="Foto" src="${blobSrc(id)}" data-fid="${esc(id)}">`).join("")}</div>
+ ${S.assets?`<input id="f_f" type="file" accept="image/*" multiple style="margin-top:6px">`:`<p class="mut sm">Fotos indisponíveis nesta visualização.</p>`}
+ <p class="mut sm" id="fst"></p>
+ <div class="row" style="margin-top:12px"><button class="btn pri grow" type="submit" id="fsv">Salvar</button>${e.id?`<button class="btn dan" type="button" data-del="${esc(e.id)}">Excluir</button>`:""}</div></form></div></div>`;
+}
+
+function vCiclo(){
+ const c=ciclo()||{nome:"",transplante:today(),semanasVega:3,vasos:12,litros:1};
+ const vs=S.vasos.slice().sort((a,b)=>a.nome<b.nome?-1:1);
+ return `<div class="card"><h2>${S.cid?"Ciclo atual":"Novo ciclo"}</h2><form id="fc">
+ <label for="c_n">Nome do ciclo</label><input id="c_n" value="${esc(c.nome||"")}" placeholder="ex.: Ciclo 2 · dez/2026">
+ <div class="g2"><div><label for="c_t">Data do transplante</label><input id="c_t" type="date" value="${esc(c.transplante)}" required></div>
+ <div><label for="c_sv">Semanas de vega</label><input id="c_sv" type="number" min="1" max="8" value="${esc(c.semanasVega||3)}"></div>
+ <div><label for="c_sf">Semanas de floração</label><input id="c_sf" type="number" min="6" max="14" value="${esc(c.semanasFlora||9)}"></div>
+ <div><label for="c_v">Número de vasos</label><input id="c_v" type="number" min="1" max="60" value="${esc(c.vasos||12)}"></div>
+ <div><label for="c_vol">Vaso padrão (L)</label><input id="c_vol" type="number" min="1" value="${esc(c.volumeVaso||25)}"></div>
+ <div><label for="c_w">Potência da luz (W)</label><input id="c_w" type="number" min="0" value="${esc(c.potencia??1440)}"></div></div>
+ <p class="mut sm">Floração de 6 a 14 semanas, conforme a genética (as 2 últimas só com água). O cronograma de regas, coberturas e luz se ajusta sozinho. Litros por planta e tipo de rega ficam em Parâmetros.</p>
+ <button class="btn pri" type="submit" style="width:100%;margin-top:8px">${S.cid?"Salvar ciclo":"Criar ciclo"}</button></form>
+ ${S.ciclos.length>1?`<label for="c_sel">Ver outro ciclo</label><select id="c_sel">${S.ciclos.slice().sort((a,b)=>a.transplante<b.transplante?1:-1).map(x=>`<option value="${esc(x.id)}" ${x.id===S.cid?"selected":""}>${esc(x.nome||"Ciclo")} · ${br(x.transplante)}</option>`).join("")}</select>`:""}
+ ${S.cid?`<button class="btn" id="c_new" style="width:100%;margin-top:12px">Começar um novo ciclo</button>`:""}</div>
+ ${S.cid?plantasHTML(c):""}`;
+}
+
+function menuHTML(){const prev=S.drawer;vConfig();const m=S.menu;S.drawer=prev;return m}
+function vConfig(){
+ const ic=window.MENU_IC={ciclo:'<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 21V9"/>',
+ setup:'<path d="M4 21V7l8-4 8 4v14"/><path d="M4 21h16"/><path d="M9 21v-7h6v7"/><path d="M12 14v7"/>',
+ geneticas:'<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M8 7h8M8 17h8"/>',
+ produtos:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',
+ secos:'<path d="M7 7h10l2 14H5z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
+ manejo:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
+ param:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+ conta:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+ const tabs=[["ciclo","Ciclo"],["setup","Setup"],["geneticas","Genéticas"],["produtos","Insumos líquidos"],["secos","Insumos secos"],["manejo","Manejo"],["param","Parâmetros"]].concat(window.growConta?[["conta","Conta"]]:[]);
+ const body={ciclo:vCiclo,setup:vSetup,geneticas:vGen,produtos:vProd,secos:vSecos,manejo:vManejo,param:vParam,conta:()=>window.growConta?window.growConta():""}[S.sub]||vCiclo;
+ S.drawer=`<nav class="mini" aria-label="Tópicos de configuração">${tabs.map(([k,l])=>`<button data-sub="${k}" class="${S.sub===k?"on":""}" aria-label="${l}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></button>`).join("")}</nav>`;
+ S.menu=`<div class="drw" id="drw"><div class="drwb" data-close></div><nav class="drwp" aria-label="Tópicos de configuração"><div class="drwt">Configurações</div>${tabs.map(([k,l])=>`<button data-sub="${k}" aria-current="${S.tab==="config"&&S.sub===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg><span>${l}</span></button>`).join("")}</nav></div>`;
+ const atual=(tabs.find(x=>x[0]===S.sub)||tabs[0])[1];
+ return `<div class="crumb"><span>Configurações · <b>${atual}</b></span></div>`+body();
+}
+const cf = (col,id,f) => `data-cf="${col}|${esc(id)}|${f}"`;
+// ---------- Estoque ----------
+function usoTarefa(c,key){const u={l:{},s:{}};if(!c)return u;const V=c.vasos||12;
+ const a=plano(c).find(x=>x.key===key);
+ if(a){const L=solucao(c);a.p.forEach(n=>{u.l[n]=(u.l[n]||0)+pv(n).dose*L});if(a.cob)allSecos().filter(x=>x.ativo&&x["c"+a.cob]>0).forEach(x=>u.s[x.id]=(u.s[x.id]||0)+x["c"+a.cob]*V)}
+ const cb=coberturas(c).find(x=>x.key===key);
+ if(cb)allSecos().filter(x=>x.ativo&&x["c"+cb.n]>0).forEach(x=>u.s[x.id]=(u.s[x.id]||0)+x["c"+cb.n]*V);
+ return u}
+function consumo(tipo,ident,desde){const c=ciclo();let t=0;
+ Object.values(S.feitos).forEach(f=>{if(!f||!f.at||(desde&&f.at<desde))return;const u=f.uso||(f.ciclo===S.cid?usoTarefa(c,f.key):null);if(u&&u[tipo])t+=u[tipo][ident]||0});return t}
+function proximos(tipo,ident){const c=ciclo();if(!c)return {por:0,n:0};const t=today();let por=0,n=0;
+ const pend=[...plano(c).filter(a=>a.data>=t&&!feito(a.key)).map(a=>a.key),...coberturas(c).filter(x=>x.data>=t&&!feito(x.key)).map(x=>x.key)];
+ pend.forEach(k=>{const q=usoTarefa(c,k)[tipo][ident];if(q>0){n++;por=Math.max(por,q)}});return {por,n,total:pend.reduce((s,k)=>s+(usoTarefa(c,k)[tipo][ident]||0),0)}}
+const fq=(v,u)=>{const big={ml:["L",1000],g:["kg",1000]}[u];if(big&&Math.abs(v)>=1000)return fmt(v/big[1],2)+" "+big[0];if(u==="L"&&Math.abs(v)<1)return fmt(v*1000,0)+" ml";return fmt(v,u==="L"?2:0)+" "+u};
+function estoqueInfo(tipo,ident,o,base){if(!(o&&o.estoque>0))return null;
+ const usado=consumo(tipo,ident,o.estoqueEm), rest=o.estoque-usado, px=proximos(tipo,ident);
+ const usos=px.por>0?Math.floor(Math.max(0,rest)/px.por):null; const pct=Math.max(0,Math.min(100,rest/o.estoque*100));
+ const nivel=rest<=0?"acabou":((px.por>0&&rest<px.por*2)||pct<=15?"baixo":(px.total>rest?"falta":"ok"));
+ return {usado,rest,px,usos,pct,nivel,base}}
+function estoqueHTML(tipo,ident,o,base,attr){const unids=base==="ml"?["ml","L"]:base==="g"?["g","kg"]:["L","ml"];
+ const un=(o&&o.estoqueUn)||unids[0]; const mult={ml:{ml:1,L:1000},g:{g:1,kg:1000},L:{L:1,ml:0.001}}[base][un];
+ const val=o&&o.estoque>0?String(+(o.estoque/mult).toFixed(3)).replace(".",","):"";
+ const I=estoqueInfo(tipo,ident,o,base);
+ const cor=I?{acabou:"#ff6b5e",baixo:"#e0b25a",falta:"#e0b25a",ok:"#6bc75c"}[I.nivel]:"";
+ return `<div class="est"><label>Quanto você tem</label><div class="estr"><input inputmode="decimal" ${attr}="${esc(ident)}" value="${val}" placeholder="ex.: 1"><select ${attr}u="${esc(ident)}">${unids.map(x=>`<option ${x===un?"selected":""}>${x}</option>`).join("")}</select></div>
+ ${I?`<div class="estb"><i style="width:${I.pct}%;background:${cor}"></i></div>
+ <div class="sm" style="margin-top:4px"><b style="color:${cor}">Resta ${fq(Math.max(0,I.rest),base)}</b> <span class="mut">· usado ${fq(I.usado,base)} desde ${br(o.estoqueEm.slice(0,10))}</span></div>
+ <div class="mut sm">${I.nivel==="acabou"?"Acabou. Reponha e atualize a quantidade acima.":I.px.n?`Dá para ${I.usos} ${tipo==="l"?"rega(s)":"cobertura(s)"}. Faltam ${I.px.n} no ciclo${I.px.total>I.rest?`: <b style="color:#e0b25a">vai faltar ${fq(I.px.total-Math.max(0,I.rest),base)}</b>`:", o estoque cobre até o fim"}.`:"Sem uso previsto no resto do ciclo."}</div>`
+ :`<div class="mut sm" style="margin-top:4px">Informe a quantidade para acompanhar o consumo. Ao comprar mais, coloque o total que tem agora.</div>`}</div>`}
+function alertasEstoque(){const out=[];
+ Object.keys(allP()).forEach(n=>{const R=allP()[n];const o=S.prod[R.custom?R.id:pid(n)];if(!pv(n).ativo)return;const I=estoqueInfo("l",n,o,"ml");if(I&&I.nivel!=="ok")out.push({nome:n,I,base:"ml"})});
+ allSecos().filter(x=>x.ativo).forEach(x=>{const I=estoqueInfo("s",x.id,S.secos[x.id],x.u);if(I&&I.nivel!=="ok")out.push({nome:x.nome,I,base:x.u})});
+ if(!out.length)return "";
+ return `<div class="card estal"><div class="row"><b class="grow">Estoque acabando</b><button class="btn" data-go="config" data-sub2="produtos" style="min-height:32px;padding:0 10px;font-size:13px">Ver insumos</button></div>${out.map(x=>`<div class="sm" style="margin-top:6px"><b>${esc(x.nome)}</b> · ${x.I.nivel==="acabou"?`<span style="color:#ff6b5e">acabou</span>`:`resta ${fq(Math.max(0,x.I.rest),x.base)}${x.I.usos!=null?` (dá para ${x.I.usos})`:""}${x.I.nivel==="falta"?` · vai faltar ${fq(x.I.px.total-x.I.rest,x.base)} no ciclo`:""}`}</div>`).join("")}</div>`}
+function vSecos(){
+ const c=ciclo(); const V=c?(c.vasos||12):12;
+ return `<div class="card"><h2>Insumos secos</h2><p class="mut sm" style="margin:0">Doses por vaso em cada cobertura. Coloque 0 para não usar naquela cobertura. Os totais já saem multiplicados pelo número de vasos do ciclo (${V}).</p><button class="btn pri" data-snew style="width:100%;margin-top:12px">+ Cadastrar insumo novo</button></div>`+
+ allSecos().map(x=>{const dec=x.u==="L"?2:0;return `<div class="card prod ${x.ativo?"":"off"}"><div class="row"><h3 class="grow">${esc(x.nome)}</h3>
+  <label class="sw2"><input type="checkbox" ${cf("secos",x.id,"ativo")} data-k="bool" ${x.ativo?"checked":""}><span>${x.ativo?"Usando":"Desativado"}</span></label></div>
+  <p class="sm" style="margin:4px 0 0">${esc(x.fn||"")}</p>
+  <div class="g2"><div><label>1ª cobertura (${esc(x.u)}/vaso)</label><input inputmode="decimal" ${cf("secos",x.id,"c1")} data-k="num" value="${esc(String(x.c1).replace(".",","))}"><span class="mut sm">Total: ${fmt(x.c1*V,dec)} ${esc(x.u)}</span></div>
+  <div><label>2ª cobertura (${esc(x.u)}/vaso)</label><input inputmode="decimal" ${cf("secos",x.id,"c2")} data-k="num" value="${esc(String(x.c2).replace(".",","))}"><span class="mut sm">Total: ${fmt(x.c2*V,dec)} ${esc(x.u)}</span></div></div>
+  ${estoqueHTML("s",x.id,S.secos[x.id],x.u,"data-sest")}
+  <label>Observações</label><input ${cf("secos",x.id,"notas")} data-k="txt" value="${esc(x.notas||"")}" placeholder="ex.: lote, onde comprei">
+  ${x.custom?`<button class="btn dan" data-cdel="secos|${esc(x.id)}" style="margin-top:10px;min-height:36px">Excluir insumo</button>`:`<button class="btn dan" data-cdef="secos|${esc(x.id)}" style="margin-top:10px;min-height:36px">Excluir insumo</button> `+(S.secos[x.id]?`<button class="btn" data-creset="secos|${esc(x.id)}" style="margin-top:10px;min-height:36px">Voltar ao padrão</button>`:"")}</div>`}).join("")+restaurar("secos",SECOS);
+}
+function vManejo(){
+ const c=ciclo();
+ return `<div class="card"><h2>Manejo</h2><p class="mut sm" style="margin:0">Tarefas como desfolha, poda ou tutoramento. Escolha a fase, a semana e o dia da semana (dia 1 = primeiro dia daquela semana; na floração, o dia 1 da semana 1 é o flip).</p><button class="btn pri" data-mnew style="width:100%;margin-top:12px">+ Cadastrar tarefa de manejo</button></div>`+
+ allManejo().map(m=>{const dt=c?manejos({...c}).find(x=>x.id===m.id):null;return `<div class="card prod ${m.ativo?"":"off"}"><div class="row"><h3 class="grow">${esc(m.nome)}</h3>
+  <label class="sw2"><input type="checkbox" ${cf("manejo",m.id,"ativo")} data-k="bool" ${m.ativo?"checked":""}><span>${m.ativo?"Ativo":"Desativado"}</span></label></div>
+  ${dt?`<p class="sm" style="margin:4px 0 0"><b>${brw(dt.data)}</b></p>`:""}
+  <div class="g2"><div><label>Fase</label><select ${cf("manejo",m.id,"fase")} data-k="txt"><option ${m.fase==="Vega"?"selected":""}>Vega</option><option ${m.fase==="Flora"?"selected":""}>Flora</option></select></div>
+  <div><label>Semana</label><input type="number" min="1" max="12" ${cf("manejo",m.id,"semana")} data-k="int" value="${esc(m.semana)}"></div>
+  <div><label>Dia da semana (1–7)</label><input type="number" min="1" max="7" ${cf("manejo",m.id,"dia")} data-k="int" value="${esc(m.dia||1)}"></div>
+  <div><label>Nome</label><input ${cf("manejo",m.id,"nome")} data-k="txt" value="${esc(m.nome)}"></div></div>
+  <label>Como fazer</label><textarea ${cf("manejo",m.id,"desc")} data-k="txt">${esc(m.desc||"")}</textarea>
+  ${m.custom?`<button class="btn dan" data-cdel="manejo|${esc(m.id)}" style="margin-top:10px;min-height:36px">Excluir tarefa</button>`:`<button class="btn dan" data-cdef="manejo|${esc(m.id)}" style="margin-top:10px;min-height:36px">Excluir tarefa</button> `+(S.manejo[m.id]?`<button class="btn" data-creset="manejo|${esc(m.id)}" style="margin-top:10px;min-height:36px">Voltar ao padrão</button>`:"")}</div>`}).join("")+restaurar("manejo",MANEJO);
+}
+function restaurar(col,defs){const n=defs.filter(d=>(S[col][d.id]||{}).deleted).length;
+ return n?`<button class="btn" data-crest="${col}" style="width:100%;margin-bottom:14px">Restaurar ${n} item(ns) padrão excluído(s)</button>`:""}
+function vParam(){
+ const c=ciclo(); const P2=prm(); const cb=c?coberturas(c):[];
+ const campo=(f,lab,ajuda,min,max)=>`<div class="card"><label style="margin-top:0">${lab}</label><input type="number" min="${min}" max="${max}" ${cf("param","geral",f)} data-k="int0" value="${esc(P2[f])}"><p class="mut sm" style="margin:6px 0 0">${ajuda}</p></div>`;
+ return `<div class="card"><h2>Parâmetros</h2><p class="mut sm" style="margin:0">Ajustes gerais do cronograma. Valem para todos os ciclos e mudam as datas na hora.</p>${(S.param.geral&&Object.keys(S.param.geral).length>1)?`<button class="btn" data-creset="param|geral" style="margin-top:12px;min-height:36px">Voltar tudo ao padrão</button>`:""}</div>
+ <h3 style="margin:18px 0 8px">Coberturas</h3>
+ ${campo("cob1Antes","1ª cobertura: dias antes do flip","Padrão 7. Os insumos secos levam 1 a 3 semanas para ficar disponíveis; aplicar antes do flip deixa tudo pronto para o estiramento. Use 0 para fazer no dia do flip."+(cb[0]?` Neste ciclo: <b>${brw(cb[0].data)}</b>.`:""),0,30)}
+ ${campo("cob2Semana","2ª cobertura: semana da floração","Padrão 4."+(cb[1]?` Neste ciclo: <b>${brw(cb[1].data)}</b>.`:""),1,9)}
+ ${campo("cob2Dia","2ª cobertura: dia da semana (1–7)","Dia 1 = primeiro dia da semana escolhida.",1,7)}
+ ${campo("avisoAntes","Aviso das coberturas: dias antes","Quantos dias antes o lembrete aparece na tela Hoje. Padrão 3.",0,14)}
+ <h3 style="margin:18px 0 8px">Luz</h3>
+ ${campo("horasVega","Horas de luz na vega","Usado para calcular o DLI. Padrão 18.",12,24)}
+ ${campo("horasFlora","Horas de luz na floração","Padrão 12.",8,14)}
+ <div class="card"><label style="margin-top:0">Faixas de luz por semana</label><p class="mut sm" style="margin:2px 0 8px">Sem CO₂ extra, não passe de 1000 de PPFD. Meça no topo das plantas mais altas e suba em degraus.</p>
+ <div class="scroll"><table class="tb"><thead><tr><th>Semana</th><th>PPFD</th><th>DLI</th></tr></thead><tbody>
+ ${LUZ_V.map((r,i)=>`<tr><td>Vega ${i+1}${i===LUZ_V.length-1?"+":""}</td><td>${r[0]}–${r[1]}</td><td>${fmt(dli(r[0],P2.horasVega))}–${fmt(dli(r[1],P2.horasVega))}</td></tr>`).join("")}
+ ${LUZ_F.map((r,i)=>`<tr><td>Flora ${i+1}</td><td>${r[0]}–${r[1]}</td><td>${fmt(dli(r[0],P2.horasFlora))}–${fmt(dli(r[1],P2.horasFlora))}</td></tr>`).join("")}
+ </tbody></table></div><p class="mut sm" style="margin:8px 0 0">PPFD em µmol/m²/s · DLI em mol/m²/dia = PPFD × horas × 0,0036.</p></div>
+ <h3 style="margin:18px 0 8px">Regas</h3>
+ <div class="card"><label style="margin-top:0">Como você rega</label><div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 0"><button data-pset="modoRega|blumat" aria-current="${!manual()}">Blumat</button><button data-pset="modoRega|manual" aria-current="${manual()}">Manual</button></div>
+ <p class="mut sm" style="margin:8px 0 0">${manual()?"Todas as regas são à mão. O app agenda as regas só com água pelo intervalo abaixo, e as regas com insumos substituem a rega do dia.":"O Blumat cuida da água. O app mostra só as regas com insumos, feitas à mão por cima."}</p></div>
+ <div class="card"><label style="margin-top:0">${manual()?"Litros de água por planta em cada rega":"Litros de solução por planta nas regas com insumos"}</label><input inputmode="decimal" ${cf("param","geral","litrosRega")} data-k="num" value="${esc(String(litrosV(c)).replace(".",","))}">
+ <p class="mut sm" style="margin:6px 0 0">${manual()?"Regue até escorrer uns 10–20% pelo fundo. Como referência, cerca de 1/4 a 1/3 do volume do vaso por rega.":"Padrão 1 L. Com Blumat, 0,5 a 1,5 L por vaso basta para levar os produtos sem encharcar."} As doses ficam em ml por litro e o total de cada insumo é recalculado na hora: ${c?`hoje ${fmt(litrosV(c),1)} L × ${c.vasos||12} vasos = <b>${fmt(solucao(c),1)} L</b> por rega.`:""}</p></div>
+ ${manual()?campo("intervaloRega","Intervalo entre regas (dias)","Regue de novo quando o vaso estiver leve. Padrão 2. Se cair uma rega com insumos no meio, a contagem recomeça dela.",1,10):""}
+ ${campo("diaB","Rega B: dias depois da rega A","Padrão 3. Intervalo entre as duas regas com insumos da semana.",1,6)}`;
+}
+function noCiclo(gid){const c=ciclo();return ((c&&c.plantas)||[]).find(p=>p.gen===gid)||null}
+const TIPOS_EQ=["Luz","Ar-condicionado","Desumidificador","Umidificador","Exaustor","Ventilador","Filtro de carvão","Controlador","Irrigação","Medidor","Outro"];
+function equips(){return Object.values(S.setup).filter(o=>o.id&&o.id.startsWith("e-")).sort((a,b)=>(a.criado||"")<(b.criado||"")?-1:1)}
+function luzTotal(){return equips().filter(e=>e.tipo==="Luz").reduce((a,e)=>a+(e.watts||0)*(e.qtd||1),0)}
+function vSetup(){
+ const E=S.setup.espaco||{};const area=E.largura&&E.prof?E.largura*E.prof/10000:null;const vol=area&&E.altura?area*E.altura/100:null;const W=luzTotal();
+ const n=v=>v!=null&&v!==""?esc(String(v).replace(".",",")):"";
+ return `<div class="card"><h2>Setup</h2><p class="mut sm" style="margin:0">O espaço de cultivo e os equipamentos que você tem.</p></div>
+ <div class="card"><h3>Espaço</h3><div class="g2" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+ <div><label>Largura (cm)</label><input inputmode="decimal" ${cf("setup","espaco","largura")} data-k="num" value="${n(E.largura)}"></div>
+ <div><label>Profund. (cm)</label><input inputmode="decimal" ${cf("setup","espaco","prof")} data-k="num" value="${n(E.prof)}"></div>
+ <div><label>Altura (cm)</label><input inputmode="decimal" ${cf("setup","espaco","altura")} data-k="num" value="${n(E.altura)}"></div></div>
+ <p class="sm" style="margin:8px 0 0">${[area?`<b>${fmt(area,2)} m²</b> de área`:"",vol?`<b>${fmt(vol,1)} m³</b> de volume`:"",W&&area?`<b>${fmt(W/area)} W/m²</b> de luz`:""].filter(Boolean).join(" · ")||"Preencha as medidas para ver área e volume."}</p></div>
+ <div class="card"><div class="row"><h3 class="grow">Equipamentos</h3>${W?`<span class="tag">Luz: ${fmt(W)} W</span>`:""}</div>
+ ${equips().map(e=>`<div class="eq"><div class="g2"><div><label>Tipo</label><select ${cf("setup",e.id,"tipo")} data-k="txt">${TIPOS_EQ.map(x=>`<option ${e.tipo===x?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div><label>Marca / modelo</label><input ${cf("setup",e.id,"nome")} data-k="txt" value="${esc(e.nome||"")}"></div>
+ <div><label>Quantidade</label><input type="number" min="1" ${cf("setup",e.id,"qtd")} data-k="int" value="${esc(e.qtd||1)}"></div>
+ <div><label>${e.tipo==="Luz"?"Potência (W cada)":"Potência / capacidade"}</label><input ${e.tipo==="Luz"?`inputmode="decimal" data-k="num"`:`data-k="txt"`} ${cf("setup",e.id,e.tipo==="Luz"?"watts":"cap")} value="${e.tipo==="Luz"?n(e.watts):esc(e.cap||"")}" placeholder="${e.tipo==="Luz"?"ex.: 720":"ex.: 12.000 BTU, 550 m³/h"}"></div></div>
+ <label>Observações</label><input ${cf("setup",e.id,"obs")} data-k="txt" value="${esc(e.obs||"")}">
+ <button class="btn dan" data-cdel="setup|${esc(e.id)}" style="margin-top:8px;min-height:34px">Excluir</button></div>`).join("")||`<p class="mut" style="margin:6px 0 0">Nenhum equipamento cadastrado.</p>`}
+ <button class="btn pri" data-eqnew style="width:100%;margin-top:12px">+ Adicionar equipamento</button>
+ ${W?`<p class="mut sm" style="margin:8px 0 0">A potência total das luzes é usada no cálculo de g por watt da colheita, quando o ciclo não tem outra potência informada.</p>`:""}</div>`;
+}
+function gens(){return Object.values(S.geneticas).filter(g=>!g.deleted).sort((a,b)=>(a.nome||"").localeCompare(b.nome||""))}
+const genNome = id => id==="geral"?"Todas as plantas":((S.geneticas[id]||{}).nome||"Genética excluída");
+function plantasHTML(c){const G=gens();const L=c.plantas||[];
+ return `<div class="card"><h2>Genéticas deste ciclo</h2><p class="mut sm" style="margin:0">Quais genéticas estão nos vasos e quantas plantas de cada. É a base da colheita e do rendimento.</p>
+ ${!G.length?`<p class="sm" style="margin:10px 0 0">Cadastre suas genéticas primeiro em <b>Genéticas</b>.</p><button class="btn pri" data-sub="geneticas" style="width:100%;margin-top:10px">Ir para Genéticas</button>`:
+ L.map((p,i)=>`<div class="g2" style="align-items:end;margin-top:8px"><div><label>Genética</label><select data-pl="gen" data-i="${i}">${G.map(g=>`<option value="${esc(g.id)}" ${g.id===p.gen?"selected":""}>${esc(g.nome)} · ${esc(g.vaso||25)} L</option>`).join("")}</select></div>
+ <div class="row" style="gap:8px;flex-wrap:nowrap"><div class="grow"><label>Plantas</label><input type="number" min="1" data-pl="qtd" data-i="${i}" value="${esc(p.qtd||1)}"></div><button class="btn dan" data-pldel="${i}" aria-label="Remover" style="min-width:44px;padding:0">✕</button></div></div>`).join("")+
+ `<button class="btn" data-pladd style="width:100%;margin-top:12px">+ Adicionar genética ao ciclo</button>`}
+ ${L.length?`<p class="mut sm" style="margin:8px 0 0">Total: ${L.reduce((a,p)=>a+(p.qtd||0),0)} plantas.</p>`:""}</div>`}
+async function salvaPlantas(L){const c=ciclo();if(!c)return;const o={...c,plantas:L};const i=S.ciclos.findIndex(x=>x.id===c.id);if(i>=0)S.ciclos[i]=o;await salvar("ciclos",c.id,o);render()}
+
+function formGen(){
+ return `<div class="modal" id="md"><div class="card"><div class="row"><h2 class="grow">Nova genética</h2><button class="btn" data-x>Fechar</button></div>
+ <form id="fg"><label for="g_n">Nome da genética</label><input id="g_n" required autocomplete="off">
+ <div class="g2"><div><label for="g_q">Nº de plantas</label><input id="g_q" type="number" min="1" value="1"></div>
+ <div><label for="g_v">Vaso (L)</label><input id="g_v" type="number" min="1" value="25"></div></div>
+ ${ciclo()?`<label class="ck" style="margin-top:12px"><input type="checkbox" id="g_c" checked><span class="grow">Colocar no ciclo atual</span></label>`:""}
+ <button class="btn pri" type="submit" style="width:100%;margin-top:14px">Salvar genética</button></form></div></div>`;
+}
+
+function vGen(){
+ return `<div class="card"><h2>Genéticas</h2><p class="mut sm" style="margin:0">Cadastre cada genética uma vez, com a quantidade de plantas e o tamanho do vaso, e coloque no ciclo atual com um toque. O rendimento de cada uma aparece na aba Colheita.</p><button class="btn pri" data-gnew style="width:100%;margin-top:12px">+ Cadastrar genética</button></div>`+
+ (gens().length?gens().map(g=>{const st=statGen(g.id);return `<div class="card"><div class="row"><h3 class="grow">${esc(g.nome)}</h3>${st.n?`<span class="tag">${st.n} ciclo(s) · ${fmt(st.gp)} g/planta</span>`:""}</div>
+ <label>Nome</label><input ${cf("geneticas",g.id,"nome")} data-k="txt" value="${esc(g.nome||"")}">
+ <div class="g2"><div><label>Nº de plantas</label><input type="number" min="1" data-gq="${esc(g.id)}" value="${esc(noCiclo(g.id)?noCiclo(g.id).qtd:(g.qtd||1))}"></div><div><label>Vaso (L)</label><input type="number" min="1" ${cf("geneticas",g.id,"vaso")} data-k="int" value="${esc(g.vaso||25)}"></div></div>
+ ${ciclo()?(noCiclo(g.id)?`<p class="sm" style="margin:8px 0 0">✓ No ciclo atual</p>`:`<button class="btn" data-gadd="${esc(g.id)}" style="margin-top:10px;min-height:36px;width:100%">Colocar no ciclo atual</button>`):""}
+ <button class="btn dan" data-cdel="geneticas|${esc(g.id)}" style="margin-top:10px;min-height:36px">Excluir genética</button></div>`}).join(""):`<div class="card"><p class="mut" style="margin:0">Nenhuma genética cadastrada ainda.</p></div>`);
+}
+
+function colRows(c){const L=(c.plantas&&c.plantas.length)?c.plantas:[{gen:"geral",qtd:c.vasos||12}];
+ return L.map(p=>{const id=c.id+"__"+p.gen;const o=S.colheitas[id]||{};const q=p.qtd||1;
+  const pesos=(o.modo==="planta"?(o.pesos||[]).slice(0,q):null);const seco=o.modo==="planta"?(pesos.reduce((a,x)=>a+(x||0),0)||null):o.seco;
+  return {...o,id,gen:p.gen,qtd:q,pesos,seco}})}
+function datas(c){const o=S.colheitas[c.id+"__datas"]||{};const old=colRows(c).find(r=>r.colheita)||{};return {id:c.id+"__datas",colheita:o.colheita||old.colheita||"",secagemFim:o.secagemFim||old.secagemFim||""}}
+function resumo(c){const R=colRows(c);const seco=R.reduce((a,r)=>a+(r.seco||0),0),pl=R.reduce((a,r)=>a+(r.seco?r.qtd:0),0);
+ const L=(c.plantas&&c.plantas.length)?c.plantas.reduce((a,p)=>a+(p.qtd||0)*(((S.geneticas[p.gen]||{}).vaso)||c.volumeVaso||25),0):(c.vasos||12)*(c.volumeVaso||25);
+ const D=datas(c);const dSec=D.colheita&&D.secagemFim?diff(D.colheita,D.secagemFim):null;
+ return {seco,pl,gp:pl?seco/pl:0,gl:L?seco/L:0,gw:(c.potencia||luzTotal())?seco/(c.potencia||luzTotal()):0,dSec}}
+function statGen(gid){const xs=[];Object.values(S.colheitas).forEach(o=>{if(o.gen===gid&&o.seco){const c=S.ciclos.find(x=>x.id===o.ciclo);const q=((c&&c.plantas)||[]).find(p=>p.gen===gid);xs.push({gp:o.seco/((q&&q.qtd)||1),nota:((o.aroma||0)+(o.efeito||0))/((o.aroma?1:0)+(o.efeito?1:0)||1)})}});
+ return {n:xs.length,gp:xs.length?xs.reduce((a,x)=>a+x.gp,0)/xs.length:0,nota:xs.length?xs.reduce((a,x)=>a+x.nota,0)/xs.length:0}}
+function vColheita(){
+ const c=ciclo(); if(!c) return vHoje();
+ const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const prev=addD(c.transplante,7*(nv+nfl(c))); const t=today(); const R=colRows(c); const rs=resumo(c); const D=datas(c);
+ const dSec=D.colheita&&D.secagemFim?diff(D.colheita,D.secagemFim):null;
+ const nb=v=>v!=null&&v!==""?esc(String(v).replace(".",",")):"";
+ let h=`<div class="card"><div class="mut">${esc(c.nome||"Ciclo atual")}</div><div class="big" style="font-size:32px">${D.colheita&&D.colheita<=t?"Colhido":(D.colheita?"Colheita marcada":"Colheita prevista")}</div>
+ <div style="font-weight:600">${D.colheita?"em "+brw(D.colheita):brw(prev)+(diff(t,prev)>0?" · faltam "+diff(t,prev)+" dias":"")}</div>
+ <div class="cnt" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><span class="cn">${rs.seco?fmt(rs.seco):"–"}</span><span class="cl">g secos</span></div><div><span class="cn">${rs.gp?fmt(rs.gp):"–"}</span><span class="cl">g por planta</span></div><div><span class="cn">${rs.gw?fmt(rs.gw,2):"–"}</span><span class="cl">g por watt</span></div></div>
+ <p class="mut sm" style="margin:10px 0 0">${[rs.gl?fmt(rs.gl,2)+" g por litro de solo":"",dSec!=null?dSec+" dias de secagem":""].filter(Boolean).join(" · ")}</p>
+ ${!(c.plantas&&c.plantas.length)?`<p class="sm" style="margin:8px 0 0;color:var(--warn)">Cadastre as genéticas do ciclo em Configurações › Genéticas para ver o rendimento de cada uma.</p>`:""}</div>
+ <div class="card"><h2>Colheita e secagem</h2><p class="mut sm" style="margin:0">Valem para todas as plantas do ciclo. Secagem ideal: 18–20 °C e 55–62% UR, no escuro, por 10–14 dias.</p>
+ <div class="g2"><div><label>Data da colheita</label><input type="date" ${cf("colheitas",D.id,"colheita")} data-k="txt" value="${esc(D.colheita)}"></div>
+ <div><label>Fim da secagem</label><input type="date" ${cf("colheitas",D.id,"secagemFim")} data-k="txt" value="${esc(D.secagemFim)}"></div></div>
+ <p class="sm" style="margin:8px 0 0">${dSec!=null?`<b>${dSec} dias</b> de secagem`:(D.colheita&&D.colheita<=t?`Secando há <b>${diff(D.colheita,t)} dias</b>`:"Preencha quando colher.")}</p></div>
+ <h3 style="margin:18px 0 8px">Rendimento por genética</h3>`;
+ R.forEach(r=>{const porPl=r.modo==="planta";const ps=r.pesos||[];const vals=ps.filter(x=>x);
+  h+=`<div class="card"><div class="row"><h3 class="grow">${esc(genNome(r.gen))}</h3><span class="tag">${r.qtd} planta(s)</span></div>
+  <div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0 0"><button data-pmode="${esc(r.id)}|total" aria-current="${!porPl}">Peso total</button><button data-pmode="${esc(r.id)}|planta" aria-current="${porPl}">Por planta</button></div>
+  ${porPl?`<div class="pls">${Array.from({length:r.qtd},(_,i)=>`<div><label>Planta ${i+1}</label><input inputmode="decimal" data-pp="${esc(r.id)}|${i}|${r.qtd}" value="${nb(ps[i])}" placeholder="g"></div>`).join("")}</div>`
+  :`<label>Peso seco total (g)</label><input inputmode="decimal" ${cf("colheitas",r.id,"seco")} data-k="num" value="${nb(r.seco)}">`}
+  <p class="sm" style="margin:8px 0 0">${r.seco?[`<b>${fmt(r.seco)} g</b> no total`,`<b>${fmt(r.seco/r.qtd)} g</b> por planta`,porPl&&vals.length>1?`maior ${fmt(Math.max(...vals))} g · menor ${fmt(Math.min(...vals))} g`:""].filter(Boolean).join(" · "):"Sem peso ainda."}</p></div>`});
+ const hist=S.ciclos.map(x=>({c:x,r:resumo(x)})).filter(x=>x.r.seco).sort((a,b)=>a.c.transplante<b.c.transplante?1:-1);
+ h+=`<div class="card"><h2>Histórico de ciclos</h2>${hist.length?`<div class="scroll"><table class="tb"><thead><tr><th>Ciclo</th><th>Seco</th><th>g/planta</th><th>g/W</th><th>g/L</th></tr></thead><tbody>${hist.map(x=>`<tr><td>${esc(x.c.nome||"Ciclo")}<br><span class="mut sm">${br(x.c.transplante)}</span></td><td>${fmt(x.r.seco)} g</td><td>${fmt(x.r.gp)}</td><td>${x.r.gw?fmt(x.r.gw,2):"–"}</td><td>${fmt(x.r.gl,2)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="mut" style="margin:0">Quando você registrar o peso seco, os ciclos aparecem aqui para comparar.</p>`}</div>`;
+ const rk=gens().map(g=>({g,s:statGen(g.id)})).filter(x=>x.s.n).sort((a,b)=>b.s.gp-a.s.gp);
+ if(rk.length) h+=`<div class="card"><h2>Genéticas por rendimento</h2><table class="tb"><thead><tr><th>Genética</th><th>Ciclos</th><th>g/planta</th></tr></thead><tbody>${rk.map(x=>`<tr><td>${esc(x.g.nome)}</td><td>${x.s.n}</td><td>${fmt(x.s.gp)}</td></tr>`).join("")}</tbody></table></div>`;
+ return h;
+}
+function formSeco(){
+ return `<div class="modal" id="md"><div class="card"><div class="row"><h2 class="grow">Insumo novo</h2><button class="btn" data-x>Fechar</button></div>
+ <form id="fs"><label for="s_n">Nome</label><input id="s_n" required>
+ <div class="g2"><div><label for="s_u">Unidade</label><select id="s_u"><option value="g">g (gramas)</option><option value="L">L (litros)</option></select></div><div></div>
+ <div><label for="s_1">1ª cobertura por vaso</label><input id="s_1" inputmode="decimal" value="0"></div><div><label for="s_2">2ª cobertura por vaso</label><input id="s_2" inputmode="decimal" value="0"></div></div>
+ <label for="s_f">Para que serve</label><input id="s_f">
+ <button class="btn pri" type="submit" style="width:100%;margin-top:12px">Salvar insumo</button></form></div></div>`;
+}
+function vProd(){
+ const c=ciclo(); const L=c?solucao(c):12;
+ return `<div class="card"><h2>Insumos líquidos</h2><p class="mut sm" style="margin:0">Defina a dose de cada insumo líquido e quais vão ser usados. As mudanças valem na hora para o cronograma e a tela Hoje. Número de vasos e litros por vaso ficam em Ciclo.</p><button class="btn pri" data-pnew style="width:100%;margin-top:12px">+ Cadastrar insumo líquido novo</button></div>`+
+ Object.keys(allP()).map(n=>{const p=allP()[n],v=pv(n),id=p.custom?p.id:pid(n);
+  const fora = v.ativo && ((p.mn!=null&&v.dose<p.mn)||(p.mx!=null&&v.dose>p.mx));
+  return `<div class="card prod ${v.ativo?"":"off"}" data-pid="${id}"><div class="row"><h3 class="grow">${esc(n)}</h3>
+  <label class="sw2"><input type="checkbox" data-pon="${esc(n)}" ${v.ativo?"checked":""}><span>${v.ativo?"Usando":"Desativado"}</span></label></div>
+  <div class="mut sm">${esc(p.g)}${p.custom?" · cadastrado por você":""}</div><p class="sm" style="margin:6px 0 0">${esc(p.custom?((S.prod[p.id]||{}).funcao||""):(FN[n]?FN[n][0]:""))}</p>
+  <div class="g2" style="align-items:end"><div><label for="d_${id}">Dose (ml por litro)</label><input id="d_${id}" inputmode="decimal" data-pdose="${esc(n)}" value="${esc(String(v.dose).replace(".",","))}"></div>
+  <div class="mut sm" style="padding-bottom:10px">Fabricante: ${esc(p.f)}<br>Na solução: <b style="color:var(--ink)">${fmt(v.dose*L)} ml</b> em ${fmt(L,1)} L</div></div>
+  ${fora?`<p class="sm" style="color:var(--warn);margin:6px 0 0">Fora da faixa indicada pelo fabricante.</p>`:""}
+  ${estoqueHTML("l",n,S.prod[id],"ml","data-pest")}
+  <label for="n_${id}">Observações</label><input id="n_${id}" data-pnota="${esc(n)}" value="${esc(v.notas)}" placeholder="ex.: lote, validade, onde comprei">
+  ${p.custom?`<button class="btn dan" data-pdel="${esc(id)}" style="margin-top:10px;min-height:36px">Excluir insumo</button>`:`<button class="btn dan" data-cdef="prod|${esc(id)}" style="margin-top:10px;min-height:36px">Excluir insumo</button> `}${(!p.custom&&S.prod[id]&&(S.prod[id].dose!=null))?`<button class="btn" data-preset="${esc(n)}" style="margin-top:10px;min-height:36px">Voltar para ${fmt(p.d,p.d%1?1:0)} ml/L (padrão)</button>`:""}</div>`}).join("")+restaurar("prod",Object.keys(P).map(n=>({id:pid(n)})));
+}
+async function salvaProd(n,patch){const R=allP()[n];const id=R&&R.custom?R.id:pid(n);const o={...(S.prod[id]||{}),nome:n,...patch,id};S.prod[id]=o;if(await salvar("produtos",id,o))toast("Salvo");}
+
+function formProd(){
+ return `<div class="modal" id="md"><div class="card"><div class="row"><h2 class="grow">Insumo líquido novo</h2><button class="btn" data-x>Fechar</button></div>
+ <form id="fp"><label for="p_n">Nome</label><input id="p_n" required placeholder="Nome do produto">
+ <div class="g2"><div><label for="p_d">Dose (ml por litro)</label><input id="p_d" inputmode="decimal" required placeholder="ex.: 2"></div>
+ <div><label for="p_g">Tipo</label><select id="p_g">${Object.entries(GRUPOS).map(([k,v])=>`<option value="${k}" ${k==="O"?"selected":""}>${v}</option>`).join("")}</select></div></div>
+ <label for="p_f">Faixa do fabricante</label><input id="p_f" placeholder="ex.: 2–4 ml/L, semanal">
+ <label for="p_fn">Para que serve</label><input id="p_fn" placeholder="ex.: Alimenta a vida do solo">
+ <p class="mut sm">O tipo é usado para avisar sobre combinações. Depois de salvar, adicione o produto às regas na aba Cronograma.</p>
+ <button class="btn pri" type="submit" style="width:100%;margin-top:8px">Salvar insumo</button></form></div></div>`;
+}
+
+function formVaso(v){
+ return `<div class="modal" id="md"><div class="card"><div class="row"><h2 class="grow">${v.id?"Editar vaso":"Novo vaso"}</h2><button class="btn" data-x>Fechar</button></div>
+ <form id="fv"><div class="g2"><div><label for="v_n">Nome</label><input id="v_n" value="${esc(v.nome||"")}" required></div><div><label for="v_l">Volume (L)</label><input id="v_l" type="number" value="${esc(v.volume||25)}"></div></div>
+ <label for="v_g">Genética</label><input id="v_g" value="${esc(v.genetica||"")}">
+ <label for="v_r">Ciclos desde a última reforma completa</label><input id="v_r" type="number" min="0" value="${esc(v.desdeReforma??0)}">
+ <p class="mut sm">Nos vasos de 25 L, reforma completa a cada 2 ciclos. Zere ao reformar.</p>
+ <label for="v_o">Notas</label><textarea id="v_o">${esc(v.notas||"")}</textarea>
+ <div class="row" style="margin-top:12px"><button class="btn pri grow" type="submit">Salvar</button>${v.id?`<button class="btn dan" type="button" data-delv="${esc(v.id)}">Excluir</button>`:""}</div></form></div></div>`;
+}
+
+function confirmar(msg,ok){
+ const d=document.createElement("div");d.className="modal";d.innerHTML=`<div class="card"><p style="font-weight:600">${esc(msg)}</p><div class="row"><button class="btn dan grow" id="cf_y">Sim, excluir</button><button class="btn grow" id="cf_n">Cancelar</button></div></div>`;
+ document.body.appendChild(d);d.querySelector("#cf_n").onclick=()=>d.remove();d.querySelector("#cf_y").onclick=()=>{d.remove();ok()};
+}
+
+const MIN=new Set(["a","e","o","ou"]),KEEP=/^(ml|ml\/l|l|g|kg|ms\/cm|x|g\/.*|cm|w|m²|m³)$/i;
+const tcs = s => s.replace(/(^|[\s(·—\-–/:"])([A-Za-zÀ-ÿ][^\s()·—:"]*)/g,(m,pre,w)=>{const lw=w.toLowerCase();if(w.length===1)return pre+w;if(MIN.has(lw)&&w===lw)return pre+lw;if(KEEP.test(w)||/^[a-z]+[A-Z]/.test(w))return pre+w;return pre+w.charAt(0).toUpperCase()+w.slice(1)});
+const TCSEL=".luz b,.etp b,.tb th,.wkn,.wkd,.drwp button span,.drwt,.crumb span,.seg button,.calk span,h1,h2,h3,.wkh,.btn,nav.tabs button,label,.cl,.dw,.mk,.calk,.apph,.pr>span:first-child,.tag,option,.cnt .cd,.cnt .ce,.cob td:first-child,.cob>b,.obs b,#sub,.big,.card>.row>.grow>.mut,.card>.row>.grow>div[style]";
+function tc(root){root.querySelectorAll(TCSEL).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(".fn,.txt,input,textarea,small")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=w.nextNode())n.nodeValue=tcs(n.nodeValue)})}
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&(n.classList.contains("modal")||n.id==="md"))tc(n)}).observe(document.body,{childList:true});
+function render(){
+ const c=ciclo();
+ const errB = S.err?`<div class="banner">${esc(S.err)}</div>`:"";
+ document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.t===S.tab));
+ S.drawer="";
+ const v={hoje:vHoje,cronograma:vCrono,diario:vDiario,colheita:vColheita,config:vConfig}[S.tab]||vHoje;
+ const keep=$("#cal")?$("#cal").scrollLeft:null;
+ $("#app").innerHTML=topo()+errB+(S.db||!S.ok?"":`<div class="banner">Armazenamento indisponível nesta visualização: o que você editar agora não será salvo.</div>`)+v();
+ $("#drw")?.remove(); document.querySelector(".mini")?.remove(); document.body.classList.toggle("cfgmode",!!S.drawer);
+ if(S.drawer){document.body.insertAdjacentHTML("beforeend",S.drawer);}
+ document.body.insertAdjacentHTML("beforeend",menuHTML());tc($("#drw"));
+ tc(document);
+ const cal=$("#cal"); if(cal){const el=cal.querySelector(".sel")||cal.querySelector(".today");
+  if(keep!=null&&S.keepScroll){cal.scrollLeft=keep}else if(el){cal.scrollLeft=el.offsetLeft-cal.clientWidth/2+el.clientWidth/2}}
+ S.keepScroll=false;
+}
+function topo(){return `<header class="topb"><button class="hamb" data-open aria-label="Abrir menu de configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="butt"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="logo" aria-label="Grow Easy"><svg class="lgi" viewBox="-256 -256 512 512" aria-hidden="true"><defs><linearGradient id="lgg" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#6bc75c"/><stop offset="1" stop-color="#38852f"/></linearGradient></defs><rect x="-256" y="-256" width="512" height="512" rx="110" fill="#0b0b0b"/><g transform="translate(0,70)"><path d="M0 0C46-66 32-152 0-190C-32-152-46-66 0 0Z" fill="url(#lgg)"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" fill="url(#lgg)" transform="rotate(-35)"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" fill="url(#lgg)" transform="rotate(35)"/><path d="M0 0C30-42 21-96 0-120C-21-96-30-42 0 0Z" fill="url(#lgg)" transform="rotate(-75)"/><path d="M0 0C30-42 21-96 0-120C-21-96-30-42 0 0Z" fill="url(#lgg)" transform="rotate(75)"/><path d="M0 0V100" stroke="#38852f" stroke-width="14" stroke-linecap="round"/></g></svg><b>GROW<br>EASY</b></div></header>`}
+function go(t){S.tab=t;try{history.replaceState(null,"","#"+t)}catch(e){}render();window.scrollTo(0,0)}
+
+async function salvar(col,id,obj){ if(!S.db){toast("Sem armazenamento: não salvo");return false}
+ try{await S.db.collection(col).doc(id).set(obj);return true}catch(e){toast("Erro ao salvar");return false} }
+async function apagar(col,id){ if(!S.db) return; try{await S.db.collection(col).doc(id).delete()}catch(e){toast("Erro ao excluir")} }
+
+async function shrink(file){
+ try{const bmp=await createImageBitmap(file);const m=1600,s=Math.min(1,m/Math.max(bmp.width,bmp.height));
+  const cv=document.createElement("canvas");cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);
+  cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+  return await new Promise(r=>cv.toBlob(b=>r(b||file),"image/jpeg",0.82));}catch(e){return file}
+}
+
+let editing=null;
+function abrirEntrada(e){
+ editing = e || {id:"",data:(S.tab==="hoje"&&S.sel)||today(),tipo:"Observação",vaso:"",fotos:[],sintoma:"—"};
+ S.pend=[]; document.body.insertAdjacentHTML("beforeend",formEntrada(editing));
+}
+
+document.addEventListener("click",ev=>{
+ if(ev.target.closest("[data-close]")){$("#drw")?.classList.remove("open");return}
+ const t=ev.target.closest("button,img[data-lb]"); if(!t) return;
+ if(t.dataset.t) return go(t.dataset.t);
+ if(t.dataset.ag){document.body.insertAdjacentHTML("beforeend",formAgenda(t.dataset.ag));avisosForm();return}
+ if(t.dataset.agreset){const k=t.dataset.agreset;delete S.agenda[k];apagar("agenda",k);$("#md")?.remove();toast("Padrão restaurado");S.keepScroll=true;return render()}
+ if(t.dataset.agdel){const k=t.dataset.agdel;confirmar("Remover esta rega do cronograma?",async()=>{S.agenda[k]={id:k,p:[],obs:""};await salvar("agenda",k,S.agenda[k]);$("#md")?.remove();render()});return}
+ if(t.hasAttribute("data-pnew")){document.body.insertAdjacentHTML("beforeend",formProd());return}
+ if(t.dataset.pdel){const id=t.dataset.pdel;confirmar("Excluir este produto? Ele sai de todas as regas.",async()=>{delete S.prod[id];await apagar("produtos",id);render()});return}
+ if(t.dataset.cdef){const [col,id]=t.dataset.cdef.split("|");const dbc=col==="prod"?"produtos":col;
+  confirmar("Excluir este item? Ele sai do app, mas pode ser restaurado no fim da lista.",async()=>{const o={...(S[col][id]||{}),id,deleted:true};S[col][id]=o;await salvar(dbc,id,o);toast("Excluído");render()});return}
+ if(t.dataset.crest){const col=t.dataset.crest;const dbc=col==="prod"?"produtos":col;(async()=>{for(const id in S[col]){if(S[col][id].deleted){const o={...S[col][id],deleted:false};S[col][id]=o;await salvar(dbc,id,o)}}toast("Itens restaurados");render()})();return}
+ if(t.dataset.cdel){const [col,id]=t.dataset.cdel.split("|");confirmar("Excluir este item?",async()=>{delete S[col][id];await apagar(col,id);render()});return}
+ if(t.dataset.creset){const [col,id]=t.dataset.creset.split("|");delete S[col][id];apagar(col,id);toast("Padrão restaurado");return render()}
+ if(t.hasAttribute("data-gnew")){document.body.insertAdjacentHTML("beforeend",formGen());return}
+ if(t.dataset.gadd){const g=S.geneticas[t.dataset.gadd];if(!g||!ciclo())return;salvaPlantas([...((ciclo().plantas)||[]),{gen:g.id,qtd:g.qtd||1}]);toast("Colocada no ciclo");return}
+ if(t.hasAttribute("data-pladd")){const c=ciclo();const G=gens();const L=[...((c&&c.plantas)||[])];const usados=new Set(L.map(p=>p.gen));const g=G.find(x=>!usados.has(x.id))||G[0];if(!g)return;L.push({gen:g.id,qtd:g.qtd||1});salvaPlantas(L);return}
+ if(t.dataset.pldel!==undefined&&t.dataset.pldel!==""){const c=ciclo();const L=[...((c&&c.plantas)||[])];L.splice(+t.dataset.pldel,1);salvaPlantas(L);return}
+ if(t.dataset.growAcao&&window.growAcao){window.growAcao(t.dataset.growAcao);return}
+ if(t.dataset.pset){const [f,v]=t.dataset.pset.split("|");const o={...(S.param.geral||{}),id:"geral",[f]:v};S.param.geral=o;salvar("param","geral",o);S.keepScroll=true;return render()}
+ if(t.dataset.pmode){const [id,m]=t.dataset.pmode.split("|");const o={...(S.colheitas[id]||{}),id,modo:m};if(!o.ciclo){const [ci,ge]=id.split("__");o.ciclo=ci;o.gen=ge}S.colheitas[id]=o;salvar("colheitas",id,o);S.keepScroll=true;return render()}
+ if(t.dataset.star){const [id,f,n]=t.dataset.star.split("|");const o={...(S.colheitas[id]||{}),id,[f]:+n};if(!o.ciclo){const [ci,ge]=id.split("__");o.ciclo=ci;o.gen=ge}S.colheitas[id]=o;salvar("colheitas",id,o);S.keepScroll=true;return render()}
+ if(t.hasAttribute("data-eqnew")){const id="e-"+uid();const o={id,tipo:"Luz",qtd:1,criado:new Date().toISOString()};S.setup[id]=o;salvar("setup",id,o);S.keepScroll=true;return render()}
+ if(t.hasAttribute("data-snew")){document.body.insertAdjacentHTML("beforeend",formSeco());return}
+ if(t.hasAttribute("data-mnew")){const id="c-"+uid();const o={id,custom:true,nome:"Nova tarefa",fase:"Flora",semana:1,dia:1,desc:"",ativo:true};S.manejo[id]=o;salvar("manejo",id,o);toast("Tarefa criada: edite os campos");return render()}
+ if(t.dataset.preset){const n=t.dataset.preset;const o={...(S.prod[pid(n)]||{})};delete o.dose;S.prod[pid(n)]=o;salvar("produtos",pid(n),{...o,nome:n,id:pid(n)}).then(()=>toast("Dose padrão"));return render();}
+ if(t.dataset.caltog!==undefined){S.calOpen=!S.calOpen;S.calMes=(S.sel||today()).slice(0,7);try{localStorage.setItem("grow_cal",S.calOpen?"1":"0")}catch(e){}S.keepScroll=true;return render()}
+ if(t.dataset.calmes){const [y,m]=S.calMes.split("-").map(Number);const dt=new Date(y,m-1+Number(t.dataset.calmes),1);S.calMes=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0");S.keepScroll=true;return render()}
+ if(t.dataset.hoje!==undefined){S.calMes=today().slice(0,7);S.sel=today();S.keepScroll=false;render();const cal=$("#cal"),el=cal&&cal.querySelector(".today");if(cal&&el)cal.scrollTo({left:el.offsetLeft-cal.clientWidth/2+el.clientWidth/2,behavior:"smooth"});return}
+ if(t.dataset.day){S.sel=t.dataset.day;S.calMes=S.sel.slice(0,7);S.keepScroll=true;render();
+  if(S.tab==="cronograma"){const c=ciclo();if(c){const k=diff(c.transplante,S.sel);const sec=document.getElementById("wk"+(Math.floor(k/7)+1));if(sec&&k>=0)sec.scrollIntoView({behavior:"smooth",block:"start"})}}return}
+ if(t.dataset.go){if(t.dataset.sub2)S.sub=t.dataset.sub2;if(t.dataset.go==="ciclo"){S.sub="ciclo";return go("config")}return go(t.dataset.go);}
+ if(t.dataset.sub){S.sub=t.dataset.sub;if(S.tab!=="config"){S.tab="config";try{history.replaceState(null,"","#"+S.sub)}catch(e){}}render();window.scrollTo(0,0);return;}
+ if(t.hasAttribute("data-open")){$("#drw")?.classList.add("open");return}
+ if(t.dataset.feito){const k=S.cid+"__"+t.dataset.feito;
+  if(S.feitos[k]){delete S.feitos[k];apagar("feitos",k)}else{S.feitos[k]={id:k,ciclo:S.cid,key:t.dataset.feito,at:new Date().toISOString(),uso:usoTarefa(ciclo(),t.dataset.feito)};salvar("feitos",k,S.feitos[k]);toast("Marcado como feito")}
+  return render();}
+ if(t.dataset.nova!==undefined){abrirEntrada();if(t.dataset.nova){const s=$("#f_t");if(s)s.value=t.dataset.nova}return}
+ if(t.dataset.edit){const e=S.diario.find(x=>x.id===t.dataset.edit);if(e)abrirEntrada({...e,fotos:[...(e.fotos||[])]});return}
+ if(t.hasAttribute("data-x")){fechaMedidor();$("#md")?.remove();return}
+ if(t.hasAttribute("data-medir")){abrirMedidor();return}
+ if(t.dataset.mlcdel!==undefined){const P=calPts();P.splice(+t.dataset.mlcdel,1);setCal(P);$("#mlshc").innerHTML=ML_CAL();mostraLuz(true);return}
+ if(t.id==="mlcfg"||t.id==="mlinfo"){$("#mlshc").innerHTML=t.id==="mlcfg"?ML_CAL():ML_INFO;$("#mlsh").hidden=false;return}
+ if(t.id==="mldbgt"){const el=$("#mldbg");el.hidden=!el.hidden;try{localStorage.setItem("grow_luz_dbg",el.hidden?"0":"1")}catch(e){}$("#mlsh").hidden=true;return}
+ if(t.id==="mlshx"){$("#mlsh").hidden=true;return}
+ if(t.dataset.mlh){const x=+t.dataset.mlh;try{localStorage.setItem("grow_luz_h",String(x))}catch(e){}mostraLuz(true);return}
+ if(t.dataset.mlpg!==undefined){ML.pg=+t.dataset.mlpg;document.querySelectorAll("[data-mlpg]").forEach(x=>x.classList.toggle("on",x===t));mostraLuz();return}
+ if(t.id==="mlcalb"){const v=num($("#mlref").value);if(!(v>0))return toast("Digite o PPFD real");if(!ML.E||ML.hist.length<15)return toast("Espere a leitura estabilizar");if(ML.cv>0.06)return toast("Leitura ainda variando: não mexa no celular");const P=calPts();P.push({E:ML.E,ppfd:v,em:new Date().toISOString()});setCal(P);toast(P.length>1?"Ponto adicionado":"Calibrado");$("#mlsh").hidden=true;$(".mlbadge")?.remove();mostraLuz();return}
+ if(t.id==="mlsave"){const c=ciclo();const L=c?luz(c,S.sel||today()):null;const u=ML.ult;if(!u)return;
+  const e={id:uid(),ciclo:c?c.id:"",data:today(),tipo:"Observação",sintoma:"—",vaso:"",fotos:[],texto:`Leitura de luz: PPFD ${u.ppfd.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})} µmol/m²/s · DLI ${u.dl.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})} mol/m²/dia (${u.h} h)${L?` · alvo PPFD ${L.max}`:""}`,at:new Date().toISOString()};
+  salvar("diario",e.id,e).then(ok=>{if(ok)toast("Leitura salva no diário")});return}
+ if(t.dataset.lb){const d=document.createElement("div");d.className="lb";d.innerHTML=`<img alt="Foto ampliada" src="${blobSrc(t.dataset.lb)}" data-fid="${esc(t.dataset.lb)}">`;d.onclick=()=>d.remove();document.body.appendChild(d);return}
+ if(t.dataset.del){const id=t.dataset.del;confirmar("Excluir esta anotação e as fotos dela?",async()=>{
+  const e=S.diario.find(x=>x.id===id);await apagar("diario",id);
+  if(S.assets&&e) for(const f of (e.fotos||[])){try{await S.assets.delete(f)}catch(_){}}
+  $("#md")?.remove();toast("Anotação excluída")});return}
+ if(t.dataset.vaso!==undefined){const v=S.vasos.find(x=>x.id===t.dataset.vaso)||{};document.body.insertAdjacentHTML("beforeend",formVaso(v));$("#fv").dataset.id=v.id||"";return}
+ if(t.dataset.delv){const id=t.dataset.delv;confirmar("Excluir este vaso?",async()=>{await apagar("vasos",id);$("#md")?.remove()});return}
+ if(t.id==="v_seed"){const c=ciclo();const n=(c&&c.vasos)||12;(async()=>{for(let i=1;i<=n;i++){const id="v"+pad(i);await salvar("vasos",id,{id,nome:"V"+pad(i),volume:25,genetica:"",desdeReforma:0,notas:""})}toast(n+" vasos criados")})();return}
+ if(t.id==="c_new"){S.cid=null;S.sub="ciclo";go("config");return}
+});
+
+document.addEventListener("change",async ev=>{
+ const tg=ev.target;
+ if(tg.dataset.pp){const [id,i,q]=tg.dataset.pp.split("|");const o={...(S.colheitas[id]||{}),id,modo:"planta"};if(!o.ciclo){const [ci,ge]=id.split("__");o.ciclo=ci;o.gen=ge}
+  const ps=[...(o.pesos||[])];while(ps.length<+q)ps.push(null);const v=tg.value.trim()===""?null:num(tg.value);if(v!=null&&v<0){toast("Valor inválido");return}ps[+i]=v;o.pesos=ps.slice(0,+q);
+  o.seco=o.pesos.reduce((a,x)=>a+(x||0),0)||null;S.colheitas[id]=o;salvar("colheitas",id,o);setTimeout(()=>{const ae=document.activeElement;if(!(ae&&ae.dataset&&ae.dataset.pp)){S.keepScroll=true;render()}},30);return}
+ if(tg.dataset.gq){const gid=tg.dataset.gq;const q=Math.max(1,parseInt(tg.value)||1);const g={...(S.geneticas[gid]||{}),id:gid,qtd:q};S.geneticas[gid]=g;await salvar("geneticas",gid,g);
+  const c=ciclo();if(c&&noCiclo(gid)){await salvaPlantas((c.plantas||[]).map(p=>p.gen===gid?{...p,qtd:q}:p))}else render();toast("Salvo");return}
+ if(tg.dataset.pl){const c=ciclo();const L=[...((c&&c.plantas)||[])].map(x=>({...x}));const i=+tg.dataset.i;if(!L[i])return;if(tg.dataset.pl==="gen")L[i].gen=tg.value;else L[i].qtd=Math.max(1,parseInt(tg.value)||1);await salvaPlantas(L);return}
+ if(tg.dataset.cf){const [col,id,f]=tg.dataset.cf.split("|");const k=tg.dataset.k;let v;
+  if(k==="bool")v=tg.checked;else if(k==="num"){if(tg.value.trim()===""){v=null}else{v=num(tg.value);if(v==null||v<0){toast("Valor inválido");return render()}}}else if(k==="int"){v=Math.max(1,parseInt(tg.value)||1)}else if(k==="int0"){v=Math.max(0,parseInt(tg.value)||0)}else v=tg.value.trim();
+  const o={...(S[col][id]||{}),id,[f]:v};if(col==="colheitas"&&!o.ciclo){const [ci,ge]=id.split("__");o.ciclo=ci;o.gen=ge}S[col][id]=o;if(await salvar(col,id,o))toast("Salvo");S.keepScroll=true;return render();}
+ if(tg.closest&&tg.closest("#fa_l")){avisosForm();return}
+ if(tg.dataset.pon){await salvaProd(tg.dataset.pon,{ativo:tg.checked});S.keepScroll=true;return render();}
+ if(tg.dataset.pdose){const v=num(tg.value);if(v==null||v<0){toast("Dose inválida");return render();}await salvaProd(tg.dataset.pdose,{dose:v});return render();}
+ if(tg.dataset.pest!==undefined||tg.dataset.pestu!==undefined||tg.dataset.sest!==undefined||tg.dataset.sestu!==undefined){
+  const liq=tg.dataset.pest!==undefined||tg.dataset.pestu!==undefined;const ident=liq?(tg.dataset.pest??tg.dataset.pestu):(tg.dataset.sest??tg.dataset.sestu);
+  const box=tg.closest(".est");const inp=box.querySelector("input");const un=box.querySelector("select").value;const v=num(inp.value)||0;
+  const base=liq?"ml":(allSecos().find(x=>x.id===ident)||{}).u||"g";const mult={ml:{ml:1,L:1000},g:{g:1,kg:1000},L:{L:1,ml:0.001}}[base][un]||1;
+  const patch={estoque:v*mult,estoqueUn:un,estoqueEm:new Date().toISOString()};
+  if(liq){await salvaProd(ident,patch)}else{const o={...(S.secos[ident]||{}),id:ident,...patch};S.secos[ident]=o;await salvar("secos",ident,o);toast("Salvo")}
+  S.keepScroll=true;render();return}
+ if(tg.dataset.pnota!==undefined&&tg.dataset.pnota){await salvaProd(tg.dataset.pnota,{notas:tg.value.trim()});return;}
+ if(ev.target.id==="c_sel"){S.cid=ev.target.value;try{localStorage.setItem("cc_cid",S.cid)}catch(e){}render();return}
+ if(ev.target.id==="f_f"){const files=[...ev.target.files];if(!files.length||!S.assets)return;
+  const st=$("#fst"),sv=$("#fsv");sv.disabled=true;S.busy=true;
+  for(let i=0;i<files.length;i++){st.textContent=`Enviando foto ${i+1} de ${files.length}…`;
+   try{const b=await shrink(files[i]);const r=await S.assets.upload(b);editing.fotos.push(r.id);S.pend.push(r.id);
+    $("#pend").insertAdjacentHTML("beforeend",`<img alt="Foto" src="${blobSrc(r.id)}" data-fid="${esc(r.id)}">`)}catch(e){st.textContent="Não foi possível enviar uma das fotos."}}
+  if(!/Não foi/.test(st.textContent))st.textContent="Fotos prontas. Toque em Salvar.";sv.disabled=false;S.busy=false;ev.target.value=""}
+});
+
+document.addEventListener("submit",async ev=>{
+ ev.preventDefault(); const f=ev.target;
+ if(f.id==="fe"){ if(S.busy) return; const c=ciclo();
+  const e={...editing,id:editing.id||uid(),ciclo:editing.ciclo||(c&&c.id)||"",data:$("#f_d").value||today(),tipo:$("#f_t").value,sintoma:$("#f_s").value,texto:$("#f_x").value.trim(),at:editing.at||new Date().toISOString()};
+  if(await salvar("diario",e.id,e)){$("#md")?.remove();toast("Anotação salva");if(S.tab!=="diario")go("diario")}
+ }
+ if(f.id==="fc"){const id=S.cid||uid();
+  const c={...(ciclo()||{}),id,volumeVaso:Math.max(1,parseInt($("#c_vol").value)||25),potencia:Math.max(0,parseInt($("#c_w").value)||0),nome:$("#c_n").value.trim(),transplante:$("#c_t").value,semanasFlora:Math.max(6,Math.min(14,parseInt($("#c_sf").value)||9)),semanasVega:Math.max(1,Math.min(8,parseInt($("#c_sv").value)||3)),
+   vasos:Math.max(1,parseInt($("#c_v").value)||12),litros:(ciclo()||{}).litros||1,criado:(ciclo()||{}).criado||new Date().toISOString()};
+  if(await salvar("ciclos",id,c)){S.cid=id;try{localStorage.setItem("cc_cid",id)}catch(e){}toast("Ciclo salvo");go("hoje")}
+ }
+ if(f.id==="fa"){const k=f.dataset.key;const l=[...document.querySelectorAll("#fa_l input:checked")].map(i=>i.value);
+  const o={id:k,p:l,obs:$("#fa_o").value.trim()};S.agenda[k]=o;if(await salvar("agenda",k,o)){$("#md")?.remove();toast("Rega salva");render()}}
+ if(f.id==="fp"){const n=$("#p_n").value.trim();const d=num($("#p_d").value);if(!n||d==null){toast("Preencha nome e dose");return}
+  if(allP()[n]){toast("Já existe um produto com esse nome");return}
+  const id="c-"+uid();const o={id,custom:true,nome:n,dose:d,grupo:$("#p_g").value,faixa:$("#p_f").value.trim(),funcao:$("#p_fn").value.trim(),ativo:true};S.prod[id]=o;
+  if(await salvar("produtos",id,o)){$("#md")?.remove();toast("Produto cadastrado");render()}}
+ if(f.id==="fg"){const n=$("#g_n").value.trim();if(!n){toast("Dê um nome");return}const id="g-"+uid();
+  const q=Math.max(1,parseInt($("#g_q").value)||1);const o={id,nome:n,vaso:Math.max(1,parseInt($("#g_v").value)||25),qtd:q};
+  S.geneticas[id]=o;if(await salvar("geneticas",id,o)){const cx=$("#g_c");$("#md")?.remove();toast("Genética cadastrada");
+   if(cx&&cx.checked&&ciclo()){await salvaPlantas([...((ciclo().plantas)||[]),{gen:id,qtd:q}])}else render()}}
+ if(f.id==="fs"){const n=$("#s_n").value.trim();if(!n){toast("Dê um nome");return}const id="c-"+uid();
+  const o={id,custom:true,nome:n,u:$("#s_u").value,c1:num($("#s_1").value)||0,c2:num($("#s_2").value)||0,fn:$("#s_f").value.trim(),ativo:true};S.secos[id]=o;
+  if(await salvar("secos",id,o)){$("#md")?.remove();toast("Insumo cadastrado");render()}}
+ if(f.id==="fv"){const id=f.dataset.id||uid();const old=S.vasos.find(x=>x.id===id)||{};
+  const v={...old,id,nome:$("#v_n").value.trim()||"Vaso",volume:parseInt($("#v_l").value)||25,genetica:$("#v_g").value.trim(),desdeReforma:Math.max(0,parseInt($("#v_r").value)||0),notas:$("#v_o").value.trim()};
+  if(await salvar("vasos",id,v)){$("#md")?.remove();toast("Vaso salvo")}
+ }
+});
+
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.t)));
+const h=(location.hash||"").slice(1); if(["hoje","cronograma","diario","colheita","config"].includes(h)) S.tab=h; if(["produtos","ciclo","secos","manejo","param","geneticas","setup","conta"].includes(h)){S.tab="config";S.sub=h}
+render();
+
+(async()=>{
+ let timer=window.GROW_CONFIG?0:setTimeout(()=>{if(!S.ok){S.err="Não consegui carregar os dados. Verifique a conexão e abra de novo.";render()}},10000);
+ try{
+  const cl = window.claude && window.claude.use ? window.claude : null;
+  if(!cl){clearTimeout(timer);S.ok=true;render();return}
+  S.db = await cl.use("db"); try{S.assets = await cl.use("assets")}catch(e){S.assets=null}
+  if(!S.db){clearTimeout(timer);S.ok=true;render();return}
+  let pref=null; try{pref=localStorage.getItem("cc_cid")}catch(e){}
+  const sub=(col,fn)=>S.db.collection(col).onSnapshot(snap=>{clearTimeout(timer);S.ok=true;S.err="";fn(snap.docs.map(d=>{const x=d.data()||{};return {...x,id:d.id||x.id}}));
+   if(!S.ciclos.find(c=>c.id===S.cid)){const pick=S.ciclos.find(c=>c.id===pref)||S.ciclos.slice().sort((a,b)=>a.transplante<b.transplante?1:-1)[0];S.cid=pick?pick.id:null}
+   const ae=document.activeElement; if(!document.querySelector("#md")&&!(ae&&ae.matches&&ae.matches("input,textarea,select")))render()},err=>{clearTimeout(timer);S.err="Erro ao ler os dados salvos.";render()});
+  sub("ciclos",d=>S.ciclos=d); sub("vasos",d=>S.vasos=d); sub("diario",d=>S.diario=d);
+  sub("feitos",d=>{S.feitos={};d.forEach(x=>S.feitos[x.id]=x)});
+  sub("produtos",d=>{S.prod={};d.forEach(x=>S.prod[x.id]=x)});
+  sub("agenda",d=>{S.agenda={};d.forEach(x=>S.agenda[x.id]=x)});
+  sub("secos",d=>{S.secos={};d.forEach(x=>S.secos[x.id]=x)});
+  sub("manejo",d=>{S.manejo={};d.forEach(x=>S.manejo[x.id]=x)});
+  sub("param",d=>{S.param={};d.forEach(x=>S.param[x.id]=x)});
+  sub("geneticas",d=>{S.geneticas={};d.forEach(x=>S.geneticas[x.id]=x)});
+  sub("colheitas",d=>{S.colheitas={};d.forEach(x=>S.colheitas[x.id]=x)});
+  sub("setup",d=>{S.setup={};d.forEach(x=>S.setup[x.id]=x)});
+ }catch(e){clearTimeout(timer);S.ok=true;S.err="Armazenamento indisponível: "+((e&&(e.message||e.msg||e.code))||e);render()}
+})();
+}
+</script>
+</body>
+</html>
