@@ -173,6 +173,7 @@ html.v2 .stp{flex:none;font:700 12px "Inter",sans-serif;padding:4px 10px;border-
 html.v2 .stp.ok{background:#4c9a43;color:#fff}html.v2 .stp.no{background:#ff6b5e;color:#1a0605}html.v2 .stp.hj{background:#ffffff26;color:#fff}
 html.v2 .appf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}html.v2 .appf .edb2{flex:none;min-height:44px;padding:0 16px;background:#262626;color:#ddd}
 html.v2 .v2up{position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:6;width:52px;height:52px;border:0;border-radius:16px;background:#1d1d1de6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#6bc75c;box-shadow:inset 0 0 0 1px #6bc75c55,0 8px 22px #000b;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}html.v2 .v2up.on{opacity:1;transform:none;pointer-events:auto}html.v2 .v2up svg{width:26px;height:26px}
+html.v2 .wki.flash>.wkd{animation:wkflash 1.6s ease}@keyframes wkflash{0%,40%{color:#fff;background:#6bc75c40;border-radius:8px}100%{background:transparent}}html.v2 .wki>.wkd{padding:2px 6px;margin-left:-6px}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 #splash{position:fixed;inset:0;z-index:500;background:#0a0a0a;transition:opacity .45s ease,transform .45s ease}#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 50% 45%,#16291500 0%,#16291500 100%);background:radial-gradient(600px 500px at 50% 50%,#132412 0%,#0a0a0a 70%);opacity:0;animation:spfadebg 1.2s .3s ease forwards}@keyframes spfadebg{to{opacity:1}}
@@ -191,9 +192,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797375521"></script>
+<script src="config.js?v=1797375682"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797375521"></script>
+<script src="supa.js?v=1797375682"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -715,7 +716,7 @@ function vHoje(){
 
 function vCrono(){
  const c=ciclo(); if(!c) return vHoje();
- const pl=plano(c); const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+nfl(c); if(!S.sel)S.sel=today(); let h=`<button class="v2up" data-topo aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg></button><div class="card v2cal"><div style="display:flex;justify-content:flex-end">${hojeBtn()}</div>${calArea(c)}</div><div class="card"><p class="mut sm" style="margin:0">Cada bloco é uma semana, com as regas do dia A e do dia B. Toque em <b>Editar</b> numa rega para escolher os produtos, ou use <b>+ Rega dia A/B</b> num dia livre. As mudanças valem para todos os ciclos.</p></div>`;
+ const pl=plano(c); const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+nfl(c); if(!S.sel)S.sel=today(); const seenD={}; let h=`<button class="v2up" data-topo aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg></button><div class="card v2cal"><div style="display:flex;justify-content:flex-end">${hojeBtn()}</div>${calArea(c)}</div><div class="card"><p class="mut sm" style="margin:0">Cada bloco é uma semana, com as regas do dia A e do dia B. Toque em <b>Editar</b> numa rega para escolher os produtos, ou use <b>+ Rega dia A/B</b> num dia livre. As mudanças valem para todos os ciclos.</p></div>`;
  for(let abs=1;abs<=tot;abs++){const isV=abs<=nv;const pre=isV?"V":"F";const w=isV?abs:abs-nv;
   const col=isV?"var(--veg)":"var(--flo)";
   const ini=addD(c.transplante,7*(abs-1)), fim=addD(ini,6);
@@ -723,7 +724,7 @@ function vCrono(){
   const atual = today()>=ini&&today()<=fim;
   h+=`<section class="wkg ${atual?"now":""}" id="wk${abs}" style="--ph:${isV?"rgb(76,154,67)":"rgb(217,138,43)"}"><div class="wkt"><span class="wkn">${isV?"Vega":"Floração"} · Semana ${w}</span><span class="mut sm">${br(ini)} – ${br(fim)}${atual?" · esta semana":""}</span></div>`;
   itens.forEach((it,i)=>{ if(i>0){const gap=diff(itens[i-1].data,it.data);h+=`<div class="lnk"><span>${gap>0?gap+" dia(s) depois":"mesmo dia"}</span></div>`}
-   h+=`<div class="wki"><div class="wkd">${it.d==="W"?"Água":it.d==="L"?"Luz":it.d==="C"?"Cobertura":it.d==="M"?"Manejo":(it.d==="-"?"Semana toda":"Dia "+it.d)} · ${brw(it.data)}</div>${it.html}</div>`});
+   const aid=seenD[it.data]?"":(seenD[it.data]=1,` id="dia-${it.data}"`);h+=`<div class="wki"${aid}><div class="wkd">${it.d==="W"?"Água":it.d==="L"?"Luz":it.d==="C"?"Cobertura":it.d==="M"?"Manejo":(it.d==="-"?"Semana toda":"Dia "+it.d)} · ${brw(it.data)}</div>${it.html}</div>`});
   const livres=["A","B"].filter(d=>!pl.some(a=>a.abs===abs&&a.d===d));
   if(livres.length) h+=`<div class="row" style="margin-top:10px">${livres.map(d=>`<button class="btn" data-ag="${pre+w+d}" style="min-height:38px">+ Rega dia ${d} (${brw(addD(ini,d==="B"?prm().diaB:0))})</button>`).join("")}</div>`;
   h+=`</section>`;
@@ -1115,7 +1116,7 @@ document.addEventListener("click",ev=>{
  if(t.hasAttribute("data-topo")){window.scrollTo({top:0,behavior:"smooth"});return}
  if(t.dataset.hoje!==undefined){S.calMes=today().slice(0,7);S.sel=today();S.keepScroll=false;render();const cal=$("#cal"),el=cal&&cal.querySelector(".today");if(cal&&el)cal.scrollTo({left:el.offsetLeft-cal.clientWidth/2+el.clientWidth/2,behavior:"smooth"});if(S.tab==="cronograma"){const c=ciclo();const sec=c&&document.getElementById("wk"+(Math.floor(diff(c.transplante,today())/7)+1));if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"})}return}
  if(t.dataset.day){S.sel=t.dataset.day;S.calMes=S.sel.slice(0,7);if(S.tab==="hoje"){S.tab="cronograma";try{history.replaceState(null,"","#cronograma")}catch(e){}window.scrollTo(0,0)}S.keepScroll=true;render();
-  if(S.tab==="cronograma"){const c=ciclo();if(c){const k=diff(c.transplante,S.sel);const sec=document.getElementById("wk"+(Math.floor(k/7)+1));if(sec&&k>=0)sec.scrollIntoView({behavior:"smooth",block:"start"})}}return}
+  if(S.tab==="cronograma"){const d=S.sel;let el=document.getElementById("dia-"+d);if(!el){const all=[...document.querySelectorAll('.wki[id^="dia-"]')];el=all.find(x=>x.id.slice(4)>=d)||null}if(!el){const c=ciclo();const k=c?diff(c.transplante,d):-1;el=k>=0?document.getElementById("wk"+(Math.floor(k/7)+1)):null}if(el){const y=el.getBoundingClientRect().top+scrollY-14;window.scrollTo({top:y,behavior:"smooth"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}}return}
  if(t.dataset.go){if(t.dataset.sub2)S.sub=t.dataset.sub2;if(t.dataset.go==="ciclo"){S.sub="ciclo";return go("config")}return go(t.dataset.go);}
  if(t.dataset.sub){S.sub=t.dataset.sub;if(S.tab!=="config"){S.tab="config";try{history.replaceState(null,"","#"+S.sub)}catch(e){}}render();window.scrollTo(0,0);return;}
  if(t.hasAttribute("data-open")){$("#drw")?.classList.add("open");return}
