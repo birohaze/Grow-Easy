@@ -128,9 +128,9 @@ html.v2 .app,html.v2 .est,html.v2 .mday,html.v2 .day{border-radius:16px}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 </style>
-<script src="config.js?v=1797369126"></script>
+<script src="config.js?v=1797369478"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797369126"></script>
+<script src="supa.js?v=1797369478"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -343,7 +343,7 @@ const FN = {
  "Rhizo Full":["Protege as raízes novas e estimula o enraizamento depois do transplante; também combate larvas de mosquitinho.","Mantém as raízes protegidas contra fungos e pragas."],
  "Amazônia Boost":["Estimula o enraizamento e libera o fósforo preso no solo, dando arranque à planta.","Libera fósforo preso no solo."],
  "LMX":["Reforça a vida do solo e protege as raízes contra fungos (traz Trichoderma).","Mantém a proteção das raízes e a vida do solo ativa na floração."],
- "BioSymphony 1":["Libera o fósforo preso no solo.","Libera o fósforo da farinha de osso da cobertura, que a planta usa para formar as flores. Aplicar sozinho."],
+ "BioSymphony 1":["Libera o fósforo preso no solo.","Solubilizador de fósforo"],
  "Bokashi Active":["Acelera a decomposição da recarga e libera os nutrientes para a planta. Aplicar sozinho.","Acelera a liberação dos nutrientes da cobertura. Aplicar sozinho."],
  "Microrganismos Eficazes":["Acelera a decomposição da matéria orgânica do solo. Aplicar sozinho.","Decompõe a cobertura nova para os nutrientes chegarem rápido às raízes. Aplicar sozinho."],
  "FPE de Babosa":["Aminoácidos que poupam energia da planta para crescer; ajuda a água a molhar o solo por igual.","Aminoácidos que poupam energia da planta na floração; ajuda a água a molhar o solo por igual."],
@@ -600,7 +600,7 @@ function vHoje2(){
  ${lemb.length||sec?`<div class="v2av">${lemb.map(x=>`<div><i>!</i><span>${esc(x)}</span></div>`).join("")}${sec?`<div><i>☾</i><span><b>Secagem · dia ${diff(D.colheita,t)+1}</b>: 18–20 °C e 55–62% UR, no escuro. Pronto quando o galho fino estala (10–14 dias).</span></div>`:""}</div>`:""}
  <div class="card v2cal"><div style="display:flex;justify-content:flex-end">${hojeBtn()}</div>${calArea(c)}</div>
  <div class="card v2day"><div class="v2dh"><h2>${sel===t?"Hoje":brw(sel).split(" ")[0]}</h2><span>${brw(sel)}</span></div>
- ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length||luzDia.length||cobDia.length||manDia.length?"":`<div class="v2vazio">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia: só o Blumat com água."}</div>`)}
+ ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length||luzDia.length||cobDia.length||manDia.length?"":`<div class="v2vazio">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia"}</div>`)}
  ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false)}`:""}
  <p class="mut sm" style="margin-top:12px">${manual()?`Rega manual: ${fmt(litrosV(c),1)} L por planta a cada ${prm().intervaloRega} dia(s).`:`Aplique ${fmt(litrosV(c),1)} L por vaso, com o solo na umidade normal do Blumat. Nada desses produtos passa pelo Blumat.`}</p>
  ${notas.length?`<p class="sm" style="margin:8px 0 0"><b>${notas.length} anotação(ões) neste dia</b> · <button class="btn" data-go="diario" style="min-height:36px;padding:0 12px">Ver no diário</button></p>`:""}</div>
@@ -632,7 +632,7 @@ function vHoje(){
  ${lemb.length?`<div class="banner" style="background:#1e1e1e;color:#fff">${lemb.map(esc).join("<br>")}</div>`:""}
  ${(()=>{const D=datas(c);if(!D.colheita||D.colheita>t||D.secagemFim)return"";return `<div class="banner" style="background:#1e1e1e;color:#fff"><b>Secagem · dia ${diff(D.colheita,t)+1}</b><br>Alvo 18–20 °C e 55–62% UR, no escuro. Pronto quando o galho fino estala ao dobrar (10–14 dias).</div>`})()}
  <div class="card"><h2>${sel===t?"Hoje · "+brw(sel):brw(sel)}</h2>
- ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length?"":`<p class="mut">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia: só o Blumat com água."}</p>`)}
+ ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length?"":`<p class="mut">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia"}</p>`)}
  ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false)}`:""}
  <p class="mut sm" style="margin-top:12px">${manual()?`Rega manual: ${fmt(litrosV(c),1)} L por planta a cada ${prm().intervaloRega} dia(s).`:`Aplique ${fmt(litrosV(c),1)} L por vaso, com o solo na umidade normal do Blumat. Nada desses produtos passa pelo Blumat.`}</p>
  ${notas.length?`<p class="sm" style="margin:8px 0 0"><b>${notas.length} anotação(ões) neste dia</b> · <button class="btn" data-go="diario" style="min-height:36px;padding:0 12px">Ver no diário</button></p>`:""}</div>
@@ -677,7 +677,7 @@ function vDiario(){
  <div class="tags"><span class="tag">${esc(e.tipo)}</span>${e.vaso?`<span class="tag">${esc(e.vaso)}</span>`:""}${e.sintoma&&e.sintoma!=="—"?`<span class="tag" style="background:#3a1a1a;color:#f4b6b6;border-color:#5a2a2a">${esc(e.sintoma)}</span>`:""}</div>
  
  ${e.texto?`<p style="margin:4px 0;white-space:pre-wrap">${esc(e.texto)}</p>`:""}
- ${(e.fotos||[]).length?`<div class="thumbs">${e.fotos.map(id=>`<img loading="lazy" alt="Foto da anotação" src="${blobSrc(id)}" data-fid="${esc(id)}" data-lb="${esc(id)}">`).join("")}</div>`:""}</div>`).join(""):`<p class="mut">Nenhuma anotação ainda. Registre medições de pH, sintomas, o que aplicou e fotos das plantas para comparar os ciclos.</p>`}</div>`;
+ ${(e.fotos||[]).length?`<div class="thumbs">${e.fotos.map(id=>`<img loading="lazy" alt="Foto da anotação" src="${blobSrc(id)}" data-fid="${esc(id)}" data-lb="${esc(id)}">`).join("")}</div>`:""}</div>`).join(""):`<p class="mut">Nenhuma anotação ainda. Registre medições, sintomas, entradas e fotos das plantas para comparar os ciclos.</p>`}</div>`;
 }
 
 function formEntrada(e){
