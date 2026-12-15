@@ -158,6 +158,11 @@ html.v2 .hamb{color:#6bc75c}html.v2 .hamb svg{width:28px;height:28px}
 html.v2 .drwp{box-shadow:inset -1px 0 0 #6bc75c40,12px 0 40px #000c;background:linear-gradient(180deg,#152313 0%,#111 38%,#0e0e0e 100%)}
 html.v2 .drwt{position:relative;padding-left:12px!important;color:#fff}html.v2 .drwt::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:4px;border-radius:2px;background:#6bc75c}
 html.v2 .drwp button svg{color:#6bc75c99}html.v2 .drwp button[aria-current=true]{background:#6bc75c1f!important;box-shadow:inset 0 0 0 1px #6bc75c55}
+html.v2{--gfade:linear-gradient(180deg,#172815 0%,#131513 42%,#121212 100%)}
+html.v2 .v2cal,html.v2 .v2day,html.v2 body.cfgmode main .card:first-of-type,html.v2 .pcol>.card:nth-child(2),html.v2 .modal .card,html.v2 .mlsh-in,html.v2 .wkg.now{background:var(--gfade)!important}
+html.v2 nav.tabs{background:linear-gradient(0deg,#172815e8 0%,#141414e6 70%)}
+html.v2 .mini{background:linear-gradient(180deg,#172815e8 0%,#141414e6 60%)}
+html.v2 .v2tile:not(.bad){background:linear-gradient(180deg,#162414 0%,#131313 55%,#121212 100%)}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 #splash{position:fixed;inset:0;z-index:500;background:radial-gradient(900px 600px at 50% 30%,#18301a 0%,#0a0a0a 60%),#0a0a0a;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,transform .45s ease}
@@ -176,9 +181,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797372929"></script>
+<script src="config.js?v=1797373015"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797372929"></script>
+<script src="supa.js?v=1797373015"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
