@@ -128,9 +128,9 @@ html.v2 .app,html.v2 .est,html.v2 .mday,html.v2 .day{border-radius:16px}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 </style>
-<script src="config.js?v=1797369478"></script>
+<script src="config.js?v=1797369638"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797369478"></script>
+<script src="supa.js?v=1797369638"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -577,9 +577,8 @@ function vHoje2(){
  const cont=(n,lbl,d,cls)=>`<div class="v2c ${cls||""}"><span class="v2cl">${lbl}</span><b>${n}</b><span class="v2cd">${d}</span></div>`;
  const dd=x=>x>0?`em ${x} ${x===1?"dia":"dias"}`:x===0?"hoje":`há ${-x} ${x===-1?"dia":"dias"}`;
  const L=luz(c,sel);
- const lemb=[];if(dF>=0&&dF<=7)lemb.push(dF===0?"Hoje é o flip: mude o fotoperíodo para 12/12.":`Flip em ${dF} dia(s): prepare a mudança para 12/12.`);
- coberturas(c).forEach(x=>{const q=diff(t,x.data);if(!feito(x.key)&&q>=0&&q<=prm().avisoAntes)lemb.push(q===0?`Hoje: ${x.nome}.`:`${x.nome} em ${q} dia(s): separe os insumos secos.`)});
- const manProx=manejos(c).find(m=>m.data>=t&&!feito(m.key));if(manProx&&diff(t,manProx.data)<=2)lemb.push(`${manProx.nome} ${diff(t,manProx.data)===0?"hoje":"em "+diff(t,manProx.data)+" dia(s)"}.`);
+ const nd=q=>q===0?"hoje":`em ${q} ${q===1?"dia":"dias"}`;const lemb=[];if(dF>=0&&dF<=7)lemb.push(`Flip ${nd(dF)}`);
+ coberturas(c).forEach(x=>{const q=diff(t,x.data);if(!feito(x.key)&&q>=0&&q<=prm().avisoAntes)lemb.push(`${x.nome.charAt(0).toUpperCase()+x.nome.slice(1)} ${nd(q)}`)});
  const doDia=plano(c).filter(a=>a.data===sel),manDia=manejos(c).filter(m=>m.data===sel),cobDia=coberturas(c).filter(x=>x.data===sel),luzDia=luzTarefas(c).filter(x=>x.data===sel),aguaDia=regasAgua(c).filter(x=>x.data===sel);
  const prox=plano(c).find(a=>a.p.length&&a.data>sel&&!feito(a.key));const notas=S.diario.filter(e=>e.ciclo===c.id&&e.data===sel);
  const D=datas(c);const sec=D.colheita&&D.colheita<=t&&!D.secagemFim;
@@ -597,7 +596,7 @@ function vHoje2(){
   <div class="v2tile v2luz"><span class="v2tl1">Luz alvo</span><b>${L?L.max:"—"}</b><span class="v2tl2">${L?`PPFD · DLI ${fmt(dli(L.max,L.h))} (${L.h} h)`:""}</span>${L?`<button class="v2cam" data-medir aria-label="Medir luz com a câmera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>`:""}</div>
  </div>
  ${alertasEstoque()}
- ${lemb.length||sec?`<div class="v2av">${lemb.map(x=>`<div><i>!</i><span>${esc(x)}</span></div>`).join("")}${sec?`<div><i>☾</i><span><b>Secagem · dia ${diff(D.colheita,t)+1}</b>: 18–20 °C e 55–62% UR, no escuro. Pronto quando o galho fino estala (10–14 dias).</span></div>`:""}</div>`:""}
+ ${lemb.length?`<div class="v2av">${lemb.map(x=>`<div><i>!</i><span>${esc(x)}</span></div>`).join("")}</div>`:""}
  <div class="card v2cal"><div style="display:flex;justify-content:flex-end">${hojeBtn()}</div>${calArea(c)}</div>
  <div class="card v2day"><div class="v2dh"><h2>${sel===t?"Hoje":brw(sel).split(" ")[0]}</h2><span>${brw(sel)}</span></div>
  ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length||luzDia.length||cobDia.length||manDia.length?"":`<div class="v2vazio">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia"}</div>`)}
