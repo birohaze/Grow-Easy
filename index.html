@@ -69,9 +69,9 @@ nav.tabs{border-top:0!important;box-shadow:0 -10px 28px #000a}.top{border-bottom
 .banner{box-shadow:0 6px 18px #0006}
 .calk{margin-top:6px}
 </style>
-<script src="config.js?v=1797225294"></script>
+<script src="config.js?v=1797364385"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797225294"></script>
+<script src="supa.js?v=1797364385"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -459,11 +459,11 @@ function mostraLuz(force){if(ML.lock&&!force)return;const k=kLuz(),c=ciclo(),L=c
  const num=$("#mlnum"),lab=$("#mllab"),un=$("#mlun");
  if(ML.hist.length<3){st.textContent="Medindo…";return}
  if(!k){num.textContent=fmt(ML.E,ML.E<10?2:1);lab.textContent="Leitura relativa";un.textContent="sem calibração";st.textContent="Toque na engrenagem para calibrar";$("#mlsave").disabled=true;return}
- const ppfd=Math.round(k*ML.E),h=L?L.h:18,dl=dli(ppfd,h);ML.ult={ppfd,dl,h};$("#mlsave").disabled=false;
+ const f1=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});const ppfd=Math.round(k*ML.E*10)/10,h=L?L.h:18,dl=dli(ppfd,h);ML.ult={ppfd,dl,h};$("#mlsave").disabled=false;
  const pg=ML.pg||0;
- if(pg===0){num.textContent=ppfd;lab.textContent="PPFD";un.textContent="µmol/m²/s"}
- else if(pg===1){num.textContent=fmt(dl,1);lab.textContent="DLI";un.textContent=`mol/m²/dia · ${h} h de luz`}
- else{num.textContent=L?Math.round(ppfd/L.max*100)+"%":"–";lab.textContent="Do alvo";un.textContent=L?`alvo desta semana: PPFD ${L.max}`:"sem ciclo ativo"}
+ if(pg===0){num.textContent=f1(ppfd);lab.textContent="PPFD";un.textContent="µmol/m²/s"}
+ else if(pg===1){num.textContent=f1(dl);lab.textContent="DLI";un.textContent=`mol/m²/dia · ${h} h de luz`}
+ else{num.textContent=L?f1(ppfd/L.max*100)+"%":"–";lab.textContent="Do alvo";un.textContent=L?`alvo desta semana: PPFD ${L.max}`:"sem ciclo ativo"}
  const arc=$("#mlarc");if(arc&&L){const r=ppfd/L.max;arc.setAttribute("stroke-dasharray",`${Math.min(100,r/1.5*100)} 100`);arc.style.stroke=r<0.85?"#e0b25a":r>1.1?"#ff6b5e":"#6bc75c"}
  if(ML.lock){st.innerHTML="<b>Leitura travada</b>";return}
  if(L){const r=ppfd/L.max;st.innerHTML=r<0.85?"Abaixo do alvo: aproxime a luz":r>1.1?"Acima do alvo: afaste a luz":"Dentro do alvo"}else st.textContent=""}
@@ -904,7 +904,7 @@ document.addEventListener("click",ev=>{
  if(t.dataset.mlpg!==undefined){ML.pg=+t.dataset.mlpg;document.querySelectorAll("[data-mlpg]").forEach(x=>x.classList.toggle("on",x===t));mostraLuz();return}
  if(t.id==="mlcalb"){const v=num($("#mlref").value);if(!(v>0))return toast("Digite o PPFD real");if(!ML.E)return toast("Espere a leitura estabilizar");try{localStorage.setItem("grow_luz_k",String(v/ML.E))}catch(e){}toast("Calibrado");$("#mlsh").hidden=true;$(".mlbadge")?.remove();mostraLuz();return}
  if(t.id==="mlsave"){const c=ciclo();const L=c?luz(c,S.sel||today()):null;const u=ML.ult;if(!u)return;
-  const e={id:uid(),ciclo:c?c.id:"",data:today(),tipo:"Observação",sintoma:"—",vaso:"",fotos:[],texto:`Leitura de luz: PPFD ${u.ppfd} µmol/m²/s · DLI ${fmt(u.dl,1)} mol/m²/dia (${u.h} h)${L?` · alvo PPFD ${L.max}`:""}`,at:new Date().toISOString()};
+  const e={id:uid(),ciclo:c?c.id:"",data:today(),tipo:"Observação",sintoma:"—",vaso:"",fotos:[],texto:`Leitura de luz: PPFD ${u.ppfd.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})} µmol/m²/s · DLI ${u.dl.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})} mol/m²/dia (${u.h} h)${L?` · alvo PPFD ${L.max}`:""}`,at:new Date().toISOString()};
   salvar("diario",e.id,e).then(ok=>{if(ok)toast("Leitura salva no diário")});return}
  if(t.dataset.lb){const d=document.createElement("div");d.className="lb";d.innerHTML=`<img alt="Foto ampliada" src="${blobSrc(t.dataset.lb)}" data-fid="${esc(t.dataset.lb)}">`;d.onclick=()=>d.remove();document.body.appendChild(d);return}
  if(t.dataset.del){const id=t.dataset.del;confirmar("Excluir esta anotação e as fotos dela?",async()=>{
