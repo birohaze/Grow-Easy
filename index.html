@@ -192,9 +192,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797376902"></script>
+<script src="config.js?v=1797377030"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797376902"></script>
+<script src="supa.js?v=1797377030"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -347,7 +347,7 @@ const SECOS = [
  {id:"humus",nome:"Húmus",u:"L",c1:1.25,c2:0.5,fn:"Base da cobertura: alimenta a vida do solo e segura os outros insumos."},
  {id:"farinha-osso",nome:"Farinha de osso",u:"g",c1:18,c2:0,fn:"Fósforo de liberação lenta para formar as flores."},
  {id:"farelo-arroz",nome:"Farelo de arroz",u:"g",c1:15,c2:0,fn:"Fósforo e potássio; alimenta os microrganismos."},
- {id:"korin",nome:"Bokashi Korin",u:"g",c1:15,c2:15,fn:"Ativa a vida do solo e acelera a liberação dos nutrientes."},
+ {id:"korin",nome:"Bokashi",u:"g",c1:15,c2:15,fn:"Ativa a vida do solo e acelera a liberação dos nutrientes."},
  {id:"nim",nome:"Torta de nim",u:"g",c1:12,c2:0,fn:"Pouco nitrogênio para o estiramento do começo da floração."},
  {id:"gesso",nome:"Gesso agrícola",u:"g",c1:10,c2:0,fn:"Cálcio e enxofre sem mexer no pH."},
  {id:"kelp",nome:"Macrokelp",u:"g",c1:10,c2:10,fn:"Potássio e hormônios naturais das algas."},
@@ -402,8 +402,8 @@ function cobHTML(cb,c){const dn=feito(cb.key);const V=c.vasos||12;const it=allSe
  <p class="sm txt" style="margin:8px 0 0">Misture tudo, espalhe por cima, incorpore de leve com os dedos, volte a palha e regue à mão para molhar a camada nova.</p></div>
  <div style="padding:10px 12px"><button class="btn ${dn?"":"ok"}" data-feito="${cb.key}" style="width:100%">${dn?"Desmarcar":"Marcar como feito"}</button></div></div>`}
 const COB = {
- 1:[["Húmus",1.25,"L"],["Farinha de osso",18,"g"],["Farelo de arroz",15,"g"],["Bokashi Korin",15,"g"],["Torta de nim",12,"g"],["Gesso agrícola",10,"g"],["Macrokelp",10,"g"],["Sal amargo",5,"g"]],
- 2:[["Húmus",0.5,"L"],["Bokashi Korin",15,"g"],["Macrokelp",10,"g"]]
+ 1:[["Húmus",1.25,"L"],["Farinha de osso",18,"g"],["Farelo de arroz",15,"g"],["Bokashi",15,"g"],["Torta de nim",12,"g"],["Gesso agrícola",10,"g"],["Macrokelp",10,"g"],["Sal amargo",5,"g"]],
+ 2:[["Húmus",0.5,"L"],["Bokashi",15,"g"],["Macrokelp",10,"g"]]
 };
 const FN = {
  "Rhizo Full":["Protege as raízes novas e estimula o enraizamento depois do transplante; também combate larvas de mosquitinho.","Mantém as raízes protegidas contra fungos e pragas."],
