@@ -192,9 +192,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797377030"></script>
+<script src="config.js?v=1797377284"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797377030"></script>
+<script src="supa.js?v=1797377284"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -351,19 +351,22 @@ const SECOS = [
  {id:"nim",nome:"Torta de nim",u:"g",c1:12,c2:0,fn:"Pouco nitrogênio para o estiramento do começo da floração."},
  {id:"gesso",nome:"Gesso agrícola",u:"g",c1:10,c2:0,fn:"Cálcio e enxofre sem mexer no pH."},
  {id:"kelp",nome:"Macrokelp",u:"g",c1:10,c2:10,fn:"Potássio e hormônios naturais das algas."},
- {id:"sal-amargo",nome:"Sal amargo",u:"g",c1:5,c2:0,fn:"Magnésio, que a receita de solo quase não tem."}
+ {id:"sal-amargo",nome:"Sal amargo",u:"g",c1:0,c2:0,fn:"Magnésio de ação rápida. Vai dissolvido na água de uma rega no começo da flora, não na cobertura."}
 ];
 const MANEJO = [
  {id:"desf-flip",nome:"Desfolha",fase:"Flora",semana:1,dia:1,desc:"Desfolha no flip: tire as folhas grandes que sombreiam os pontos de flor e as de baixo que não recebem luz. Até 20–30% das folhas."},
  {id:"desf-s3",nome:"Desfolha",fase:"Flora",semana:3,dia:1,desc:"Desfolha de limpeza: abra o interior da planta, tirando folhas que tampam as flores, para melhorar luz e ventilação."},
- {id:"desf-s6",nome:"Desfolha",fase:"Flora",semana:6,dia:1,desc:"Desfolha leve final: só folhas que encostam nas flores ou já amarelando. Evite tirar muito nessa fase."}
+ {id:"desf-s6",nome:"Desfolha",fase:"Flora",semana:6,dia:1,desc:"Desfolha leve final: só folhas que encostam nas flores ou já amarelando. Evite tirar muito nessa fase."},
+ {id:"sal-rega",nome:"Sal amargo",fase:"Flora",semana:3,dia:6,seco:"sal-amargo",gpl:1.5,desc:"Dissolva o sal amargo na água e regue por cima, sozinho, sem outros insumos. É quando a planta mais pede magnésio. Se as folhas velhas amarelarem entre as nervuras, repita uma vez."}
 ];
 function allSecos(){const r=SECOS.filter(d=>!(S.secos[d.id]||{}).deleted).map(d=>({...d,...(S.secos[d.id]||{}),custom:false}));for(const id in S.secos){const o=S.secos[id];if(o.custom)r.push({u:"g",c1:0,c2:0,fn:"",...o})}return r.map(x=>({...x,ativo:x.ativo!==false}))}
 function allManejo(){const r=MANEJO.filter(d=>!(S.manejo[d.id]||{}).deleted).map(d=>({...d,...(S.manejo[d.id]||{}),custom:false}));for(const id in S.manejo){const o=S.manejo[id];if(o.custom)r.push({fase:"Flora",semana:1,dia:1,desc:"",...o})}return r.map(x=>({...x,ativo:x.ativo!==false}))}
 function manejos(c){if(!c||!c.transplante)return[];const nv=Math.max(1,Math.min(8,c.semanasVega||3));
  return allManejo().filter(m=>m.ativo).map(m=>{const abs=m.fase==="Vega"?m.semana:nv+m.semana;return {...m,key:"M-"+m.id,abs,data:addD(c.transplante,7*(abs-1)+Math.max(0,(m.dia||1)-1))}}).sort((a,b)=>a.data<b.data?-1:1)}
 function manHTML(m,c){const dn=feito(m.key);
- return `<div class="app ${stCls(dn,m.data)}"><div class="apph Man"><span>Manejo · ${esc(m.nome)}</span>${stPill(dn,m.data)}</div><div class="pr" style="grid-template-columns:1fr"><span class="txt" style="font-weight:400">${esc(m.desc)}</span></div><div style="padding:10px 12px;border-top:1px solid var(--line)"><button class="btn ${dn?"":"ok"}" data-feito="${m.key}" style="width:100%">${dn?"Desmarcar":"Marcar como feito"}</button></div></div>`}
+ const sx=m.seco?allSecos().find(x=>x.id===m.seco):null;const L=solucao(c),lp=litrosV(c);
+ const qty=sx?`<div class="pr"><span>${esc(sx.nome)}<small class="fn">${fmt(m.gpl,1)} g por litro de água</small></span><span class="dose">${fmt(m.gpl,1)} g/L</span><span class="tot">${fmt(m.gpl*L,0)} g<small class="fn">${fmt(m.gpl*lp,1)} g/vaso em ${fmt(lp,1)} L</small></span></div>`:"";
+ return `<div class="app ${stCls(dn,m.data)}"><div class="apph ${sx?"Agua":"Man"}"><span>${sx?"Rega":"Manejo"} · ${esc(m.nome)}</span>${stPill(dn,m.data)}</div>${qty}<div class="pr" style="grid-template-columns:1fr"><span class="txt" style="font-weight:400">${esc(m.desc)}</span></div><div style="padding:10px 12px;border-top:1px solid var(--line)"><button class="btn ${dn?"":"ok"}" data-feito="${m.key}" style="width:100%">${dn?"Desmarcar":"Marcar como feito"}</button></div></div>`}
 const PARAM_DEF={cob1Antes:7,cob2Semana:4,cob2Dia:1,diaB:3,avisoAntes:3,horasVega:18,horasFlora:12,modoRega:"blumat",litrosRega:null,intervaloRega:2};
 const LUZ_V=[[300,450,"Muda recém-transplantada: adaptação"],[400,550,"Raízes firmes, crescimento acelerando"],[500,650,"Vega plena"]];
 const LUZ_F=[[600,700,"Estiramento: subir aos poucos"],[700,800,"Fim do estiramento"],[800,900,"Início da engorda"],[850,950,"Engorda"],[900,1000,"Pico de produção"],[900,1000,"Pico de produção"],[850,950,"Amadurecimento"],[750,850,"Reta final: aliviar um pouco"],[650,750,"Últimos dias: menos estresse"]];
@@ -814,13 +817,14 @@ const cf = (col,id,f) => `data-cf="${col}|${esc(id)}|${f}"`;
 function usoTarefa(c,key){const u={l:{},s:{}};if(!c)return u;const V=c.vasos||12;
  const a=plano(c).find(x=>x.key===key);
  if(a){const L=solucao(c);a.p.forEach(n=>{u.l[n]=(u.l[n]||0)+pv(n).dose*L});if(a.cob)allSecos().filter(x=>x.ativo&&x["c"+a.cob]>0).forEach(x=>u.s[x.id]=(u.s[x.id]||0)+x["c"+a.cob]*V)}
+ const mj=manejos(c).find(x=>x.key===key);if(mj&&mj.seco&&mj.gpl)u.s[mj.seco]=(u.s[mj.seco]||0)+mj.gpl*solucao(c);
  const cb=coberturas(c).find(x=>x.key===key);
  if(cb)allSecos().filter(x=>x.ativo&&x["c"+cb.n]>0).forEach(x=>u.s[x.id]=(u.s[x.id]||0)+x["c"+cb.n]*V);
  return u}
 function consumo(tipo,ident,desde){const c=ciclo();let t=0;
  Object.values(S.feitos).forEach(f=>{if(!f||!f.at||(desde&&f.at<desde))return;const u=f.uso||(f.ciclo===S.cid?usoTarefa(c,f.key):null);if(u&&u[tipo])t+=u[tipo][ident]||0});return t}
 function proximos(tipo,ident){const c=ciclo();if(!c)return {por:0,n:0};const t=today();let por=0,n=0;
- const pend=[...plano(c).filter(a=>a.data>=t&&!feito(a.key)).map(a=>a.key),...coberturas(c).filter(x=>x.data>=t&&!feito(x.key)).map(x=>x.key)];
+ const pend=[...plano(c).filter(a=>a.data>=t&&!feito(a.key)).map(a=>a.key),...coberturas(c).filter(x=>x.data>=t&&!feito(x.key)).map(x=>x.key),...manejos(c).filter(x=>x.seco&&x.data>=t&&!feito(x.key)).map(x=>x.key)];
  pend.forEach(k=>{const q=usoTarefa(c,k)[tipo][ident];if(q>0){n++;por=Math.max(por,q)}});return {por,n,total:pend.reduce((s,k)=>s+(usoTarefa(c,k)[tipo][ident]||0),0)}}
 const fq=(v,u)=>{const big={ml:["L",1000],g:["kg",1000]}[u];if(big&&Math.abs(v)>=1000)return fmt(v/big[1],2)+" "+big[0];if(u==="L"&&Math.abs(v)<1)return fmt(v*1000,0)+" ml";return fmt(v,u==="L"?2:0)+" "+u};
 function estoqueInfo(tipo,ident,o,base){if(!(o&&o.estoque>0))return null;
