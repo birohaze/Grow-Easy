@@ -190,9 +190,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797375181"></script>
+<script src="config.js?v=1797375374"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797375181"></script>
+<script src="supa.js?v=1797375374"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -479,7 +479,7 @@ const solucao = c => (c.vasos||12)*litrosV(c);
 
 const stCls=(dn,d)=>dn?"done":(d&&d<today()?"late":"");
 const stPill=(dn,d)=>dn?`<span class="stp ok">✓ Feito</span>`:(d&&d<today()?`<span class="stp no">✕ Não feito</span>`:(d===today()?`<span class="stp hj">Hoje</span>`:""));
-function appHTML(a,c,showDate=true){
+function appHTML(a,c,showDate=true,lembrete=false){
  const L = solucao(c); const dn = feito(a.key);
  const fasN = a.fase==="Agua"?"Flora":a.fase;
  const head = S.tab==="cronograma" ? (a.d==="-"?"Só água":"Rega "+a.d) : `Semana ${a.sem} · ${fasN} · ${a.d==="-"?"semana toda":"dia "+a.d}${showDate?" · "+brw(a.data):""}`;
@@ -488,9 +488,9 @@ function appHTML(a,c,showDate=true){
  const ot = (a.mod||a.d==="-") ? a.o : ""; const obs = (a.e?`<b>${esc(a.e)}</b>${ot?" · ":""}`:"")+esc(ot);
  const temT=a.d!=="-"&&a.p.length;
  const edb=(S.tab==="cronograma"&&a.ed)?`<button class="btn edb2" data-ag="${a.key}">${a.mod?"Editado · ":""}Editar</button>`:"";
- const mk=temT?`<button class="btn ${dn?"":"ok"}" data-feito="${a.key}" style="flex:1">${dn?"Desmarcar":"Marcar como feito"}</button>`:"";
+ const mk=temT&&!lembrete?`<button class="btn ${dn?"":"ok"}" data-feito="${a.key}" style="flex:1">${dn?"Desmarcar":"Marcar como feito"}</button>`:"";
  const btn=(mk||edb)?`<div class="appf">${mk}${edb}</div>`:"";
- const pill=temT?stPill(dn,a.data):(a.mod?"<span class='sm'>editado</span>":"");
+ const pill=temT&&!lembrete?stPill(dn,a.data):(a.mod?"<span class='sm'>editado</span>":"");
  return `<div class="app ${temT?stCls(dn,a.data):""}"><div class="apph ${a.fase}"><span>${head}</span>${pill}</div>${rows}${obs?`<div class="obs">${obs}</div>`:""}${cob}${btn}</div>`;
 }
 
@@ -673,8 +673,8 @@ function vHoje2(){
  ${lemb.length?`<div class="v2av">${lemb.map(x=>`<div><i>!</i><span>${esc(x)}</span></div>`).join("")}</div>`:""}
 
  <div class="card v2day"><div class="v2dh"><h2>${sel===t?"Hoje":brw(sel).split(" ")[0]}</h2><span>${brw(sel)}</span></div>
- ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length||luzDia.length||cobDia.length||manDia.length?"":`<div class="v2vazio">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia"}</div>`)}
- ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false)}`:""}
+ ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length||luzDia.length||cobDia.length||manDia.length?"":`<div class="v2vazio">${manual()?"Sem rega neste dia.":"Sem rega com insumos neste dia"}</div>`)}
+ ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false,true)}`:""}
  <p class="mut sm" style="margin-top:12px">${manual()?`Rega manual: ${fmt(litrosV(c),1)} L por planta a cada ${prm().intervaloRega} dia(s).`:`Aplique ${fmt(litrosV(c),1)} L por vaso, com o solo na umidade normal do Blumat. Nada desses produtos passa pelo Blumat.`}</p>
  ${notas.length?`<p class="sm" style="margin:8px 0 0"><b>${notas.length} anotação(ões) neste dia</b> · <button class="btn" data-go="diario" style="min-height:36px;padding:0 12px">Ver no diário</button></p>`:""}</div>
  `}
@@ -705,8 +705,8 @@ function vHoje(){
  ${lemb.length?`<div class="banner" style="background:#1e1e1e;color:#fff">${lemb.map(esc).join("<br>")}</div>`:""}
  ${(()=>{const D=datas(c);if(!D.colheita||D.colheita>t||D.secagemFim)return"";return `<div class="banner" style="background:#1e1e1e;color:#fff"><b>Secagem · dia ${diff(D.colheita,t)+1}</b><br>Alvo 18–20 °C e 55–62% UR, no escuro. Pronto quando o galho fino estala ao dobrar (10–14 dias).</div>`})()}
  <div class="card"><h2>${sel===t?"Hoje · "+brw(sel):brw(sel)}</h2>
- ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length?"":`<p class="mut">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia"}</p>`)}
- ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false)}`:""}
+ ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length?"":`<p class="mut">${manual()?"Sem rega neste dia.":"Sem rega com insumos neste dia"}</p>`)}
+ ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false,true)}`:""}
  <p class="mut sm" style="margin-top:12px">${manual()?`Rega manual: ${fmt(litrosV(c),1)} L por planta a cada ${prm().intervaloRega} dia(s).`:`Aplique ${fmt(litrosV(c),1)} L por vaso, com o solo na umidade normal do Blumat. Nada desses produtos passa pelo Blumat.`}</p>
  ${notas.length?`<p class="sm" style="margin:8px 0 0"><b>${notas.length} anotação(ões) neste dia</b> · <button class="btn" data-go="diario" style="min-height:36px;padding:0 12px">Ver no diário</button></p>`:""}</div>
  <button class="btn pri" data-nova="Observação" style="width:100%;margin-bottom:14px">+ Anotação com foto</button>`;
