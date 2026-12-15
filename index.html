@@ -184,9 +184,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797374741"></script>
+<script src="config.js?v=1797374885"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797374741"></script>
+<script src="supa.js?v=1797374885"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -299,7 +299,7 @@ textarea{min-height:80px}
 
 <nav class="tabs" id="tabs">
  <button data-t="hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Hoje</button>
- <button data-t="cronograma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Cronograma</button>
+ <button data-t="cronograma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</button>
  <button data-t="diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Diário</button>
  <button data-t="colheita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5L2 8h2.2L1.5 13h9L7.8 8H10z"/><path d="M6 13v8"/><path d="M1.5 21h9"/><circle cx="20" cy="13" r="2"/><circle cx="20" cy="19" r="2"/><path d="M18.3 14.1L8 17.2M18.3 17.9L8 14.8"/></svg>Colheita</button>
 </nav>
@@ -624,7 +624,7 @@ function tarefasDoDia(c,d){const L=[];plano(c).filter(a=>a.data===d&&a.p.length)
 function atrasadas(c){const t=today();const A=[];const add=(k,d)=>{if(d<t&&!feito(k))A.push({k,d})};
  plano(c).filter(a=>a.p.length).forEach(a=>add(a.key,a.data));manejos(c).forEach(x=>add(x.key,x.data));coberturas(c).forEach(x=>add(x.key,x.data));luzTarefas(c).forEach(x=>add(x.key,x.data));regasAgua(c).forEach(x=>add(x.key,x.data));return A.sort((a,b)=>a.d<b.d?-1:1)}
 function vHoje2(){
- const c=ciclo();const t=today();if(!S.sel)S.sel=t;const sel=S.sel;
+ const c=ciclo();const t=today();const sel=t;
  const nv=Math.max(1,Math.min(8,c.semanasVega||3)),nf=nfl(c),tot=nv+nf,totD=tot*7;
  const dia=diff(c.transplante,t)+1;const sem=Math.floor((dia-1)/7)+1;
  const faseK=dia<1?"pre":(sem<=nv?"veg":(sem<=tot?"flo":"wat"));
@@ -660,7 +660,7 @@ function vHoje2(){
  </div>
  ${alertasEstoque()}
  ${lemb.length?`<div class="v2av">${lemb.map(x=>`<div><i>!</i><span>${esc(x)}</span></div>`).join("")}</div>`:""}
- <div class="card v2cal"><div style="display:flex;justify-content:flex-end">${hojeBtn()}</div>${calArea(c)}</div>
+
  <div class="card v2day"><div class="v2dh"><h2>${sel===t?"Hoje":brw(sel).split(" ")[0]}</h2><span>${brw(sel)}</span></div>
  ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length||luzDia.length||cobDia.length||manDia.length?"":`<div class="v2vazio">${manual()?"Sem rega neste dia.":"Sem rega com produtos neste dia"}</div>`)}
  ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false)}`:""}
@@ -703,7 +703,7 @@ function vHoje(){
 
 function vCrono(){
  const c=ciclo(); if(!c) return vHoje();
- const pl=plano(c); const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+nfl(c); if(!S.sel)S.sel=today(); let h=`<div class="card v2cal">${calArea(c)}</div><div class="card"><p class="mut sm" style="margin:0">Cada bloco é uma semana, com as regas do dia A e do dia B. Toque em <b>Editar</b> numa rega para escolher os produtos, ou use <b>+ Rega dia A/B</b> num dia livre. As mudanças valem para todos os ciclos.</p></div>`;
+ const pl=plano(c); const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+nfl(c); if(!S.sel)S.sel=today(); let h=`<div class="card v2cal"><div style="display:flex;justify-content:flex-end">${hojeBtn()}</div>${calArea(c)}</div><div class="card"><p class="mut sm" style="margin:0">Cada bloco é uma semana, com as regas do dia A e do dia B. Toque em <b>Editar</b> numa rega para escolher os produtos, ou use <b>+ Rega dia A/B</b> num dia livre. As mudanças valem para todos os ciclos.</p></div>`;
  for(let abs=1;abs<=tot;abs++){const isV=abs<=nv;const pre=isV?"V":"F";const w=isV?abs:abs-nv;
   const col=isV?"var(--veg)":"var(--flo)";
   const ini=addD(c.transplante,7*(abs-1)), fim=addD(ini,6);
@@ -1099,8 +1099,8 @@ document.addEventListener("click",ev=>{
  if(t.dataset.preset){const n=t.dataset.preset;const o={...(S.prod[pid(n)]||{})};delete o.dose;S.prod[pid(n)]=o;salvar("produtos",pid(n),{...o,nome:n,id:pid(n)}).then(()=>toast("Dose padrão"));return render();}
  if(t.dataset.caltog!==undefined){S.calOpen=!S.calOpen;S.calMes=(S.sel||today()).slice(0,7);try{localStorage.setItem("grow_cal",S.calOpen?"1":"0")}catch(e){}S.keepScroll=true;return render()}
  if(t.dataset.calmes){const n=Number(t.dataset.calmes);return mudaMes(n,n>0?"l":"r")}
- if(t.dataset.hoje!==undefined){S.calMes=today().slice(0,7);S.sel=today();S.keepScroll=false;render();const cal=$("#cal"),el=cal&&cal.querySelector(".today");if(cal&&el)cal.scrollTo({left:el.offsetLeft-cal.clientWidth/2+el.clientWidth/2,behavior:"smooth"});return}
- if(t.dataset.day){S.sel=t.dataset.day;S.calMes=S.sel.slice(0,7);S.keepScroll=true;render();
+ if(t.dataset.hoje!==undefined){S.calMes=today().slice(0,7);S.sel=today();S.keepScroll=false;render();const cal=$("#cal"),el=cal&&cal.querySelector(".today");if(cal&&el)cal.scrollTo({left:el.offsetLeft-cal.clientWidth/2+el.clientWidth/2,behavior:"smooth"});if(S.tab==="cronograma"){const c=ciclo();const sec=c&&document.getElementById("wk"+(Math.floor(diff(c.transplante,today())/7)+1));if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"})}return}
+ if(t.dataset.day){S.sel=t.dataset.day;S.calMes=S.sel.slice(0,7);if(S.tab==="hoje"){S.tab="cronograma";try{history.replaceState(null,"","#cronograma")}catch(e){}window.scrollTo(0,0)}S.keepScroll=true;render();
   if(S.tab==="cronograma"){const c=ciclo();if(c){const k=diff(c.transplante,S.sel);const sec=document.getElementById("wk"+(Math.floor(k/7)+1));if(sec&&k>=0)sec.scrollIntoView({behavior:"smooth",block:"start"})}}return}
  if(t.dataset.go){if(t.dataset.sub2)S.sub=t.dataset.sub2;if(t.dataset.go==="ciclo"){S.sub="ciclo";return go("config")}return go(t.dataset.go);}
  if(t.dataset.sub){S.sub=t.dataset.sub;if(S.tab!=="config"){S.tab="config";try{history.replaceState(null,"","#"+S.sub)}catch(e){}}render();window.scrollTo(0,0);return;}
