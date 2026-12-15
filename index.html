@@ -129,12 +129,13 @@ html.v2 .mini{left:8px;top:calc(72px + env(safe-area-inset-top));bottom:auto;wid
 html.v2 .mini button{width:36px;height:36px;border-radius:12px;color:#8a8a8a}html.v2 .mini button svg{width:18px;height:18px}
 html.v2 .mini button.on{background:#ffffff16;color:#fff}html.v2 .mini button.on::before{display:none}
 html.v2 body.cfgmode main{padding-left:60px}html.v2 body.cfgmode .topb{margin-left:-52px}
+html.v2 .mini button.on{background:#6bc75c1f;color:#6bc75c}html.v2 .drwp button[aria-current=true]{color:#fff}html.v2 .drwp button[aria-current=true] svg{color:#6bc75c}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 </style>
-<script src="config.js?v=1797370477"></script>
+<script src="config.js?v=1797370594"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797370477"></script>
+<script src="supa.js?v=1797370594"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -721,7 +722,7 @@ function menuHTML(){const prev=S.drawer;vConfig();const m=S.menu;S.drawer=prev;r
 function vConfig(){
  const ic=window.MENU_IC={ciclo:'<path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 21V9"/>',
  setup:'<path d="M4 21V7l8-4 8 4v14"/><path d="M4 21h16"/><path d="M9 21v-7h6v7"/><path d="M12 14v7"/>',
- geneticas:'<path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M8 7h8M8 17h8"/>',
+ geneticas:'<path d="M6.5 2c0 5 11 5 11 10s-11 5-11 10"/><path d="M17.5 2c0 5-11 5-11 10s11 5 11 10"/><path d="M8 4.5h8M9.5 8h5M9.5 16h5M8 19.5h8"/>',
  produtos:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',
  secos:'<path d="M7 7h10l2 14H5z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/>',
  manejo:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>',
