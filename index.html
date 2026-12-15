@@ -14,7 +14,7 @@
 <title>Grow Easy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script>window.GROW_V2=1;document.documentElement.classList.add("v2");</script>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: caderno de campo do grower, direto, prático
    IDEA: a folhinha de calendário da estufa, rolando dia a dia, em preto e cinza
@@ -135,11 +135,11 @@ html.v2 .btn.dan{color:#6bc75c!important}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 #splash{position:fixed;inset:0;z-index:500;background:radial-gradient(900px 600px at 50% 30%,#18301a 0%,#0a0a0a 60%),#0a0a0a;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,transform .45s ease}
-#splash.out{opacity:0;transform:scale(1.03);pointer-events:none}
+#splash.out{opacity:0;transform:scale(1.03);pointer-events:none}html,body{background:#0a0a0a}
 .spglow{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#6bc75c33,transparent 70%);animation:sppulse 2.2s ease-in-out infinite}
 .spin{position:relative;display:flex;flex-direction:column;align-items:center}
 .splogo{width:150px;height:150px;margin-bottom:-10px}
-.splogo .lf{transform-box:fill-box;transform-origin:50% 100%;animation:spgrow .9s cubic-bezier(.2,.9,.3,1.2) both}
+.splogo .lf{transform-box:fill-box;transform-origin:50% 100%;animation:spgrow 1.2s cubic-bezier(.2,.9,.3,1.2) both}
 .splogo .l0{animation-delay:.05s}.splogo .l1{animation-delay:.2s}.splogo .l2{animation-delay:.35s}
 .spname{margin-top:14px;font:800 30px/0.9 "Sora","Barlow Semi Condensed",sans-serif;letter-spacing:1px;text-align:center;color:#fff;animation:spfade .8s .45s both}
 .spbar{margin-top:26px;width:120px;height:3px;border-radius:2px;background:#ffffff14;overflow:hidden;animation:spfade .6s .6s both}
@@ -150,14 +150,14 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797371629"></script>
+<script src="config.js?v=1797371720"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797371629"></script>
+<script src="supa.js?v=1797371720"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
 <div id="splash" role="status" aria-label="Carregando Grow Easy"><div class="spglow"></div><div class="spin"><svg class="splogo" viewBox="-256 -256 512 512" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#7bd96b"/><stop offset="1" stop-color="#38852f"/></linearGradient></defs><g transform="translate(0,70)"><path class="lf l0" d="M0 0C46-66 32-152 0-190C-32-152-46-66 0 0Z" fill="url(#spg)"/><path class="lf l1" d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" fill="url(#spg)" transform="rotate(-35)"/><path class="lf l1" d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" fill="url(#spg)" transform="rotate(35)"/><path class="lf l2" d="M0 0C30-42 21-96 0-120C-21-96-30-42 0 0Z" fill="url(#spg)" transform="rotate(-75)"/><path class="lf l2" d="M0 0C30-42 21-96 0-120C-21-96-30-42 0 0Z" fill="url(#spg)" transform="rotate(75)"/><path d="M0 0V100" stroke="#38852f" stroke-width="14" stroke-linecap="round"/></g></svg><div class="spname">GROW<br>EASY</div><div class="spbar"><i></i></div></div></div>
-<script>window.__splashT0=Date.now();window.fimSplash=function(){var el=document.getElementById("splash");if(!el||el.dataset.fim)return;el.dataset.fim=1;var w=Math.max(0,1900-(Date.now()-window.__splashT0));setTimeout(function(){el.classList.add("out");setTimeout(function(){el.remove()},450)},w)};setTimeout(function(){window.fimSplash&&window.fimSplash()},8000);</script>
+<script>window.__splashT0=Date.now();window.fimSplash=function(){var el=document.getElementById("splash");if(!el||el.dataset.fim)return;el.dataset.fim=1;var w=Math.max(0,3200-(Date.now()-window.__splashT0));setTimeout(function(){el.classList.add("out");setTimeout(function(){el.remove()},450)},w)};setTimeout(function(){window.fimSplash&&window.fimSplash()},9000);</script>
 <style>
 .top{background:var(--leafd);color:#fff;padding:18px 16px 14px;border-bottom:1px solid var(--line)}
 .top h1{font-size:28px}.top p{margin:2px 0 0;opacity:.85;font-size:14px}
