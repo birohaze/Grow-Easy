@@ -132,6 +132,15 @@ html.v2 body.cfgmode main{padding-left:60px}html.v2 body.cfgmode .topb{margin-le
 html.v2 .mini button.on{background:#6bc75c1f;color:#6bc75c}html.v2 .drwp button[aria-current=true]{color:#fff}html.v2 .drwp button[aria-current=true] svg{color:#6bc75c}
 html.v2 .btn.dan{color:#6bc75c!important}
 *{-webkit-tap-highlight-color:transparent}button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}button:focus:not(:focus-visible){outline:none}html.v2 nav.tabs button{transition:none}html.v2 nav.tabs button:active{background:#6bc75c1f}
+html.v2 .pcol>.card:first-child{background:linear-gradient(150deg,#1f331c 0%,#141c13 55%,#121212 100%);box-shadow:inset 0 0 0 1px #6bc75c26,0 12px 30px #0008}
+html.v2 .pcol .cnt .cn{color:#7fd174}
+html.v2 .pcol .tag{background:#6bc75c1f;color:#7fd174;border:0}
+html.v2 .pcol h2,html.v2 .pcol>h3{position:relative;padding-left:12px}
+html.v2 .pcol h2::before,html.v2 .pcol>h3::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:2px;background:#6bc75c}
+html.v2 .pcol .seg button[aria-current=true]{background:#6bc75c26;color:#fff;box-shadow:inset 0 0 0 1px #6bc75c66}
+html.v2 .pcol p b{color:#7fd174}
+html.v2 .pcol .tb th{color:#7fd174}
+html.v2 .pcol input:focus{box-shadow:0 0 0 2px #6bc75c88;outline:none}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 #splash{position:fixed;inset:0;z-index:500;background:radial-gradient(900px 600px at 50% 30%,#18301a 0%,#0a0a0a 60%),#0a0a0a;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,transform .45s ease}
@@ -150,9 +159,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797371966"></script>
+<script src="config.js?v=1797372141"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797371966"></script>
+<script src="supa.js?v=1797372141"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -928,7 +937,7 @@ function vColheita(){
  h+=`<div class="card"><h2>Histórico de ciclos</h2>${hist.length?`<div class="scroll"><table class="tb"><thead><tr><th>Ciclo</th><th>Seco</th><th>g/planta</th><th>g/W</th><th>g/L</th></tr></thead><tbody>${hist.map(x=>`<tr><td>${esc(x.c.nome||"Ciclo")}<br><span class="mut sm">${br(x.c.transplante)}</span></td><td>${fmt(x.r.seco)} g</td><td>${fmt(x.r.gp)}</td><td>${x.r.gw?fmt(x.r.gw,2):"–"}</td><td>${fmt(x.r.gl,2)}</td></tr>`).join("")}</tbody></table></div>`:`<p class="mut" style="margin:0">Quando você registrar o peso seco, os ciclos aparecem aqui para comparar.</p>`}</div>`;
  const rk=gens().map(g=>({g,s:statGen(g.id)})).filter(x=>x.s.n).sort((a,b)=>b.s.gp-a.s.gp);
  if(rk.length) h+=`<div class="card"><h2>Genéticas por rendimento</h2><table class="tb"><thead><tr><th>Genética</th><th>Ciclos</th><th>g/planta</th></tr></thead><tbody>${rk.map(x=>`<tr><td>${esc(x.g.nome)}</td><td>${x.s.n}</td><td>${fmt(x.s.gp)}</td></tr>`).join("")}</tbody></table></div>`;
- return h;
+ return `<div class="pcol">${h}</div>`;
 }
 function formSeco(){
  return `<div class="modal" id="md"><div class="card"><div class="row"><h2 class="grow">Insumo novo</h2><button class="btn" data-x>Fechar</button></div>
