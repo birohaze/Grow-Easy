@@ -159,10 +159,11 @@ html.v2 .drwp{box-shadow:inset -1px 0 0 #6bc75c40,12px 0 40px #000c;background:l
 html.v2 .drwt{position:relative;padding-left:12px!important;color:#fff}html.v2 .drwt::before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:4px;border-radius:2px;background:#6bc75c}
 html.v2 .drwp button svg{color:#6bc75c99}html.v2 .drwp button[aria-current=true]{background:#6bc75c1f!important;box-shadow:inset 0 0 0 1px #6bc75c55}
 html.v2{--gfade:linear-gradient(180deg,#172815 0%,#131513 42%,#121212 100%)}
-html.v2 .v2cal,html.v2 .v2day,html.v2 body.cfgmode main .card:first-of-type,html.v2 .pcol>.card:nth-child(2),html.v2 .modal .card,html.v2 .mlsh-in,html.v2 .wkg.now{background:var(--gfade)!important}
+html.v2 .v2cal,html.v2 .v2day,html.v2 body.cfgmode main .card:first-of-type,html.v2 .pcol>.card:nth-child(2),html.v2 .modal .card,html.v2 .mlsh-in,html.v2 
 html.v2 nav.tabs{background:linear-gradient(0deg,#172815e8 0%,#141414e6 70%)}
 html.v2 .mini{background:linear-gradient(180deg,#172815e8 0%,#141414e6 60%)}
 html.v2 .v2tile:not(.bad){background:linear-gradient(180deg,#162414 0%,#131313 55%,#121212 100%)}
+html.v2 .wkg{background:linear-gradient(180deg,color-mix(in srgb,var(--ph) 26%,#131313) 0%,#141414 46%,#111 100%)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ph) 22%,transparent),0 10px 28px #0007}html.v2 .wkg.now{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ph) 70%,#fff),0 10px 28px #0007}html.v2 .wkg .wkn{color:color-mix(in srgb,var(--ph) 55%,#fff)}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 #splash{position:fixed;inset:0;z-index:500;background:radial-gradient(900px 600px at 50% 30%,#18301a 0%,#0a0a0a 60%),#0a0a0a;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,transform .45s ease}
@@ -181,9 +182,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797373015"></script>
+<script src="config.js?v=1797373136"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797373015"></script>
+<script src="supa.js?v=1797373136"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -502,6 +503,8 @@ function monthCal(c){
   const mk=d===end?"Colheita":d===addD(c.transplante,7*nv)?"Flip":k===0?"Transpl.":(cbs.some(x=>x.data===d)?"Cobert.":"");
   h+=`<button class="mday ${d<t?"past":""} ${d===t?"today":""} ${d===S.sel?"sel":""} ${dn?"done":""}" data-day="${d}" style="--ph:${ph}" aria-label="${brw(d)}"><span class="mn">${n}</span><span class="mk">${mk}</span><span class="dots">${statusDia(d,t,tem,dn)}${notes[d]?`<span class="dot" style="background:var(--warn)"></span>`:""}${d===t?`<span class="dot d-hoje"></span>`:""}</span></button>`}
  return h+`</div></div>`+legenda()}
+function corCiclo(f,fv){const G=[76,154,67],O=[217,138,43],B=[79,143,208];const mix=(a,b,k)=>a.map((x,i)=>Math.round(x+(b[i]-x)*k));
+ let c;if(f<=fv*0.6)c=G;else if(f<=fv+0.08)c=mix(G,O,Math.min(1,(f-fv*0.6)/(fv*0.4+0.08)));else if(f<0.86)c=O;else c=mix(O,B,Math.min(1,(f-0.86)/0.14*0.55));return `rgb(${c.join(",")})`}
 function secDias(c){const D=datas(c);return Math.max(7,Math.min(28,(D.colheita&&D.secagemFim)?diff(D.colheita,D.secagemFim):14))}
 function strip(c){
  const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+nfl(c); const t=today();
@@ -704,13 +707,15 @@ function vCrono(){
   const ini=addD(c.transplante,7*(abs-1)), fim=addD(ini,6);
   const itens=[...pl.filter(a=>a.abs===abs).map(a=>({data:a.data,html:appHTML(a,c),d:a.d})),...manejos(c).filter(m=>m.abs===abs).map(m=>({data:m.data,html:manHTML(m,c),d:"M"})),...coberturas(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:cobHTML(x,c),d:"C"})),...luzTarefas(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:luzHTML(x,c),d:"L"})),...regasAgua(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:aguaHTML(x,c),d:"W"}))].sort((x,y)=>x.data<y.data?-1:x.data>y.data?1:0);
   const atual = today()>=ini&&today()<=fim;
-  h+=`<section class="wkg ${atual?"now":""}" id="wk${abs}" style="--ph:${col}"><div class="wkt"><span class="wkn">${isV?"Vega":"Floração"} · Semana ${w}</span><span class="mut sm">${br(ini)} – ${br(fim)}${atual?" · esta semana":""}</span></div>`;
+  h+=`<section class="wkg ${atual?"now":""}" id="wk${abs}" style="--ph:${corCiclo((abs-0.5)/tot,nv/tot)}"><div class="wkt"><span class="wkn">${isV?"Vega":"Floração"} · Semana ${w}</span><span class="mut sm">${br(ini)} – ${br(fim)}${atual?" · esta semana":""}</span></div>`;
   itens.forEach((it,i)=>{ if(i>0){const gap=diff(itens[i-1].data,it.data);h+=`<div class="lnk"><span>${gap>0?gap+" dia(s) depois":"mesmo dia"}</span></div>`}
    h+=`<div class="wki"><div class="wkd">${it.d==="W"?"Água":it.d==="L"?"Luz":it.d==="C"?"Cobertura":it.d==="M"?"Manejo":(it.d==="-"?"Semana toda":"Dia "+it.d)} · ${brw(it.data)}</div>${it.html}</div>`});
   const livres=["A","B"].filter(d=>!pl.some(a=>a.abs===abs&&a.d===d));
   if(livres.length) h+=`<div class="row" style="margin-top:10px">${livres.map(d=>`<button class="btn" data-ag="${pre+w+d}" style="min-height:38px">+ Rega dia ${d} (${brw(addD(ini,d==="B"?prm().diaB:0))})</button>`).join("")}</div>`;
   h+=`</section>`;
  }
+ {const D=datas(c);const ini=D.colheita||addD(c.transplante,7*tot);const sd=secDias(c);const fim=D.secagemFim||addD(ini,sd);
+ h+=`<section class="wkg sec" style="--ph:#5a9be0"><div class="wkt"><span class="wkn">Secagem · ${sd} dias</span><span class="mut sm">${br(ini)} – ${br(fim)}</span></div><p class="sm" style="margin:6px 0 0">Plantas penduradas no escuro, 18–20 °C e 55–62% UR. Pronto quando o galho fino estala ao dobrar. Depois, cura em potes.</p></section>`}
  return h+`<p class="mut sm" style="margin:16px 0">Doses vêm de Configurações › Insumos líquidos. Bokashi Active: o fabricante não informa dose; 5 ml/L é estimativa, confira no rótulo.</p>`;
 }
 
