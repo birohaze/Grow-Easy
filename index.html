@@ -69,9 +69,9 @@ nav.tabs{border-top:0!important;box-shadow:0 -10px 28px #000a}.top{border-bottom
 .banner{box-shadow:0 6px 18px #0006}
 .calk{margin-top:6px}
 </style>
-<script src="config.js?v=1797364646"></script>
+<script src="config.js?v=1797365073"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797364646"></script>
+<script src="supa.js?v=1797365073"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -111,13 +111,13 @@ nav.tabs button[aria-current=true]{color:#fff}nav.tabs svg{width:22px;height:22p
 .est{margin-top:12px;padding:10px 12px 12px;border-radius:12px;background:#151515}.est label{margin-top:0}.estr{display:grid;grid-template-columns:1fr 84px;gap:8px}.estb{height:6px;border-radius:3px;background:#0b0b0b;overflow:hidden;margin-top:10px}.estb i{display:block;height:100%;border-radius:3px}.estal{background:linear-gradient(180deg,#3a2f12,#2a220e)!important}
 .medb{padding:0 10px;margin-right:6px}.mlf{position:fixed;inset:0;z-index:60;background:#777;overflow:hidden;color:#fff}.mlf video{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) saturate(.6);transform:scaleX(-1)}.mlveil{position:absolute;inset:0;background:#0003}
 .mlb{position:absolute;top:calc(16px + env(safe-area-inset-top));width:56px;height:56px;border-radius:50%;border:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}.mlb svg{width:26px;height:26px}.mlbadge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#e74c3c;color:#fff;font:700 13px/22px Barlow,sans-serif;font-style:normal}
-.mlbox{position:absolute;left:10%;right:10%;top:50%;transform:translateY(-50%);aspect-ratio:1/1;max-height:62vh;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:1;touch-action:pan-y}
+.mlbox{position:absolute;left:50%;top:calc(33vh + 20px);transform:translate(-50%,-50%);width:min(80vw,52vh);aspect-ratio:1/1;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:1;touch-action:pan-y}
 .mlring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.mlring circle{fill:none;stroke-width:3}.mlring .trk{stroke:#ffffff30}.mlring .arc{stroke:#6bc75c;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .4s,stroke .4s}
 .mlpill{display:inline-flex;align-items:center;gap:6px;background:#0009;color:#6bc75c;font:700 13px Barlow,sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:6px}
-#mlnum{font:700 72px/1 "Barlow Semi Condensed",sans-serif}.mlf.lock #mlnum{color:#6bc75c}.mllab{font:500 24px Barlow,sans-serif;letter-spacing:1.5px;margin-top:8px}.mlun{font-size:14px;opacity:.9;letter-spacing:.5px;text-align:center}
+#mlnum{font:700 60px/1 "Barlow Semi Condensed",sans-serif;white-space:nowrap}.mlf.lock #mlnum{color:#fff;text-shadow:0 0 18px #6bc75c,0 2px 6px #000}.mllab{font:500 24px Barlow,sans-serif;letter-spacing:1.5px;margin-top:8px}.mlun{font-size:14px;opacity:.9;letter-spacing:.5px;text-align:center}
 .mldots{display:flex;gap:10px;margin-top:12px}.mldots button{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff70;padding:0;cursor:pointer}.mldots button.on{background:#fff}
 .mlst{min-height:20px;margin-top:10px;font-size:13px;text-align:center;padding:0 8px;max-width:78%;text-shadow:0 1px 4px #000}
-.mlb:disabled{opacity:.45}.mlholdw{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}.mlhold{width:96px;height:96px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 35%,#5fb553,#2f6e28);color:#fff;box-shadow:0 6px 20px #0008,inset 0 0 0 4px #ffffff30;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s}.mlhold svg{width:36px;height:36px;pointer-events:none}.mlhold.on{transform:scale(.92);background:radial-gradient(circle at 50% 35%,#fff,#cfe9c9);color:#2f6e28;box-shadow:0 0 0 8px #6bc75c55,0 6px 20px #0008}#mlholdt{font-size:13px;font-weight:600;text-shadow:0 1px 4px #000}
+.mlb:disabled{opacity:.45}.mlholdw{position:absolute;left:0;right:0;bottom:0;height:33vh;padding:12px 12px calc(12px + env(safe-area-inset-bottom));z-index:2;display:flex}.mlhold{flex:1;border:0;border-radius:24px;background:linear-gradient(180deg,#4fa646,#2f6e28);color:#fff;box-shadow:0 -4px 24px #0006,inset 0 0 0 2px #ffffff25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s,background .15s;font:600 17px Barlow,sans-serif}.mlhold svg{width:44px;height:44px;pointer-events:none}.mlhold span{pointer-events:none}.mlhold.on{transform:scale(.98);background:linear-gradient(180deg,#fff,#d8efd3);color:#2f6e28;box-shadow:0 0 0 4px #6bc75c88,0 -4px 24px #0006}
 .mlsheet{position:absolute;inset:0;z-index:3;background:#0007;display:flex;align-items:flex-end}.mlsheet[hidden]{display:none}.mlsh-in{width:100%;background:#161616;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 .calt{display:block;margin:6px auto -6px;width:44px;height:26px;border:0;border-radius:13px;background:#232323;color:#aaa;cursor:pointer;padding:0}.calt svg{width:18px;height:18px;vertical-align:middle}
 .mcal{margin-top:10px}.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mhd b{font:700 17px "Barlow Semi Condensed",sans-serif}.mnav{width:38px;height:34px;border:0;border-radius:10px;background:#232323;color:#ddd;font-size:22px;line-height:1;cursor:pointer}
@@ -432,7 +432,7 @@ function formMedidor(){const c=ciclo();const L=c?luz(c,S.sel||today()):null;ML.p
   <span class="mlpill"><svg viewBox="-256 -256 512 512" width="14" height="14"><g transform="translate(0,70)" fill="currentColor"><path d="M0 0C46-66 32-152 0-190C-32-152-46-66 0 0Z"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" transform="rotate(-35)"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" transform="rotate(35)"/></g></svg>Luz PAR</span><b id="mlnum">–</b><span id="mllab" class="mllab">PPFD</span><span id="mlun" class="mlun">µmol/m²/s</span>
   <div class="mldots">${[0,1,2].map(k=>`<button data-mlpg="${k}" class="${k===ML.pg?"on":""}" aria-label="Página ${k+1}"></button>`).join("")}</div>
   <div id="mlst" class="mlst">Abrindo a câmera…</div></div>
- <div class="mlholdw"><button class="mlhold" id="mlhold" aria-label="Segure para travar a leitura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button><span id="mlholdt">Segure para travar</span></div>
+ <div class="mlholdw"><button class="mlhold" id="mlhold" aria-label="Segure para travar a leitura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="mlholdt">Segure para travar</span></button></div>
  <div class="mlsheet" id="mlsh" hidden><div class="mlsh-in"><div id="mlshc"></div><button class="btn" id="mlshx" style="width:100%;margin-top:12px">Fechar</button></div></div>
  </div>`}
 const ML_CAL=()=>{const P=calPts();return `<h3 style="margin:0 0 6px">Calibração ${P.length?`· ${P.length} ponto(s)`:"(necessária)"}</h3><p class="mut sm" style="margin:0 0 10px">Em cada ponto, meça com o Photone (ou outro medidor), espere aqui ficar <b>estável</b> e digite o PPFD real. Com <b>2 ou 3 pontos</b> em alturas diferentes (luz forte, média e fraca) o app corrige a curva da câmera e fica mais preciso.</p>
@@ -467,10 +467,10 @@ function mostraLuz(force){if(ML.lock&&!force)return;const k=kLuz(),c=ciclo(),L=c
  const num=$("#mlnum"),lab=$("#mllab"),un=$("#mlun");
  if(ML.hist.length<3){st.textContent="Medindo…";return}
  if(!k){num.textContent=fmt(ML.E,ML.E<10?2:1);lab.textContent="Leitura relativa";un.textContent="sem calibração";st.textContent="Toque na engrenagem para calibrar";$("#mlsave").disabled=true;return}
- const f1=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});const M=modeloLuz();const ppfd=Math.round(M(ML.E)*10)/10,h=L?L.h:18,dl=dli(ppfd,h);ML.ult={ppfd,dl,h};$("#mlsave").disabled=false;
+ const f1=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}),f2=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});const M=modeloLuz();const ppfd=Math.round(M(ML.E)*100)/100,h=L?L.h:18,dl=dli(ppfd,h);ML.ult={ppfd,dl,h};$("#mlsave").disabled=false;
  const pg=ML.pg||0;
- if(pg===0){num.textContent=f1(ppfd);lab.textContent="PPFD";un.textContent="µmol/m²/s"}
- else if(pg===1){num.textContent=f1(dl);lab.textContent="DLI";un.textContent=`mol/m²/dia · ${h} h de luz`}
+ if(pg===0){num.textContent=f2(ppfd);lab.textContent="PPFD";un.textContent="µmol/m²/s"}
+ else if(pg===1){num.textContent=f2(dl);lab.textContent="DLI";un.textContent=`mol/m²/dia · ${h} h de luz`}
  else{num.textContent=L?f1(ppfd/L.max*100)+"%":"–";lab.textContent="Do alvo";un.textContent=L?`alvo desta semana: PPFD ${L.max}`:"sem ciclo ativo"}
  const arc=$("#mlarc");if(arc&&L){const r=ppfd/L.max;arc.setAttribute("stroke-dasharray",`${Math.min(100,r/1.5*100)} 100`);arc.style.stroke=r<0.85?"#e0b25a":r>1.1?"#ff6b5e":"#6bc75c"}
  if(ML.lock){st.innerHTML="<b>Leitura travada</b>";return}
@@ -914,7 +914,7 @@ document.addEventListener("click",ev=>{
  if(t.dataset.mlpg!==undefined){ML.pg=+t.dataset.mlpg;document.querySelectorAll("[data-mlpg]").forEach(x=>x.classList.toggle("on",x===t));mostraLuz();return}
  if(t.id==="mlcalb"){const v=num($("#mlref").value);if(!(v>0))return toast("Digite o PPFD real");if(!ML.E||ML.hist.length<10)return toast("Espere a leitura estabilizar");if(ML.cv>0.05)return toast("Leitura ainda variando: não mexa no celular");const P=calPts();P.push({E:ML.E,ppfd:v,em:new Date().toISOString()});setCal(P);toast(P.length>1?"Ponto adicionado":"Calibrado");$("#mlsh").hidden=true;$(".mlbadge")?.remove();mostraLuz();return}
  if(t.id==="mlsave"){const c=ciclo();const L=c?luz(c,S.sel||today()):null;const u=ML.ult;if(!u)return;
-  const e={id:uid(),ciclo:c?c.id:"",data:today(),tipo:"Observação",sintoma:"—",vaso:"",fotos:[],texto:`Leitura de luz: PPFD ${u.ppfd.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})} µmol/m²/s · DLI ${u.dl.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})} mol/m²/dia (${u.h} h)${L?` · alvo PPFD ${L.max}`:""}`,at:new Date().toISOString()};
+  const e={id:uid(),ciclo:c?c.id:"",data:today(),tipo:"Observação",sintoma:"—",vaso:"",fotos:[],texto:`Leitura de luz: PPFD ${u.ppfd.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})} µmol/m²/s · DLI ${u.dl.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})} mol/m²/dia (${u.h} h)${L?` · alvo PPFD ${L.max}`:""}`,at:new Date().toISOString()};
   salvar("diario",e.id,e).then(ok=>{if(ok)toast("Leitura salva no diário")});return}
  if(t.dataset.lb){const d=document.createElement("div");d.className="lb";d.innerHTML=`<img alt="Foto ampliada" src="${blobSrc(t.dataset.lb)}" data-fid="${esc(t.dataset.lb)}">`;d.onclick=()=>d.remove();document.body.appendChild(d);return}
  if(t.dataset.del){const id=t.dataset.del;confirmar("Excluir esta anotação e as fotos dela?",async()=>{
