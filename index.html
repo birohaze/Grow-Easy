@@ -167,11 +167,11 @@ html.v2 .wkg{background:linear-gradient(180deg,color-mix(in srgb,var(--ph) 30%,#
 html.v2 .v2cal,html.v2 .v2day{background:linear-gradient(180deg,#13200f 0%,#121812 35%,#111311 65%,#0f0f0f 100%)!important}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
-#splash{position:fixed;inset:0;z-index:500;background:radial-gradient(900px 600px at 50% 30%,#18301a 0%,#0a0a0a 60%),#0a0a0a;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,transform .45s ease}
+#splash{position:fixed;inset:0;z-index:500;background:#0a0a0a;transition:opacity .45s ease,transform .45s ease}#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 50% 45%,#16291500 0%,#16291500 100%);background:radial-gradient(600px 500px at 50% 50%,#132412 0%,#0a0a0a 70%);opacity:0;animation:spfadebg 1.2s .3s ease forwards}@keyframes spfadebg{to{opacity:1}}
 #splash.out{opacity:0;transform:scale(1.03);pointer-events:none}html,body{background:#0a0a0a}
-.spglow{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#6bc75c33,transparent 70%);animation:sppulse 2.2s ease-in-out infinite}
-.spin{position:relative;display:flex;flex-direction:column;align-items:center}
-.splogo{width:150px;height:150px;margin-bottom:-10px}
+.spglow{position:absolute;left:50%;top:50%;margin:-140px 0 0 -140px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#6bc75c33,transparent 70%);animation:sppulse 2.2s ease-in-out infinite}
+.spin{position:absolute;left:0;right:0;top:50%;display:flex;flex-direction:column;align-items:center;transform:translateY(-64px)}
+.splogo{width:128px;height:128px}
 .splogo .lf{transform-box:fill-box;transform-origin:50% 100%;animation:spgrow 1.2s cubic-bezier(.2,.9,.3,1.2) both}
 .splogo .l0{animation-delay:.05s}.splogo .l1{animation-delay:.2s}.splogo .l2{animation-delay:.35s}
 .spname{margin-top:14px;font:800 30px/0.9 "Sora","Barlow Semi Condensed",sans-serif;letter-spacing:1px;text-align:center;color:#fff;animation:spfade .8s .45s both}
@@ -183,9 +183,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797374367"></script>
+<script src="config.js?v=1797374480"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797374367"></script>
+<script src="supa.js?v=1797374480"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
