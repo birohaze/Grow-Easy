@@ -11,7 +11,8 @@ const css = `#gl{position:fixed;inset:0;z-index:200;background:#0a0a0a;display:f
 #gl label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px;color:#ddd}#gl input{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:0;background:#1c1c1c;color:#fff;padding:0 14px;font-size:16px}
 #gl button{width:100%;min-height:48px;border-radius:12px;border:0;font-weight:600;font-size:16px;margin-top:14px;cursor:pointer}
 #gl .pri{background:#4c9a43;color:#fff}#gl .sec{background:#222;color:#fff}#gl .lk{background:none;color:#9a9a9a;min-height:36px;font-size:14px;margin-top:6px}
-#gl .msg{min-height:20px;margin-top:12px;font-size:14px;color:#e0b25a}`;
+#gl .msg{min-height:20px;margin-top:12px;font-size:14px;color:#e0b25a}
+#gl.lock{background:rgba(10,10,10,.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#gl.lock h1,#gl.lock p,#gl.lock .lk{text-shadow:0 1px 8px #000,0 0 2px #000}#gl.lock .lk{color:#fff}#gl.lock .pri{box-shadow:0 8px 24px #000a}`;
 function telaLogin(){
  if(!document.body){document.addEventListener("DOMContentLoaded",telaLogin,{once:true});return}
  if(document.getElementById("gl"))return;
