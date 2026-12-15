@@ -57,7 +57,7 @@ async function carregar(){
  let de=0;const passo=1000;
  for(;;){const {data,error}=await sb.from("docs").select("col,id,data").range(de,de+passo-1);if(error)throw error;
   data.forEach(r=>{(cache[r.col]=cache[r.col]||{})[r.id]=r.data});if(data.length<passo)break;de+=passo}
- carregado=true;Object.keys(ouvintes).forEach(emitir);
+ carregado=true;Object.keys(ouvintes).forEach(emitir);setTimeout(()=>{if(!document.getElementById("gl"))sugerirBio()},4200);
  sb.channel("docs-"+uid).on("postgres_changes",{event:"*",schema:"public",table:"docs",filter:"user_id=eq."+uid},p=>{
   const r=p.eventType==="DELETE"?p.old:p.new;if(!r||!r.col)return;
   if(p.eventType==="DELETE"){if(cache[r.col])delete cache[r.col][r.id]}else (cache[r.col]=cache[r.col]||{})[r.id]=r.data;emitir(r.col)}).subscribe();
@@ -131,6 +131,21 @@ window.growAcao=async a=>{
 };
 function alerta(t){const d=document.createElement("div");d.className="toast";d.textContent=t;d.style.cssText="position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:20px;z-index:300;font-weight:600";document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 
+
+// ---------- Sugestão de ativar a digital ----------
+async function sugerirBio(){try{
+ if(!uid||bioId()||document.getElementById("gbs"))return;
+ const k="grow_bio_sug_"+uid;const v=localStorage.getItem(k);if(v==="nunca")return;if(v&&Date.now()<+v)return;
+ if(!window.PublicKeyCredential||!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(()=>false)))return;
+ const st=document.createElement("style");st.textContent=`#gbs{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:150;background:linear-gradient(180deg,#14200f,#121212 70%);border-radius:20px;padding:16px;box-shadow:inset 0 0 0 1px #6bc75c44,0 16px 40px #000d;color:#fff;font-family:Inter,system-ui,sans-serif;animation:gbsIn .3s ease}@keyframes gbsIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}#gbs .t{display:flex;gap:12px;align-items:center}#gbs svg{flex:none;width:34px;height:34px;color:#6bc75c}#gbs b{display:block;font-size:16px}#gbs p{margin:2px 0 0;font-size:13px;color:#bbb}#gbs .bt{display:flex;gap:8px;margin-top:12px}#gbs button{flex:1;min-height:42px;border:0;border-radius:12px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}#gbs .a{background:linear-gradient(180deg,#5fb553,#3d8a35);color:#fff}#gbs .n{background:#262626;color:#ddd}#gbs .x{display:block;margin:10px auto 0;background:none;color:#888;font-size:12px;min-height:auto;flex:none}`;document.head.appendChild(st);
+ const d=document.createElement("div");d.id="gbs";d.setAttribute("role","dialog");d.setAttribute("aria-label","Proteger o app com digital");
+ d.innerHTML=`<div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3M8.5 7.5a5 5 0 0 1 8.5 3.5c0 3-.5 5.5-1.5 8M7 11a5 5 0 0 1 .3-1.7M7 14c0 2-.4 3.8-1 5.3M12 17c0 1.5-.3 3-.8 4.3M15 14.5c0 2.2-.4 4.3-1 6M3.5 9A9 9 0 0 1 20 6.5M21 11c0 1.5-.1 3-.4 4.4"/></svg><div><b>Proteger com a digital?</b><p>O app pede a sua digital ao abrir, para ninguém ver seu cultivo.</p></div></div><div class="bt"><button class="n" id="gbs_n">Agora não</button><button class="a" id="gbs_a">Ativar</button></div><button class="x" id="gbs_x">Não perguntar mais</button>`;
+ document.body.appendChild(d);
+ const fecha=()=>{d.style.transition="opacity .2s";d.style.opacity="0";setTimeout(()=>d.remove(),200)};
+ d.querySelector("#gbs_a").onclick=async()=>{fecha();await bioAtivar()};
+ d.querySelector("#gbs_n").onclick=()=>{localStorage.setItem(k,String(Date.now()+3*86400000));fecha()};
+ d.querySelector("#gbs_x").onclick=()=>{localStorage.setItem(k,"nunca");fecha()};
+}catch(e){}}
 // ---------- Ponte que o app usa ----------
 window.claude={use:async k=>{await authOk;if(k==="db"){await carregar();return db}if(k==="assets")return assets;return null}};
 })();
