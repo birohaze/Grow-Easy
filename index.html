@@ -190,9 +190,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797375374"></script>
+<script src="config.js?v=1797375447"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797375374"></script>
+<script src="supa.js?v=1797375447"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -635,7 +635,7 @@ function tarefasDoDia(c,d){const L=[];plano(c).filter(a=>a.data===d&&a.p.length)
 function atrasadas(c){const t=today();const A=[];const add=(k,d)=>{if(d<t&&!feito(k))A.push({k,d})};
  plano(c).filter(a=>a.p.length).forEach(a=>add(a.key,a.data));manejos(c).forEach(x=>add(x.key,x.data));coberturas(c).forEach(x=>add(x.key,x.data));luzTarefas(c).forEach(x=>add(x.key,x.data));regasAgua(c).forEach(x=>add(x.key,x.data));return A.sort((a,b)=>a.d<b.d?-1:1)}
 function vHoje2(){
- const c=ciclo();const t=today();const sel=t;
+ const c=ciclo();const dica=`<p class="mut sm" style="margin-top:12px">${manual()?`Rega manual: ${fmt(litrosV(c),1)} L por planta a cada ${prm().intervaloRega} dia(s).`:`Aplique ${fmt(litrosV(c),1)} L por vaso, com o solo na umidade normal do Blumat. Nada desses produtos passa pelo Blumat.`}</p>`;const t=today();const sel=t;
  const nv=Math.max(1,Math.min(8,c.semanasVega||3)),nf=nfl(c),tot=nv+nf,totD=tot*7;
  const dia=diff(c.transplante,t)+1;const sem=Math.floor((dia-1)/7)+1;
  const faseK=dia<1?"pre":(sem<=nv?"veg":(sem<=tot?"flo":"wat"));
@@ -674,9 +674,9 @@ function vHoje2(){
 
  <div class="card v2day"><div class="v2dh"><h2>${sel===t?"Hoje":brw(sel).split(" ")[0]}</h2><span>${brw(sel)}</span></div>
  ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length||luzDia.length||cobDia.length||manDia.length?"":`<div class="v2vazio">${manual()?"Sem rega neste dia.":"Sem rega com insumos neste dia"}</div>`)}
- ${!doDia.some(a=>a.p.length)&&prox?`<h3 style="margin-top:16px">Próxima rega · ${brw(prox.data)}</h3>${appHTML(prox,c,false,true)}`:""}
- <p class="mut sm" style="margin-top:12px">${manual()?`Rega manual: ${fmt(litrosV(c),1)} L por planta a cada ${prm().intervaloRega} dia(s).`:`Aplique ${fmt(litrosV(c),1)} L por vaso, com o solo na umidade normal do Blumat. Nada desses produtos passa pelo Blumat.`}</p>
+ ${doDia.some(a=>a.p.length)||manual()?dica:""}
  ${notas.length?`<p class="sm" style="margin:8px 0 0"><b>${notas.length} anotação(ões) neste dia</b> · <button class="btn" data-go="diario" style="min-height:36px;padding:0 12px">Ver no diário</button></p>`:""}</div>
+ ${!doDia.some(a=>a.p.length)&&prox?`<div class="card v2day"><div class="v2dh"><h2>Próxima rega</h2><span>${brw(prox.data)}</span></div>${appHTML(prox,c,false,true)}${manual()?"":dica}</div>`:""}
  `}
 const fabNova=()=>`<button class="v2fab" data-nova="Observação" aria-label="Nova anotação com foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`;
 function vHoje(){
