@@ -128,9 +128,9 @@ html.v2 .app,html.v2 .est,html.v2 .mday,html.v2 .day{border-radius:16px}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 </style>
-<script src="config.js?v=1797369995"></script>
+<script src="config.js?v=1797370278"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797369995"></script>
+<script src="supa.js?v=1797370278"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -427,7 +427,7 @@ function appHTML(a,c,showDate=true){
 
 const OK_SVG='<svg class="stk ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', NO_SVG='<svg class="stk no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
 const statusDia=(d,t,tem,dn)=>!tem?"":(dn?OK_SVG:(d<t?NO_SVG:`<span class="dot d-rega"></span>`));
-const legenda=()=>`<div class="calk"><span><i style="background:var(--veg)"></i>Vega</span><span><i style="background:var(--flo)"></i>Floração</span><span><i style="background:var(--wat)"></i>Só água</span><span><b class="lg" style="background:#7b4fc9"></b>Tarefa</span><span><b style="color:#5fbf55">✓</b> Feito</span><span><b style="color:#e05a4f">✕</b> Atrasado</span><span><b class="lg" style="background:var(--warn)"></b>Anotação</span><span><b class="lg" style="background:#fff"></b>Hoje</span></div>`;
+const legenda=()=>`<div class="calk"><span><i style="background:var(--veg)"></i>Vega</span><span><i style="background:var(--flo)"></i>Floração</span><span><i style="background:var(--wat)"></i>Secagem</span><span><b class="lg" style="background:#7b4fc9"></b>Tarefa</span><span><b style="color:#5fbf55">✓</b> Feito</span><span><b style="color:#e05a4f">✕</b> Atrasado</span><span><b class="lg" style="background:var(--warn)"></b>Anotação</span><span><b class="lg" style="background:#fff"></b>Hoje</span></div>`;
 const MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 try{S.calOpen=localStorage.getItem("grow_cal")==="1"}catch(e){}
 function calArea(c){const seta=`<button class="calt" data-caltog aria-label="${S.calOpen?"Recolher calendário":"Expandir calendário"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${S.calOpen?"M6 15l6-6 6 6":"M6 9l6 6 6-6"}"/></svg></button>`;
@@ -440,22 +440,23 @@ function monthCal(c){
  const notes={}; S.diario.filter(e=>e.ciclo===c.id).forEach(e=>notes[e.data]=1);
  let h=`<div class="mcal"><div class="mhd"><button class="mnav" data-calmes="-1" aria-label="Mês anterior">‹</button><b>${MESES[M-1]} ${Y}</b><button class="mnav" data-calmes="1" aria-label="Próximo mês">›</button></div><div class="mgr">${["D","S","T","Q","Q","S","S"].map(x=>`<span class="mwd">${x}</span>`).join("")}`;
  for(let i=0;i<off;i++) h+=`<span></span>`;
- for(let n=1;n<=nDias;n++){const d=addD(first,n-1); const k=diff(c.transplante,d); const w=Math.floor(k/7)+1; const dentro=k>=0&&d<=end;
-  const ph=!dentro?"transparent":d===end?"#fff":(w<=nv?"var(--veg)":(w>tot-2?"var(--wat)":"var(--flo)"));
+ for(let n=1;n<=nDias;n++){const d=addD(first,n-1); const k=diff(c.transplante,d); const w=Math.floor(k/7)+1; const end2=addD(end,secDias(c)); const dentro=k>=0&&d<=end2;
+  const ph=!dentro?"transparent":d===end?"#fff":(d>end?"var(--wat)":(w<=nv?"var(--veg)":"var(--flo)"));
   const mans=[...mn,...cbs,...lts,...ags].filter(x=>x.data===d); const aps=by[d]||[];
   const tem=aps.length||mans.length; const dn=tem&&aps.every(a=>feito(a.key))&&mans.every(m=>feito(m.key));
   const mk=d===end?"Colheita":d===addD(c.transplante,7*nv)?"Flip":k===0?"Transpl.":(cbs.some(x=>x.data===d)?"Cobert.":"");
   h+=`<button class="mday ${d<t?"past":""} ${d===t?"today":""} ${d===S.sel?"sel":""} ${dn?"done":""}" data-day="${d}" style="--ph:${ph}" aria-label="${brw(d)}"><span class="mn">${n}</span><span class="mk">${mk}</span><span class="dots">${statusDia(d,t,tem,dn)}${notes[d]?`<span class="dot" style="background:var(--warn)"></span>`:""}${d===t?`<span class="dot d-hoje"></span>`:""}</span></button>`}
  return h+`</div></div>`+legenda()}
+function secDias(c){const D=datas(c);return Math.max(7,Math.min(28,(D.colheita&&D.secagemFim)?diff(D.colheita,D.secagemFim):14))}
 function strip(c){
  const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+nfl(c); const t=today();
- const start = t<c.transplante?t:c.transplante; const end=addD(c.transplante,7*tot);
- const pl=plano(c); const mn=manejos(c); const cbs=coberturas(c); const lts=luzTarefas(c); const ags=regasAgua(c); const by={}; pl.forEach(a=>{(by[a.data]=by[a.data]||[]).push(a)});
+ const start = t<c.transplante?t:c.transplante; const end=addD(c.transplante,7*tot); const end2=addD(end,secDias(c));
+ const pl=plano(c); const mn=manejos(c); const cbs=coberturas(c); const lts=luzTarefas(c); const ags=regasAgua(c); const by={}; pl.forEach(a=>{if(a.p.length)(by[a.data]=by[a.data]||[]).push(a)});
  const notes={}; S.diario.filter(e=>e.ciclo===c.id).forEach(e=>notes[e.data]=1);
  let h=`<div class="cal" id="cal">`;
- for(let d=start; d<=end; d=addD(d,1)){
+ for(let d=start; d<=end2; d=addD(d,1)){
   const k=diff(c.transplante,d); const w=Math.floor(k/7)+1;
-  const ph = k<0?"transparent":d===end?"#fff":(w<=nv?"var(--veg)":(w>tot-2?"var(--wat)":"var(--flo)"));
+  const ph = k<0?"transparent":d===end?"#fff":(d>end?"var(--wat)":(w<=nv?"var(--veg)":"var(--flo)"));
   const aps=(by[d]||[]).filter(a=>a.p.length); const ev=d===end?"Colheita":(cbs.some(x=>x.data===d)?"Cobert.":"");
   const mk = d===addD(c.transplante,7*nv)?"Flip":(k===0?"Transpl.":ev);
   const mans=[...mn.filter(m=>m.data===d),...cbs.filter(x=>x.data===d),...lts.filter(x=>x.data===d),...ags.filter(x=>x.data===d)]; const dn = (aps.length||mans.length)&&aps.every(a=>feito(a.key))&&mans.every(m=>feito(m.key));
@@ -566,8 +567,8 @@ function vHoje2(){
  const c=ciclo();const t=today();if(!S.sel)S.sel=t;const sel=S.sel;
  const nv=Math.max(1,Math.min(8,c.semanasVega||3)),nf=nfl(c),tot=nv+nf,totD=tot*7;
  const dia=diff(c.transplante,t)+1;const sem=Math.floor((dia-1)/7)+1;
- const faseK=dia<1?"pre":(sem<=nv?"veg":(sem<=nv+nf-2?"flo":(sem<=tot?"wat":"fim")));
- const faseTxt={pre:"Antes do transplante",veg:`Vega · semana ${sem}`,flo:`Floração · semana ${sem-nv}`,wat:`Floração · semana ${sem-nv} · só água`,fim:"Ciclo encerrado"}[faseK];
+ const faseK=dia<1?"pre":(sem<=nv?"veg":(sem<=tot?"flo":"wat"));
+ const faseTxt={pre:"Antes do transplante",veg:`Vega · semana ${sem}`,flo:`Floração · semana ${sem-nv}`,wat:"Secagem"}[faseK];
  const pctT=Math.max(0,Math.min(1,(dia-1)/totD));
  const flip=addD(c.transplante,7*nv),colh=addD(c.transplante,7*tot);const dF=diff(t,flip),dC=diff(t,colh);
  const hr=new Date().getHours();const saud=hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
@@ -581,7 +582,7 @@ function vHoje2(){
  const nd=q=>q===0?"hoje":`em ${q} ${q===1?"dia":"dias"}`;const lemb=[];if(dF>=0&&dF<=7)lemb.push(`Flip ${nd(dF)}`);
  coberturas(c).forEach(x=>{const q=diff(t,x.data);if(!feito(x.key)&&q>=0&&q<=prm().avisoAntes)lemb.push(`${x.nome.charAt(0).toUpperCase()+x.nome.slice(1)} ${nd(q)}`)});
  const manProx=manejos(c).find(m=>m.data>=t&&!feito(m.key));if(manProx&&diff(t,manProx.data)<=prm().avisoAntes)lemb.push(`${manProx.nome} ${nd(diff(t,manProx.data))}`);
- const doDia=plano(c).filter(a=>a.data===sel),manDia=manejos(c).filter(m=>m.data===sel),cobDia=coberturas(c).filter(x=>x.data===sel),luzDia=luzTarefas(c).filter(x=>x.data===sel),aguaDia=regasAgua(c).filter(x=>x.data===sel);
+ const doDia=plano(c).filter(a=>a.data===sel&&a.p.length),manDia=manejos(c).filter(m=>m.data===sel),cobDia=coberturas(c).filter(x=>x.data===sel),luzDia=luzTarefas(c).filter(x=>x.data===sel),aguaDia=regasAgua(c).filter(x=>x.data===sel);
  const prox=plano(c).find(a=>a.p.length&&a.data>sel&&!feito(a.key));const notas=S.diario.filter(e=>e.ciclo===c.id&&e.data===sel);
  const D=datas(c);const sec=D.colheita&&D.colheita<=t&&!D.secagemFim;
  return `<section class="v2hero ph-${faseK}">
@@ -644,7 +645,7 @@ function vCrono(){
  const c=ciclo(); if(!c) return vHoje();
  const pl=plano(c); const nv=Math.max(1,Math.min(8,c.semanasVega||3)); const tot=nv+nfl(c); if(!S.sel)S.sel=today(); let h=`<div class="card">${calArea(c)}</div><div class="card"><p class="mut sm" style="margin:0">Cada bloco é uma semana, com as regas do dia A e do dia B. Toque em <b>Editar</b> numa rega para escolher os produtos, ou use <b>+ Rega dia A/B</b> num dia livre. As mudanças valem para todos os ciclos.</p></div>`;
  for(let abs=1;abs<=tot;abs++){const isV=abs<=nv;const pre=isV?"V":"F";const w=isV?abs:abs-nv;
-  const col=isV?"var(--veg)":(abs>tot-2?"var(--wat)":"var(--flo)");
+  const col=isV?"var(--veg)":"var(--flo)";
   const ini=addD(c.transplante,7*(abs-1)), fim=addD(ini,6);
   const itens=[...pl.filter(a=>a.abs===abs).map(a=>({data:a.data,html:appHTML(a,c),d:a.d})),...manejos(c).filter(m=>m.abs===abs).map(m=>({data:m.data,html:manHTML(m,c),d:"M"})),...coberturas(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:cobHTML(x,c),d:"C"})),...luzTarefas(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:luzHTML(x,c),d:"L"})),...regasAgua(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:aguaHTML(x,c),d:"W"}))].sort((x,y)=>x.data<y.data?-1:x.data>y.data?1:0);
   const atual = today()>=ini&&today()<=fim;
