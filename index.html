@@ -100,7 +100,7 @@ html.v2 .v2ring b{font:700 17px "Sora",sans-serif;letter-spacing:-.5px}
 html.v2 .v2ring span{font-size:10px;color:#ffffffa0;text-transform:uppercase;letter-spacing:.6px}
 html.v2 .v2tl{position:relative;display:flex;gap:3px;height:8px;margin-top:16px}
 html.v2 .v2tl .s{position:relative;border-radius:4px;height:100%;overflow:hidden}html.v2 .v2tl .s b{position:absolute;inset:0 auto 0 0;border-radius:4px}html.v2 .v2tl .veg b{background:#6bc75c}html.v2 .v2tl .flo b{background:#f0a03a}
-html.v2 .v2tl .veg{background:#4c9a4340}html.v2 .v2tl .flo{background:#d98a2b40}
+html.v2 .v2tl .veg{background:#4c9a4340}html.v2 .v2tl .flo{background:#d98a2b40}html.v2 .v2tl .sec{background:#4f8fd040}html.v2 .v2tl .sec b{background:#6aa8e8}
 html.v2 .v2tl .mk{position:absolute;top:-5px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 0 3px #0008}
 html.v2 .v2tll{position:relative;display:flex;justify-content:space-between;font-size:11px;color:#ffffff80;margin-top:6px}
 html.v2 .v2cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
@@ -128,9 +128,9 @@ html.v2 .app,html.v2 .est,html.v2 .mday,html.v2 .day{border-radius:16px}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 </style>
-<script src="config.js?v=1797369747"></script>
+<script src="config.js?v=1797369995"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797369747"></script>
+<script src="supa.js?v=1797369995"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -574,6 +574,7 @@ function vHoje2(){
  const hj=tarefasDoDia(c,t),hjOk=hj.filter(k=>feito(k)).length;const atr=atrasadas(c);
  const keys=[...plano(c).filter(a=>a.p.length).map(a=>a.key),...manejos(c).map(x=>x.key),...coberturas(c).map(x=>x.key),...luzTarefas(c).map(x=>x.key),...regasAgua(c).map(x=>x.key)];
  const okAll=keys.filter(k=>feito(k)).length,pctA=keys.length?Math.round(okAll/keys.length*100):0;
+ const Dd=datas(c);const secD=Math.max(7,Math.min(28,(Dd.colheita&&Dd.secagemFim)?diff(Dd.colheita,Dd.secagemFim):14));
  const cont=(n,lbl,d,cls)=>`<div class="v2c ${cls||""}"><span class="v2cl">${lbl}</span><b>${n}</b><span class="v2cd">${d}</span></div>`;
  const dd=x=>x>0?`em ${x} ${x===1?"dia":"dias"}`:x===0?"hoje":`há ${-x} ${x===-1?"dia":"dias"}`;
  const L=luz(c,sel);
@@ -587,8 +588,8 @@ function vHoje2(){
   <div class="v2top"><span class="v2hi">${saud}</span><span class="v2chip">${esc(c.nome||"Ciclo atual")}</span></div>
   <div class="v2main"><div><div class="v2dia">${dia>0?`Dia ${dia}`:`Faltam ${1-dia}`}</div><div class="v2fase">${faseTxt}</div></div>
    <div class="v2ring" style="--p:${pctA}" aria-label="${okAll} de ${keys.length} tarefas feitas"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="t"/><circle cx="18" cy="18" r="15.5" class="a" pathLength="100" stroke-dasharray="${pctA} 100"/></svg><div><b>${okAll}/${keys.length}</b><span>tarefas</span></div></div></div>
-  <div class="v2tl" role="progressbar" aria-label="Progresso do ciclo até a colheita" aria-valuenow="${Math.round(pctT*100)}" aria-valuemin="0" aria-valuemax="100"><i class="s veg" style="flex:${nv}"><b style="width:${Math.min(1,Math.max(0,(dia-1)/(nv*7)))*100}%"></b></i><i class="s flo" style="flex:${nf}"><b style="width:${Math.min(1,Math.max(0,(dia-1-nv*7)/(nf*7)))*100}%"></b></i></div>
-  <div class="v2tll"><span>Vega</span><span style="position:absolute;left:${nv/tot*100}%">Flora</span><span>Colheita</span></div>
+  <div class="v2tl" role="progressbar" aria-label="Progresso do ciclo até a colheita" aria-valuenow="${Math.round(pctT*100)}" aria-valuemin="0" aria-valuemax="100"><i class="s veg" style="flex:${nv}"><b style="width:${Math.min(1,Math.max(0,(dia-1)/(nv*7)))*100}%"></b></i><i class="s flo" style="flex:${nf}"><b style="width:${Math.min(1,Math.max(0,(dia-1-nv*7)/(nf*7)))*100}%"></b></i><i class="s sec" style="flex:${secD/7}"><b style="width:${Math.min(1,Math.max(0,(dia-1-totD)/secD))*100}%"></b></i></div>
+  <div class="v2tll"><span>Vega</span><span style="position:absolute;left:${nv*7/(totD+secD)*100}%">Flora</span><span style="position:absolute;left:${totD/(totD+secD)*100}%;transform:translateX(calc(-100% - 12px))">Colheita</span><span>Secagem</span></div>
   <div class="v2cs">${(()=>{const dT=diff(c.transplante,t);return cont(dT>0?dT:dT===0?"Hoje":-dT,"Transplante",dT>0?`${dT===1?"dia atrás":"dias atrás"} · ${brw(c.transplante)}`:dT===0?brw(c.transplante):`dias para · ${brw(c.transplante)}`)})()}${cont(dF>0?dF:dF===0?"Hoje":-dF,"Flip",dF>0?`${dF===1?"dia para":"dias para"} · ${brw(flip)}`:dF===0?"mude para 12/12":`dias atrás · ${brw(flip)}`)}${cont(dC>0?dC:dC===0?"Hoje":-dC,"Colheita",dC>0?`${dC===1?"dia para":"dias para"} · ${brw(colh)}`:dC===0?brw(colh):`dias atrás · ${brw(colh)}`)}</div>
  </section>
  <div class="v2row">
