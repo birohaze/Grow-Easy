@@ -192,9 +192,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797376590"></script>
+<script src="config.js?v=1797376902"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797376590"></script>
+<script src="supa.js?v=1797376902"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -319,7 +319,7 @@ const P = {
  "Amazônia Boost":{k:"B",c:"#38761d",t:"#fff",d:3,g:"Bacillus · libera fósforo",f:"3 ml/L",mn:3,mx:3},
  "LMX":{k:"B",c:"#a2c4c9",t:"#000",d:1,g:"Bacillus + Trichoderma",f:"1 ml/L a cada 15 dias",mn:1,mx:1},
  "BioSymphony 1":{k:"S",c:"#3d85c6",t:"#fff",d:5,g:"Solubiliza fósforo · sozinho",f:"5–10 ml/L · 3–5 aplicações",mn:5,mx:10},
- "Bokashi Active":{k:"X",c:"#a64d79",t:"#fff",d:5,g:"Fermentado · sozinho · dose a confirmar",f:"Não informada pelo fabricante",mn:null,mx:null},
+ "Bokashi Active":{k:"X",c:"#a64d79",t:"#fff",d:5,g:"Fermentado · sozinho",f:"1 a 5 ml/L",mn:1,mx:5},
  "Microrganismos Eficazes":{k:"X",c:"#b4a7d6",t:"#000",d:5,g:"Fermentado · sozinho",f:"Rega 5–10 ml/L",mn:5,mx:10},
  "FPE de Babosa":{k:"F",c:"#f6b26b",t:"#000",d:2,g:"Fermentado · aminoácidos, molhante",f:"Rega 2–4 ml/L",mn:2,mx:4},
  "Curumim Flores":{k:"F",c:"#cc0000",t:"#fff",d:2,g:"Fermentado · floração",f:"2–4 ml/L",mn:2,mx:4},
@@ -731,7 +731,7 @@ function vCrono(){
  }
  {const D=datas(c);const ini=D.colheita||addD(c.transplante,7*tot);const sd=secDias(c);const fim=D.secagemFim||addD(ini,sd);
  h+=`<section class="wkg sec" style="--ph:#5a9be0"><div class="wkt"><span class="wkn">Secagem · ${sd} dias</span><span class="mut sm">${br(ini)} – ${br(fim)}</span></div><p class="sm" style="margin:6px 0 0">Plantas penduradas no escuro, 18–20 °C e 55–62% UR. Pronto quando o galho fino estala ao dobrar. Depois, cura em potes.</p></section>`}
- return h+`<p class="mut sm" style="margin:16px 0">Doses vêm de Configurações › Insumos líquidos. Bokashi Active: o fabricante não informa dose; 5 ml/L é estimativa, confira no rótulo.</p>`;
+ return h+`<p class="mut sm" style="margin:16px 0">Doses vêm de Configurações › Insumos líquidos. Bokashi Active: o fabricante recomenda de 1 a 5 ml/L.</p>`;
 }
 
 function formAgenda(key){
