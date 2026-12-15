@@ -15,6 +15,7 @@ const css = `#gl{position:fixed;inset:0;z-index:200;background:#0a0a0a;display:f
 function telaLogin(){
  if(!document.body){document.addEventListener("DOMContentLoaded",telaLogin,{once:true});return}
  if(document.getElementById("gl"))return;
+ window.fimSplash&&window.fimSplash();
  if(!document.getElementById("glcss")){const st=document.createElement("style");st.id="glcss";st.textContent=css;document.head.appendChild(st)}
  const d=document.createElement("div");d.id="gl";
  d.innerHTML=`<form class="bx" autocomplete="on"><h1>Grow Easy</h1><p>Caderno de cultivo em solo vivo</p>
@@ -99,7 +100,7 @@ let travado=false,saiu=0;
 function bloquear(){if(travado||!bioId())return;travado=true;
  if(!document.body){document.addEventListener("DOMContentLoaded",()=>{travado=false;bloquear()},{once:true});return}
  const st=document.getElementById("glcss")||Object.assign(document.createElement("style"),{id:"glcss",textContent:css});document.head.appendChild(st);
- const d=document.createElement("div");d.id="gl";d.className="lock";
+ window.fimSplash&&window.fimSplash();const d=document.createElement("div");d.id="gl";d.className="lock";
  d.innerHTML=`<div class="bx" style="text-align:center"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#4c9a43" stroke-width="1.6" stroke-linecap="round"><path d="M12 11v3M8.5 7.5a5 5 0 0 1 8.5 3.5c0 3-.5 5.5-1.5 8M7 11a5 5 0 0 1 .3-1.7M7 14c0 2-.4 3.8-1 5.3M12 17c0 1.5-.3 3-.8 4.3M15 14.5c0 2.2-.4 4.3-1 6M3.5 9A9 9 0 0 1 20 6.5M21 11c0 1.5-.1 3-.4 4.4"/></svg>
  <h1 style="margin-top:12px">Grow Easy</h1><p>Use a digital para abrir</p><button class="pri" id="gl_u">Desbloquear</button><button class="lk" id="gl_p">Entrar com e-mail e senha</button><div class="msg" id="gl_m"></div></div>`;
  document.body.appendChild(d);d.querySelector("#gl_u").onclick=desbloquear;d.querySelector("#gl_p").onclick=async()=>{try{localStorage.removeItem("grow_bio_"+uid)}catch(e){}await sb.auth.signOut()};
