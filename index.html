@@ -69,9 +69,9 @@ nav.tabs{border-top:0!important;box-shadow:0 -10px 28px #000a}.top{border-bottom
 .banner{box-shadow:0 6px 18px #0006}
 .calk{margin-top:6px}
 </style>
-<script src="config.js?v=1797365282"></script>
+<script src="config.js?v=1797365774"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797365282"></script>
+<script src="supa.js?v=1797365774"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -112,12 +112,12 @@ nav.tabs button[aria-current=true]{color:#fff}nav.tabs svg{width:22px;height:22p
 .medb{padding:0 10px;margin-right:6px}.mlf{position:fixed;inset:0;z-index:60;background:#777;overflow:hidden;color:#fff}.mlf video{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) saturate(.6);transform:scaleX(-1)}.mlveil{position:absolute;inset:0;background:#0003}
 .mlb{position:absolute;top:calc(16px + env(safe-area-inset-top));width:56px;height:56px;border-radius:50%;border:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}.mlb svg{width:26px;height:26px}.mlbadge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#e74c3c;color:#fff;font:700 13px/22px Barlow,sans-serif;font-style:normal}
 .mlbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(74vw,38vh);aspect-ratio:1/1;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;z-index:1;touch-action:pan-y}
-.mlring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.mlring circle{fill:none;stroke-width:3}.mlring .trk{stroke:#ffffff30}.mlring .arc{stroke:#6bc75c;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .4s,stroke .4s}
+.mlring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}.mlring circle{fill:none;stroke-width:3}.mlring .trk{stroke:#ffffff30}.mlring .arc{stroke:#6bc75c;stroke-width:5;stroke-linecap:round;transition:stroke-dasharray .4s,stroke .4s}
 .mlpill{display:inline-flex;align-items:center;gap:6px;background:#0009;color:#6bc75c;font:700 13px Barlow,sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:6px}
 #mlnum{font:700 54px/1 "Barlow Semi Condensed",sans-serif;white-space:nowrap}.mlf.lock #mlnum{color:#fff;text-shadow:0 0 18px #6bc75c,0 2px 6px #000}.mllab{font:500 24px Barlow,sans-serif;letter-spacing:1.5px;margin-top:8px}.mlun{font-size:14px;opacity:.9;letter-spacing:.5px;text-align:center}
 .mldots{display:flex;gap:10px;margin-top:12px}.mldots button{width:10px;height:10px;border-radius:50%;border:0;background:#ffffff70;padding:0;cursor:pointer}.mldots button.on{background:#fff}
 .mlst{min-height:20px;margin-top:10px;font-size:13px;text-align:center;padding:0 8px;max-width:78%;text-shadow:0 1px 4px #000}
-.mlb:disabled{opacity:.45}.mlholdw{position:absolute;left:0;right:0;bottom:0;height:29vh;padding:12px 12px calc(12px + env(safe-area-inset-bottom));z-index:2;display:flex}.mlhold{flex:1;border:1.5px solid #ffffffb0;border-radius:24px;background:#ffffff10;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s,background .15s,border-color .15s;font:600 17px Barlow,sans-serif;text-shadow:0 1px 4px #000a}.mlhold svg{width:44px;height:44px;pointer-events:none}.mlhold span{pointer-events:none}.mlhold.on{transform:scale(.98);background:#ffffff26;border:2px solid #fff}
+.mlb:disabled{opacity:.45}.mldbg{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));transform:translateX(-50%);width:58vw;font:500 11px ui-monospace,monospace;background:#000c;border-radius:8px;padding:6px 8px;text-align:center;z-index:2}.mlh{display:inline-flex;gap:4px;margin-left:4px;vertical-align:middle}.mlh button{border:1px solid #ffffff90;background:#0004;color:#fff;border-radius:999px;padding:2px 9px;font:600 12px Barlow,sans-serif;cursor:pointer}.mlh button.on{background:#fff;color:#000}.mlholdw{position:absolute;left:0;right:0;bottom:0;height:29vh;padding:12px 12px calc(12px + env(safe-area-inset-bottom));z-index:2;display:flex}.mlhold{flex:1;border:1.5px solid #ffffffb0;border-radius:24px;background:#ffffff10;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s,background .15s,border-color .15s;font:600 17px Barlow,sans-serif;text-shadow:0 1px 4px #000a}.mlhold svg{width:44px;height:44px;pointer-events:none}.mlhold span{pointer-events:none}.mlhold.on{transform:scale(.98);background:#ffffff26;border:2px solid #fff}
 .mlsheet{position:absolute;inset:0;z-index:3;background:#0007;display:flex;align-items:flex-end}.mlsheet[hidden]{display:none}.mlsh-in{width:100%;background:#161616;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 .calt{display:block;margin:6px auto -6px;width:44px;height:26px;border:0;border-radius:13px;background:#232323;color:#aaa;cursor:pointer;padding:0}.calt svg{width:18px;height:18px;vertical-align:middle}
 .mcal{margin-top:10px}.mhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mhd b{font:700 17px "Barlow Semi Condensed",sans-serif}.mnav{width:38px;height:34px;border:0;border-radius:10px;background:#232323;color:#ddd;font-size:22px;line-height:1;cursor:pointer}
@@ -431,14 +431,14 @@ function formMedidor(){const c=ciclo();const L=c?luz(c,S.sel||today()):null;ML.p
  <div class="mlbox" id="mlpg"><svg class="mlring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" class="trk"/><circle cx="100" cy="100" r="92" class="arc" id="mlarc" pathLength="100" stroke-dasharray="0 100"/></svg>
   <span class="mlpill"><svg viewBox="-256 -256 512 512" width="14" height="14"><g transform="translate(0,70)" fill="currentColor"><path d="M0 0C46-66 32-152 0-190C-32-152-46-66 0 0Z"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" transform="rotate(-35)"/><path d="M0 0C40-58 28-132 0-165C-28-132-40-58 0 0Z" transform="rotate(35)"/></g></svg>Luz PAR</span><b id="mlnum">–</b><span id="mllab" class="mllab">PPFD</span><span id="mlun" class="mlun">µmol/m²/s</span>
   <div class="mldots">${[0,1,2].map(k=>`<button data-mlpg="${k}" class="${k===ML.pg?"on":""}" aria-label="Página ${k+1}"></button>`).join("")}</div>
-  <div id="mlst" class="mlst">Abrindo a câmera…</div></div>
+  <div id="mlst" class="mlst">Abrindo a câmera…</div><div id="mldbg" class="mldbg" ${(()=>{try{return localStorage.getItem("grow_luz_dbg")==="1"}catch(e){return false}})()?"":"hidden"}></div></div>
  <div class="mlholdw"><button class="mlhold" id="mlhold" aria-label="Segure para travar a leitura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="mlholdt">Segure para travar</span></button></div>
  <div class="mlsheet" id="mlsh" hidden><div class="mlsh-in"><div id="mlshc"></div><button class="btn" id="mlshx" style="width:100%;margin-top:12px">Fechar</button></div></div>
  </div>`}
 const ML_CAL=()=>{const P=calPts();return `<h3 style="margin:0 0 6px">Calibração ${P.length?`· ${P.length} ponto(s)`:"(necessária)"}</h3><p class="mut sm" style="margin:0 0 10px">Em cada ponto, meça com o Photone (ou outro medidor), espere aqui ficar <b>estável</b> e digite o PPFD real. Com <b>2 ou 3 pontos</b> em alturas diferentes (luz forte, média e fraca) o app corrige a curva da câmera e fica mais preciso.</p>
  ${P.map((p,i)=>`<div class="row sm" style="padding:6px 0;border-top:1px solid #262626"><span class="grow">Ponto ${i+1}: <b>PPFD ${fmt(p.ppfd,1)}</b> <span class="mut">· ${br(p.em.slice(0,10))}</span></span><button class="btn" data-mlcdel="${i}" style="min-height:32px;padding:0 10px">Remover</button></div>`).join("")}
  <div class="estr" style="grid-template-columns:1fr 130px;margin-top:8px"><input id="mlref" inputmode="decimal" placeholder="PPFD real, ex.: 600"><button class="btn pri" id="mlcalb" type="button">${P.length?"Adicionar ponto":"Calibrar"}</button></div>`};
-const ML_INFO=`<h3 style="margin:0 0 6px">Como medir</h3><p class="mut sm" style="margin:0">1. Deite o celular na altura das copas, com a <b>câmera frontal virada para a luz</b>.<br>2. Opcional, mas deixa mais preciso: cubra a câmera com <b>meia bolinha de pingue-pongue branca</b> (ou sulfite). Ela capta a luz de todos os ângulos, como os medidores profissionais. Use sempre o mesmo difusor da calibração.<br>3. Não mexa até aparecer <b>● estável</b>.<br>4. Deslize ou toque nos pontinhos para ver PPFD, DLI e % do alvo. O botão de sol salva a leitura no diário.</p>`;
+const ML_INFO=`<h3 style="margin:0 0 6px">Como medir</h3><p class="mut sm" style="margin:0">1. Deite o celular na altura das copas, com a <b>câmera frontal virada para a luz</b>.<br>2. Opcional, mas deixa mais preciso: cubra a câmera com <b>meia bolinha de pingue-pongue branca</b> (ou sulfite). Ela capta a luz de todos os ângulos, como os medidores profissionais. Use sempre o mesmo difusor da calibração.<br>3. Não mexa até aparecer <b>● estável</b>.<br>4. Deslize ou toque nos pontinhos para ver PPFD, DLI e % do alvo. O marcador salva a leitura no diário.</p><button class="btn" id="mldbgt" style="width:100%;margin-top:12px">Mostrar/ocultar dados técnicos</button>`;
 async function abrirMedidor(){document.body.insertAdjacentHTML("beforeend",formMedidor());const st=$("#mlst");document.body.style.overflow="hidden";
  const hb=$("#mlhold"),ht=$("#mlholdt");const trava=on=>{ML.lock=on;hb.classList.toggle("on",on);ht.textContent=on?"Travado · solte para continuar":"Segure para travar";$(".mlf").classList.toggle("lock",on);if(on){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}mostraLuz(true)};
  hb.addEventListener("pointerdown",e=>{e.preventDefault();hb.setPointerCapture?.(e.pointerId);trava(true)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>hb.addEventListener(ev,()=>{if(ML.lock)trava(false)}));hb.addEventListener("contextmenu",e=>e.preventDefault());
@@ -447,7 +447,7 @@ async function abrirMedidor(){document.body.insertAdjacentHTML("beforeend",formM
  const v=$("#mlv");v.srcObject=ML.st;await v.play().catch(()=>{});
  const tr=ML.st.getVideoTracks()[0];ML.cap=tr.getCapabilities?tr.getCapabilities():{};
  if(!(ML.cap.exposureMode||[]).includes("manual")||!ML.cap.exposureTime){st.innerHTML=`<span style="color:#ff6b5e">Esta câmera não deixa travar a exposição.</span> Sem isso a medida não é confiável.`;return}
- ML.iso=ML.cap.iso?ML.cap.iso.min:100;ML.t=Math.max(ML.cap.exposureTime.min,Math.min(ML.cap.exposureTime.max,20));ML.hist=[];
+ ML.ae=false;ML.mPrev=null;ML.tPrev=null;ML.dbg=null;ML.iso=ML.cap.iso?ML.cap.iso.min:100;ML.t=Math.max(ML.cap.exposureTime.min,Math.min(ML.cap.exposureTime.max,20));ML.hist=[];
  await aplicaExp(tr,true);
  const cv=document.createElement("canvas");cv.width=48;cv.height=36;const cx=cv.getContext("2d",{willReadFrequently:true});
  ML.loop=setInterval(async()=>{if(!v.videoWidth||!$("#mlv"))return;if(ML.settle>0){ML.settle--;return}
@@ -457,23 +457,31 @@ async function abrirMedidor(){document.body.insertAdjacentHTML("beforeend",formM
   if((m<0.1||m>0.32||sat/n>0.01)){const alvo=0.18;let nt=ML.t*(sat/n>0.02?0.4:alvo/Math.max(m,0.002));nt=Math.max(ML.cap.exposureTime.min,Math.min(ML.cap.exposureTime.max,nt));
    if(Math.abs(nt-ML.t)/ML.t>0.03){ML.t=nt;ML.hist=[];await aplicaExp(tr);return}
    if(m<0.04&&ML.t>=ML.cap.exposureTime.max){st.textContent="Pouca luz para medir.";return}}
-  const sg=tr.getSettings();const t=sg.exposureTime||ML.t,iso=sg.iso||ML.iso;
+  const sg=tr.getSettings();const t=sg.exposureTime||ML.t,iso=sg.iso||ML.iso;ML.dbg={m,t,iso,modo:sg.exposureMode,tPedido:ML.t};
+  if(ML.mPrev!=null&&ML.tPrev!=null&&Math.abs(t/ML.tPrev-1)>0.4){const esper=t/ML.tPrev,real=m/ML.mPrev;ML.ae=Math.abs(Math.log(real))<Math.abs(Math.log(esper))*0.25}
+  if(ML.tPrev==null||Math.abs(t/ML.tPrev-1)>0.4){ML.tPrev=t;ML.mPrev=m}
   const E=m/(t*iso)*1e5;ML.hist.push(E);if(ML.hist.length>16)ML.hist.shift();
   const so=[...ML.hist].sort((a,b)=>a-b),cut=Math.floor(so.length*0.2),mid=so.slice(cut,so.length-cut||undefined);const mean=mid.reduce((a,b)=>a+b,0)/mid.length;ML.E=mean;ML.cv=mid.length>2?Math.sqrt(mid.reduce((a,b)=>a+(b-mean)**2,0)/mid.length)/mean:1;mostraLuz()},250)}
-async function aplicaExp(tr,primeira){const c={exposureMode:"manual",exposureTime:ML.t};if(ML.cap.iso)c.iso=ML.iso;
- if(primeira&&(ML.cap.whiteBalanceMode||[]).includes("manual")&&ML.cap.colorTemperature)c.whiteBalanceMode="manual",c.colorTemperature=Math.min(ML.cap.colorTemperature.max,Math.max(ML.cap.colorTemperature.min,5000));
- try{await tr.applyConstraints({advanced:[c]})}catch(e){try{delete c.whiteBalanceMode;delete c.colorTemperature;await tr.applyConstraints({advanced:[c]})}catch(e2){}}ML.settle=3}
+async function aplicaExp(tr,primeira){
+ // cada restrição em um conjunto separado: se uma não for aceita, as outras continuam valendo
+ const step=(ML.cap.exposureTime&&ML.cap.exposureTime.step)||0.1;ML.t=Math.round(ML.t/step)*step;
+ const sets=[{exposureMode:"manual"},{exposureMode:"manual",exposureTime:ML.t}];if(ML.cap.iso)sets.push({iso:ML.iso});
+ try{await tr.applyConstraints({advanced:sets})}catch(e){ML.erro=e.name}
+ if(primeira&&(ML.cap.whiteBalanceMode||[]).includes("manual")){try{await tr.applyConstraints({advanced:[{whiteBalanceMode:"manual"}]})}catch(e){}}
+ ML.settle=4}
 function mostraLuz(force){if(ML.lock&&!force)return;const k=kLuz(),c=ciclo(),L=c?luz(c,S.sel||today()):null,st=$("#mlst");if(!st)return;
  const num=$("#mlnum"),lab=$("#mllab"),un=$("#mlun");
  if(ML.hist.length<3){st.textContent="Medindo…";return}
  if(!k){num.textContent=fmt(ML.E,ML.E<10?2:1);lab.textContent="Leitura relativa";un.textContent="sem calibração";st.textContent="Toque na engrenagem para calibrar";$("#mlsave").disabled=true;return}
- const f1=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}),f2=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});const M=modeloLuz();const ppfd=Math.round(M(ML.E)*100)/100,h=L?L.h:18,dl=dli(ppfd,h);ML.ult={ppfd,dl,h};$("#mlsave").disabled=false;
+ const f1=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}),f2=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});const M=modeloLuz();const hSel=(()=>{try{return parseInt(localStorage.getItem("grow_luz_h"))||0}catch(e){return 0}})();const ppfd=Math.round(M(ML.E)*100)/100,h=hSel||(L?L.h:18),dl=dli(ppfd,h);ML.ult={ppfd,dl,h};$("#mlsave").disabled=false;
  const pg=ML.pg||0;
  if(pg===0){num.textContent=f2(ppfd);lab.textContent="PPFD";un.textContent="µmol/m²/s"}
- else if(pg===1){num.textContent=f2(dl);lab.textContent="DLI";un.textContent=`mol/m²/dia · ${h} h de luz`}
+ else if(pg===1){num.textContent=f2(dl);lab.textContent="DLI";un.innerHTML=`mol/m²/dia · <span class="mlh">${[12,18].map(x=>`<button data-mlh="${x}" class="${h===x?"on":""}">${x} h</button>`).join("")}</span>`}
  else{num.textContent=L?f1(ppfd/L.max*100)+"%":"–";lab.textContent="Do alvo";un.textContent=L?`alvo desta semana: PPFD ${L.max}`:"sem ciclo ativo"}
  const arc=$("#mlarc");if(arc&&L){const r=ppfd/L.max;arc.setAttribute("stroke-dasharray",`${Math.min(100,r/1.5*100)} 100`);arc.style.stroke=r<0.85?"#e0b25a":r>1.1?"#ff6b5e":"#6bc75c"}
  if(ML.lock){st.innerHTML="<b>Leitura travada</b>";return}
+ const dbgEl=$("#mldbg");if(dbgEl&&ML.dbg){const D=ML.dbg;dbgEl.textContent=`brilho ${D.m.toFixed(3)} · exp ${fmt(D.t,1)} (pedido ${fmt(D.tPedido,1)}) · ISO ${D.iso} · modo ${D.modo||"?"} · E ${ML.E.toFixed(2)}`}
+ if(ML.ae){st.innerHTML=`<span style="color:#ff6b5e">A câmera está ajustando a exposição sozinha</span>: a medida não acompanha a luz. Feche e abra o medidor.`;return}
  const est=ML.hist.length>=10&&ML.cv<0.03?`<span style="color:#6bc75c">● estável</span> · `:`<span style="color:#e0b25a">● estabilizando</span> · `;
  if(L){const r=ppfd/L.max;st.innerHTML=est+(r<0.85?"abaixo do alvo: aproxime a luz":r>1.1?"acima do alvo: afaste a luz":"dentro do alvo")}else st.innerHTML=est}
 function fechaMedidor(){ML.lock=false;document.body.style.overflow="";clearInterval(ML.loop);ML.loop=null;if(ML.st)ML.st.getTracks().forEach(t=>t.stop());ML.st=null}
@@ -910,7 +918,9 @@ document.addEventListener("click",ev=>{
  if(t.hasAttribute("data-medir")){abrirMedidor();return}
  if(t.dataset.mlcdel!==undefined){const P=calPts();P.splice(+t.dataset.mlcdel,1);setCal(P);$("#mlshc").innerHTML=ML_CAL();mostraLuz(true);return}
  if(t.id==="mlcfg"||t.id==="mlinfo"){$("#mlshc").innerHTML=t.id==="mlcfg"?ML_CAL():ML_INFO;$("#mlsh").hidden=false;return}
+ if(t.id==="mldbgt"){const el=$("#mldbg");el.hidden=!el.hidden;try{localStorage.setItem("grow_luz_dbg",el.hidden?"0":"1")}catch(e){}$("#mlsh").hidden=true;return}
  if(t.id==="mlshx"){$("#mlsh").hidden=true;return}
+ if(t.dataset.mlh){const x=+t.dataset.mlh;try{localStorage.setItem("grow_luz_h",String(x))}catch(e){}mostraLuz(true);return}
  if(t.dataset.mlpg!==undefined){ML.pg=+t.dataset.mlpg;document.querySelectorAll("[data-mlpg]").forEach(x=>x.classList.toggle("on",x===t));mostraLuz();return}
  if(t.id==="mlcalb"){const v=num($("#mlref").value);if(!(v>0))return toast("Digite o PPFD real");if(!ML.E||ML.hist.length<10)return toast("Espere a leitura estabilizar");if(ML.cv>0.05)return toast("Leitura ainda variando: não mexa no celular");const P=calPts();P.push({E:ML.E,ppfd:v,em:new Date().toISOString()});setCal(P);toast(P.length>1?"Ponto adicionado":"Calibrado");$("#mlsh").hidden=true;$(".mlbadge")?.remove();mostraLuz();return}
  if(t.id==="mlsave"){const c=ciclo();const L=c?luz(c,S.sel||today()):null;const u=ML.ult;if(!u)return;
