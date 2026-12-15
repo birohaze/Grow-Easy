@@ -183,9 +183,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797373874"></script>
+<script src="config.js?v=1797374058"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797373874"></script>
+<script src="supa.js?v=1797374058"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -708,7 +708,7 @@ function vCrono(){
   const ini=addD(c.transplante,7*(abs-1)), fim=addD(ini,6);
   const itens=[...pl.filter(a=>a.abs===abs).map(a=>({data:a.data,html:appHTML(a,c),d:a.d})),...manejos(c).filter(m=>m.abs===abs).map(m=>({data:m.data,html:manHTML(m,c),d:"M"})),...coberturas(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:cobHTML(x,c),d:"C"})),...luzTarefas(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:luzHTML(x,c),d:"L"})),...regasAgua(c).filter(x=>x.abs===abs).map(x=>({data:x.data,html:aguaHTML(x,c),d:"W"}))].sort((x,y)=>x.data<y.data?-1:x.data>y.data?1:0);
   const atual = today()>=ini&&today()<=fim;
-  h+=`<section class="wkg ${atual?"now":""}" id="wk${abs}" style="--ph:${corCiclo((abs-0.5)/tot,nv/tot)}"><div class="wkt"><span class="wkn">${isV?"Vega":"Floração"} · Semana ${w}</span><span class="mut sm">${br(ini)} – ${br(fim)}${atual?" · esta semana":""}</span></div>`;
+  h+=`<section class="wkg ${atual?"now":""}" id="wk${abs}" style="--ph:${isV?"rgb(76,154,67)":"rgb(217,138,43)"}"><div class="wkt"><span class="wkn">${isV?"Vega":"Floração"} · Semana ${w}</span><span class="mut sm">${br(ini)} – ${br(fim)}${atual?" · esta semana":""}</span></div>`;
   itens.forEach((it,i)=>{ if(i>0){const gap=diff(itens[i-1].data,it.data);h+=`<div class="lnk"><span>${gap>0?gap+" dia(s) depois":"mesmo dia"}</span></div>`}
    h+=`<div class="wki"><div class="wkd">${it.d==="W"?"Água":it.d==="L"?"Luz":it.d==="C"?"Cobertura":it.d==="M"?"Manejo":(it.d==="-"?"Semana toda":"Dia "+it.d)} · ${brw(it.data)}</div>${it.html}</div>`});
   const livres=["A","B"].filter(d=>!pl.some(a=>a.abs===abs&&a.d===d));
