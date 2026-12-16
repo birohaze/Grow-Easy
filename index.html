@@ -203,9 +203,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797380927"></script>
+<script src="config.js?v=1797383543"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797380927"></script>
+<script src="supa.js?v=1797383543"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -911,7 +911,7 @@ function vParam(){
  <div class="card"><label style="margin-top:0">Como você rega</label><div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 0"><button data-pset="modoRega|blumat" aria-current="${!manual()}">Blumat</button><button data-pset="modoRega|manual" aria-current="${manual()}">Manual</button></div>
  <p class="mut sm" style="margin:8px 0 0">${manual()?"Todas as regas são à mão. O app agenda as regas só com água pelo intervalo abaixo, e as regas com insumos substituem a rega do dia.":"O Blumat cuida da água. O app mostra só as regas com insumos, feitas à mão por cima."}</p></div>
  <div class="card"><label style="margin-top:0">${manual()?"Litros de água por planta em cada rega":"Litros de solução por planta nas regas com insumos"}</label><input inputmode="decimal" ${cf("param","geral","litrosRega")} data-k="num" value="${esc(String(litrosV(c)).replace(".",","))}">
- <p class="mut sm" style="margin:6px 0 0">${manual()?"Regue até escorrer uns 10–20% pelo fundo. Como referência, cerca de 1/4 a 1/3 do volume do vaso por rega.":"Padrão 1 L. Com Blumat, 0,5 a 1,5 L por vaso basta para levar os produtos sem encharcar."} As doses ficam em ml por litro e o total de cada insumo é recalculado na hora: ${c?`hoje ${fmt(litrosV(c),1)} L × ${c.vasos||12} vasos = <b>${fmt(solucao(c),1)} L</b> por rega.`:""}</p></div>
+ <p class="mut sm" style="margin:6px 0 0">As doses ficam em ml por litro e o total de cada insumo é recalculado na hora: ${c?`hoje ${fmt(litrosV(c),1)} L × ${c.vasos||12} vasos = <b>${fmt(solucao(c),1)} L</b> por rega.`:""}</p></div>
  ${manual()?campo("intervaloRega","Intervalo entre regas (dias)","Regue de novo quando o vaso estiver leve. Padrão 2. Se cair uma rega com insumos no meio, a contagem recomeça dela.",1,10):""}
  ${campo("diaB","Rega B: dias depois da rega A","Padrão 3. Intervalo entre as duas regas com insumos da semana.",1,6)}`;
 }
