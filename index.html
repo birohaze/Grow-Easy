@@ -176,6 +176,13 @@ html.v2 .v2up{position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-b
 html.v2 .wki{border-radius:16px}html.v2 .wki.flash{animation:wkglow 2.2s ease}html.v2 .wki.flash>.wkd{animation:wkflash 2.2s ease}@keyframes wkglow{0%,18%,46%{box-shadow:0 0 0 3px #6bc75c,0 0 26px #6bc75caa;background:#6bc75c1f}32%{box-shadow:0 0 0 2px #6bc75c55,0 0 8px #6bc75c33;background:transparent}100%{box-shadow:0 0 0 0 transparent;background:transparent}}@keyframes wkflash{0%,60%{color:#0b0b0b;background:#7fd174;border-radius:8px}100%{background:transparent}}html.v2 .wki>.wkd{padding:2px 6px;margin-left:-6px}
 html.v2 .topb{position:fixed;top:0;left:0;right:0;z-index:20;margin:0 auto!important;max-width:640px;height:calc(56px + env(safe-area-inset-top));box-sizing:border-box;padding:calc(6px + env(safe-area-inset-top)) 16px 6px!important;background:#0a0a0a}html.v2 body.cfgmode .topb{margin:0 auto!important;padding-left:16px!important}html.v2 main{padding-top:calc(66px + env(safe-area-inset-top))!important}html.v2 .mini{top:calc(72px + env(safe-area-inset-top))}
 html.v2 .v2hoje{box-shadow:inset 0 0 0 .5px #ffffffcc,0 12px 30px #0008!important;border:.5px solid #ffffffaa!important}
+html.v2 .v2hero{padding:14px 16px 12px;margin-bottom:10px}html.v2 .v2main{margin-top:4px}html.v2 .v2dia{font-size:38px}html.v2 .v2fase{margin-top:4px;font-size:14px}
+html.v2 .v2ring{width:70px;height:70px}html.v2 .v2ring b{font-size:15px}html.v2 .v2ring span{font-size:9px}
+html.v2 .v2tl{margin-top:10px;height:7px}html.v2 .v2tll{margin-top:4px;font-size:10.5px}
+html.v2 .v2cs{margin-top:10px;gap:6px}html.v2 .v2c{padding:8px 9px 7px;border-radius:14px}html.v2 .v2c b{font-size:19px}html.v2 .v2cl{font-size:10px}html.v2 .v2cd{font-size:11px;line-height:1.25}
+html.v2 .v2row{margin-bottom:10px;gap:6px}html.v2 .v2tile{padding:10px;border-radius:16px}html.v2 .v2tile b{font-size:21px}html.v2 .v2tl1{font-size:10px}html.v2 .v2tl2{font-size:11px}
+html.v2 .v2av{margin-bottom:10px;gap:4px}
+html.v2 .v2hoje{padding:12px 14px!important}html.v2 .v2hoje .v2dh{margin-bottom:6px}html.v2 .v2hoje .v2dh h2{font-size:20px}html.v2 .v2vazio{padding:12px;font-size:13px}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 #splash{position:fixed;inset:0;z-index:500;background:#0a0a0a;transition:opacity .45s ease,transform .45s ease}#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 50% 45%,#16291500 0%,#16291500 100%);background:radial-gradient(600px 500px at 50% 50%,#132412 0%,#0a0a0a 70%);opacity:0;animation:spfadebg 1.2s .3s ease forwards}@keyframes spfadebg{to{opacity:1}}
@@ -194,9 +201,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797380000"></script>
+<script src="config.js?v=1797380111"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797380000"></script>
+<script src="supa.js?v=1797380111"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -684,7 +691,6 @@ function vHoje2(){
  ${luzDia.map(x=>luzHTML(x,c)).join("")}${cobDia.map(x=>cobHTML(x,c)).join("")}${manDia.map(m=>manHTML(m,c)).join("")}${aguaDia.map(x=>aguaHTML(x,c)).join("")}${doDia.length?doDia.map(a=>appHTML(a,c,false)).join(""):(aguaDia.length||luzDia.length||cobDia.length||manDia.length?"":`<div class="v2vazio">${manual()?"Sem rega neste dia.":"Sem rega com insumos neste dia"}</div>`)}
  ${doDia.some(a=>a.p.length)||manual()?dica:""}
  ${notas.length?`<p class="sm" style="margin:8px 0 0"><b>${notas.length} anotação(ões) neste dia</b> · <button class="btn" data-go="diario" style="min-height:36px;padding:0 12px">Ver no diário</button></p>`:""}</div>
- ${!doDia.some(a=>a.p.length)&&prox?`<div class="card v2day"><div class="v2dh"><h2>Próxima rega</h2><span>${brw(prox.data)}</span></div>${appHTML(prox,c,false,true)}${manual()?"":dica}</div>`:""}
  `}
 const fabNova=()=>`<button class="v2fab" data-nova="Observação" aria-label="Nova anotação com foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`;
 function vHoje(){
