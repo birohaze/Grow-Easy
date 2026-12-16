@@ -184,6 +184,7 @@ html.v2 .v2row{margin-bottom:10px;gap:6px}html.v2 .v2tile{padding:10px;border-ra
 html.v2 .v2av{margin-bottom:10px;gap:4px}
 html.v2 .v2hoje{padding:12px 14px!important}html.v2 .v2hoje .v2dh{margin-bottom:6px}html.v2 .v2hoje .v2dh h2{font-size:20px}html.v2 .v2vazio{padding:12px;font-size:13px}
 html.v2 .apph.Colh{background:#e8e8e8;color:#111}
+html.v2 tr.tv td:first-child{color:#7fd174;font-weight:600;box-shadow:inset 4px 0 0 #4c9a43}html.v2 tr.tv td{background:#4c9a4314}html.v2 tr.tf td:first-child{color:#f0a03a;font-weight:600;box-shadow:inset 4px 0 0 #d98a2b}html.v2 tr.tf td{background:#d98a2b14}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 #splash{position:fixed;inset:0;z-index:500;background:#0a0a0a;transition:opacity .45s ease,transform .45s ease}#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 50% 45%,#16291500 0%,#16291500 100%);background:radial-gradient(600px 500px at 50% 50%,#132412 0%,#0a0a0a 70%);opacity:0;animation:spfadebg 1.2s .3s ease forwards}@keyframes spfadebg{to{opacity:1}}
@@ -202,9 +203,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797380581"></script>
+<script src="config.js?v=1797380745"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797380581"></script>
+<script src="supa.js?v=1797380745"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -903,8 +904,8 @@ function vParam(){
  ${campo("horasFlora","Horas de luz na floração","Padrão 12.",8,14)}
  <div class="card"><label style="margin-top:0">Faixas de luz por semana</label><p class="mut sm" style="margin:2px 0 8px">Sem CO₂ extra, não passe de 1000 de PPFD. Meça no topo das plantas mais altas e suba em degraus.</p>
  <div class="scroll"><table class="tb"><thead><tr><th>Semana</th><th>PPFD</th><th>DLI</th></tr></thead><tbody>
- ${LUZ_V.map((r,i)=>`<tr><td>Vega ${i+1}${i===LUZ_V.length-1?"+":""}</td><td>${r[0]}–${r[1]}</td><td>${fmt(dli(r[0],P2.horasVega))}–${fmt(dli(r[1],P2.horasVega))}</td></tr>`).join("")}
- ${LUZ_F.map((r,i)=>`<tr><td>Flora ${i+1}</td><td>${r[0]}–${r[1]}</td><td>${fmt(dli(r[0],P2.horasFlora))}–${fmt(dli(r[1],P2.horasFlora))}</td></tr>`).join("")}
+ ${LUZ_V.map((r,i)=>`<tr class="tv"><td>Vega ${i+1}${i===LUZ_V.length-1?"+":""}</td><td>${r[0]}–${r[1]}</td><td>${fmt(dli(r[0],P2.horasVega))}–${fmt(dli(r[1],P2.horasVega))}</td></tr>`).join("")}
+ ${LUZ_F.map((r,i)=>`<tr class="tf"><td>Flora ${i+1}</td><td>${r[0]}–${r[1]}</td><td>${fmt(dli(r[0],P2.horasFlora))}–${fmt(dli(r[1],P2.horasFlora))}</td></tr>`).join("")}
  </tbody></table></div><p class="mut sm" style="margin:8px 0 0">PPFD em µmol/m²/s · DLI em mol/m²/dia = PPFD × horas × 0,0036.</p></div>
  <h3 style="margin:18px 0 8px">Regas</h3>
  <div class="card"><label style="margin-top:0">Como você rega</label><div class="seg" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 0"><button data-pset="modoRega|blumat" aria-current="${!manual()}">Blumat</button><button data-pset="modoRega|manual" aria-current="${manual()}">Manual</button></div>
