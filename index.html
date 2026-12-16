@@ -201,9 +201,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797380111"></script>
+<script src="config.js?v=1797380162"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797380111"></script>
+<script src="supa.js?v=1797380162"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -682,7 +682,7 @@ function vHoje2(){
  <div class="v2row">
   <div class="v2tile"><span class="v2tl1">Hoje</span><b>${hj.length?`${hjOk}/${hj.length}`:"—"}</b><span class="v2tl2">${hj.length?(hjOk===hj.length?"tudo feito ✓":"tarefas"):"sem tarefas"}</span></div>
   <button class="v2tile ${atr.length?"bad":"good"}" ${atr.length?`data-day="${atr[0].d}"`:""}><span class="v2tl1">Atrasadas</span><b>${atr.length}</b><span class="v2tl2">${atr.length?`desde ${br(atr[0].d)}`:"em dia"}</span></button>
-  <div class="v2tile v2luz"><span class="v2tl1">Luz alvo</span><b>${L?L.max:"—"}</b><span class="v2tl2">${L?`PPFD · DLI ${fmt(dli(L.max,L.h))} (${L.h} h)`:""}</span>${L?`<button class="v2cam" data-medir aria-label="Medir luz com a câmera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>`:""}</div>
+  <div class="v2tile v2luz"><span class="v2tl1">PPFD alvo</span><b>${L?L.max:"—"}</b><span class="v2tl2">${L?`DLI ${fmt(dli(L.max,L.h))} (${L.h} h)`:""}</span>${L?`<button class="v2cam" data-medir aria-label="Medir luz com a câmera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>`:""}</div>
  </div>
  ${alertasEstoque()}
  ${lemb.length?`<div class="v2av">${lemb.map(x=>`<div><i>!</i><span>${esc(x)}</span></div>`).join("")}</div>`:""}
