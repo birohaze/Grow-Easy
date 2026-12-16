@@ -166,7 +166,7 @@ html.v2 .v2tile:not(.bad){background:linear-gradient(180deg,#121a10 0%,#131313 4
 html.v2 .wkg{background:linear-gradient(180deg,color-mix(in srgb,var(--ph) 30%,#121212) 0%,color-mix(in srgb,var(--ph) 16%,#121212) 35%,color-mix(in srgb,var(--ph) 8%,#111) 70%,color-mix(in srgb,var(--ph) 4%,#0e0e0e) 100%)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ph) 22%,transparent),0 10px 28px #0007}html.v2 .wkg.now{box-shadow:inset 0 3px 0 #fff,inset -3px 0 0 #fff,inset 0 -3px 0 #fff,0 0 16px #ffffff30,0 10px 28px #0007}html.v2 .wkg .wkn{color:color-mix(in srgb,var(--ph) 55%,#fff)}
 html.v2 .v2cal,html.v2 .v2day{background:linear-gradient(180deg,#13200f 0%,#121812 35%,#111311 65%,#0f0f0f 100%)!important}
 .mcal{touch-action:pan-y}.mcal.an-l .mgr{animation:mcl .16s ease-out}.mcal.an-r .mgr{animation:mcr .16s ease-out}@keyframes mcl{from{opacity:.2;transform:translateX(40px)}to{opacity:1;transform:none}}@keyframes mcr{from{opacity:.2;transform:translateX(-40px)}to{opacity:1;transform:none}}
-html.v2 .app.done .pr,html.v2 .app.done .obs,html.v2 .app.done .cob,html.v2 .app.done .txt{opacity:.3;text-decoration:none!important}html.v2 .app.done *{text-decoration:none!important}
+html.v2 .app.done .pr,html.v2 .app.done .obs,html.v2 .app.done .cob{opacity:.3;text-decoration:none!important}html.v2 .app.done .pr .txt,html.v2 .app.done .pr *{opacity:1}html.v2 .app.done *{text-decoration:none!important}
 html.v2 .app.done .apph{background:#262626!important;color:#ffffff99}
 html.v2 .app.late{box-shadow:inset 0 0 0 2px #ff6b5e88}
 html.v2 .stp{flex:none;font:700 12px "Inter",sans-serif;padding:4px 10px;border-radius:999px;letter-spacing:.2px}
@@ -201,9 +201,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797380162"></script>
+<script src="config.js?v=1797380240"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797380162"></script>
+<script src="supa.js?v=1797380240"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
