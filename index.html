@@ -202,9 +202,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797380402"></script>
+<script src="config.js?v=1797380497"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797380402"></script>
+<script src="supa.js?v=1797380497"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -745,7 +745,7 @@ function vCrono(){
  {const ch=addD(c.transplante,7*tot);const D0=datas(c);const dch=D0.colheita||ch;const dn=feito("COLH");const atual2=today()===dch;
  h+=`<section class="wkg colh ${atual2?"now":""}" id="wkcolh" style="--ph:#e8e8e8"><div class="wkt"><span class="wkn">Colheita</span><span class="mut sm">${brw(dch)}</span></div>
  <div class="wki" id="dia-${dch}"><div class="wkd">Colheita · ${brw(dch)}</div><div class="app ${stCls(dn,dch)}"><div class="apph Colh"><span>Dia da colheita</span>${stPill(dn,dch)}</div>
- <div class="pr" style="grid-template-columns:1fr"><span class="txt" style="font-weight:400">Confira os tricomas com lupa: a maioria leitosa e alguns âmbar. Corte as plantas, tire as folhas grandes e pendure os galhos de cabeça para baixo no escuro, a 18–20 °C e 55–62% de umidade. Registre a data e os pesos na aba Colheita.</span></div>
+ <div class="pr" style="grid-template-columns:1fr"><span class="txt" style="font-weight:400">Hoje é o dia da colheita.</span></div>
  <div class="appf"><button class="btn ${dn?"":"ok"}" data-feito="COLH" style="flex:1">${dn?"Desmarcar":"Marcar como feito"}</button></div></div></div></section>`}
  {const D=datas(c);const ini=D.colheita||addD(c.transplante,7*tot);const sd=secDias(c);const fim=D.secagemFim||addD(ini,sd);
  h+=`<section class="wkg sec" style="--ph:#5a9be0"><div class="wkt"><span class="wkn">Secagem · ${sd} dias</span><span class="mut sm">${br(ini)} – ${br(fim)}</span></div><p class="sm" style="margin:6px 0 0">Plantas penduradas no escuro, 18–20 °C e 55–62% UR. Pronto quando o galho fino estala ao dobrar. Depois, cura em potes.</p></section>`}
