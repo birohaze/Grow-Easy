@@ -202,9 +202,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797380497"></script>
+<script src="config.js?v=1797380581"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797380497"></script>
+<script src="supa.js?v=1797380581"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -749,7 +749,7 @@ function vCrono(){
  <div class="appf"><button class="btn ${dn?"":"ok"}" data-feito="COLH" style="flex:1">${dn?"Desmarcar":"Marcar como feito"}</button></div></div></div></section>`}
  {const D=datas(c);const ini=D.colheita||addD(c.transplante,7*tot);const sd=secDias(c);const fim=D.secagemFim||addD(ini,sd);
  h+=`<section class="wkg sec" style="--ph:#5a9be0"><div class="wkt"><span class="wkn">Secagem · ${sd} dias</span><span class="mut sm">${br(ini)} – ${br(fim)}</span></div><p class="sm" style="margin:6px 0 0">Plantas penduradas no escuro, 18–20 °C e 55–62% UR. Pronto quando o galho fino estala ao dobrar. Depois, cura em potes.</p></section>`}
- return h+`<p class="mut sm" style="margin:16px 0">Doses vêm de Configurações › Insumos líquidos. Bokashi Active: o fabricante recomenda de 1 a 5 ml/L.</p>`;
+ return h;
 }
 
 function formAgenda(key){
