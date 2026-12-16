@@ -183,6 +183,7 @@ html.v2 .v2cs{margin-top:10px;gap:6px}html.v2 .v2c{padding:8px 9px 7px;border-ra
 html.v2 .v2row{margin-bottom:10px;gap:6px}html.v2 .v2tile{padding:10px;border-radius:16px}html.v2 .v2tile b{font-size:21px}html.v2 .v2tl1{font-size:10px}html.v2 .v2tl2{font-size:11px}
 html.v2 .v2av{margin-bottom:10px;gap:4px}
 html.v2 .v2hoje{padding:12px 14px!important}html.v2 .v2hoje .v2dh{margin-bottom:6px}html.v2 .v2hoje .v2dh h2{font-size:20px}html.v2 .v2vazio{padding:12px;font-size:13px}
+html.v2 .apph.Colh{background:#e8e8e8;color:#111}
 html.v2 .apph{font-family:"Sora",sans-serif}
 html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 #splash{position:fixed;inset:0;z-index:500;background:#0a0a0a;transition:opacity .45s ease,transform .45s ease}#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 50% 45%,#16291500 0%,#16291500 100%);background:radial-gradient(600px 500px at 50% 50%,#132412 0%,#0a0a0a 70%);opacity:0;animation:spfadebg 1.2s .3s ease forwards}@keyframes spfadebg{to{opacity:1}}
@@ -201,9 +202,9 @@ html.v2 .topb .logo b{font-weight:700!important;font-size:15px!important}
 @keyframes sppulse{0%,100%{opacity:.6;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}}
 </style>
-<script src="config.js?v=1797380240"></script>
+<script src="config.js?v=1797380402"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supa.js?v=1797380240"></script>
+<script src="supa.js?v=1797380402"></script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </head>
 <body>
@@ -741,6 +742,11 @@ function vCrono(){
   if(livres.length) h+=`<div class="row" style="margin-top:10px">${livres.map(d=>`<button class="btn" data-ag="${pre+w+d}" style="min-height:38px">+ Rega dia ${d} (${brw(addD(ini,d==="B"?prm().diaB:0))})</button>`).join("")}</div>`;
   h+=`</section>`;
  }
+ {const ch=addD(c.transplante,7*tot);const D0=datas(c);const dch=D0.colheita||ch;const dn=feito("COLH");const atual2=today()===dch;
+ h+=`<section class="wkg colh ${atual2?"now":""}" id="wkcolh" style="--ph:#e8e8e8"><div class="wkt"><span class="wkn">Colheita</span><span class="mut sm">${brw(dch)}</span></div>
+ <div class="wki" id="dia-${dch}"><div class="wkd">Colheita · ${brw(dch)}</div><div class="app ${stCls(dn,dch)}"><div class="apph Colh"><span>Dia da colheita</span>${stPill(dn,dch)}</div>
+ <div class="pr" style="grid-template-columns:1fr"><span class="txt" style="font-weight:400">Confira os tricomas com lupa: a maioria leitosa e alguns âmbar. Corte as plantas, tire as folhas grandes e pendure os galhos de cabeça para baixo no escuro, a 18–20 °C e 55–62% de umidade. Registre a data e os pesos na aba Colheita.</span></div>
+ <div class="appf"><button class="btn ${dn?"":"ok"}" data-feito="COLH" style="flex:1">${dn?"Desmarcar":"Marcar como feito"}</button></div></div></div></section>`}
  {const D=datas(c);const ini=D.colheita||addD(c.transplante,7*tot);const sd=secDias(c);const fim=D.secagemFim||addD(ini,sd);
  h+=`<section class="wkg sec" style="--ph:#5a9be0"><div class="wkt"><span class="wkn">Secagem · ${sd} dias</span><span class="mut sm">${br(ini)} – ${br(fim)}</span></div><p class="sm" style="margin:6px 0 0">Plantas penduradas no escuro, 18–20 °C e 55–62% UR. Pronto quando o galho fino estala ao dobrar. Depois, cura em potes.</p></section>`}
  return h+`<p class="mut sm" style="margin:16px 0">Doses vêm de Configurações › Insumos líquidos. Bokashi Active: o fabricante recomenda de 1 a 5 ml/L.</p>`;
